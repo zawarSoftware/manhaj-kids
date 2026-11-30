@@ -13,7 +13,7 @@
 <header class="site"><img src="../icone.png" alt="" width="48" height="48"><a href="../">Manhaj Kids</a></header>
 <main>
 <h1>Politique de confidentialité — Manhaj Kids</h1>
-<p class="maj">Dernière mise à jour : 27 novembre 2026</p>
+<p class="maj">Dernière mise à jour : 30 novembre 2026</p>
 
 <h2>1. Responsable du traitement</h2>
 <p>L'application <strong>Manhaj Kids</strong> est éditée par <strong>Zawar Software</strong>, dont l'adresse est <strong>7 rue Saint-Christophe, 58120 Château-Chinon, France</strong>.</p>
@@ -22,6 +22,7 @@
 <h2>2. En un mot</h2>
 <p>Manhaj Kids <strong>ne contient aucune publicité, aucun outil tiers de mesure d'audience et aucun kit de développement tiers de suivi</strong>. Rien de ce que fait votre enfant dans l'application n'est transmis à un annonceur, à un réseau social ou à un service d'analyse. Les données qui quittent l'appareil sont celles nécessaires à la synchronisation entre vos appareils, plus une ligne par jour qui note que le compte a ouvert l'application (voir §3) ; elles vont chez notre seul sous-traitant technique, Supabase.</p>
 <p>Une seule chose peut être partagée avec une autre personne, et seulement si vous le décidez : <strong>le suivi d'un enfant par un proche</strong> (grand-parent, parent qui vit ailleurs), décrit au <a href="#suivi">§9</a>. Sans invitation de votre part, personne d'autre que vous ne voit votre famille.</p>
+<p>Si vous le décidez, <strong>votre enfant peut aussi utiliser l'application sur son propre téléphone</strong>, avec un code que vous lui donnez. Il n'a ni e-mail ni mot de passe, et nous ne collectons rien de plus sur lui (voir le <a href="#ado">§10</a>).</p>
 
 <h2>3. Données collectées</h2>
 <p><strong>Compte parent</strong></p>
@@ -58,6 +59,13 @@
 <li>compteur d'essais de code, pour limiter les essais répétés</li>
 <li>missions « Sur mesure » ajoutées par le proche, avec la mention de son surnom</li>
 </ul>
+<p><strong>Enfant sur son propre téléphone (seulement si le parent donne un code)</strong></p>
+<ul>
+<li>session anonyme : un identifiant technique tiré au hasard et un jeton de session, sans e-mail, sans mot de passe, sans nom</li>
+<li>accès : l'enfant concerné, la session de son téléphone, les droits réglés par le parent (prières, défis, demande de récompense) et les dates de début et de retrait</li>
+<li>code de connexion : 12 signes, conservé <strong>uniquement haché</strong>, avec sa date d'expiration ; compteur d'essais ratés</li>
+<li>ce que l'enfant fait : coches de prières et de défis, et demandes de récompense, rangées avec les données de son profil ; celles qui attendent le parent sont gardées jusqu'à sa réponse</li>
+</ul>
 <p><strong>Ce que nous ne collectons pas</strong> : ni photo d'enfant, ni position, ni carnet d'adresses, ni identifiant publicitaire, ni donnée biométrique, ni historique de navigation.</p>
 
 <h2>4. Finalités et bases légales</h2>
@@ -69,10 +77,11 @@
 <tr><td>Synchroniser entre vos appareils</td><td>Exécution du contrat</td></tr>
 <tr><td>Assurer la sécurité du service</td><td>Intérêt légitime (art. 6.1.f)</td></tr>
 <tr><td>Laisser un proche suivre un enfant, à l'invitation du parent</td><td>Exécution du contrat : service demandé par le parent</td></tr>
+<tr><td>Laisser l'enfant se connecter sur son téléphone avec un code du parent, et y voir et faire ce que le parent a permis</td><td>Exécution du contrat : service demandé par le parent, qui donne son consentement par ce geste (art. 8 RGPD ; en France, 15 ans, art. 45 de la loi Informatique et Libertés)</td></tr>
 <tr><td>Montrer au proche les prières et le Coran de l'enfant, si le parent l'a choisi</td><td>Consentement explicite du parent (art. 9.2.a RGPD, données religieuses), retirable à tout moment</td></tr>
 <tr><td>Améliorer l'application et la garder à jour</td><td>Intérêt légitime : statistiques <strong>locales</strong> et comptage des ouvertures quotidiennes. L'éditeur ne consulte que des totaux calculés par le serveur (nombre de comptes, de missions cochées, de prières…), jamais les données d'une famille précise</td></tr>
 </tbody></table></div>
-<p>Les données des enfants sont saisies par le parent, sous sa responsabilité, dans le cadre de l'autorité parentale. Aucun enfant ne crée de compte : l'espace enfant n'existe qu'à l'intérieur du compte du parent.</p>
+<p>Les données des enfants sont saisies par le parent, sous sa responsabilité, dans le cadre de l'autorité parentale. Aucun enfant ne crée de compte avec une adresse e-mail : l'espace enfant n'existe qu'à l'intérieur du compte du parent, y compris sur le téléphone de l'enfant (<a href="#ado">§10</a>).</p>
 
 <h2>5. Hébergement et sous-traitants</h2>
 <p>Les données sont hébergées par <strong>Supabase Inc.</strong>, qui agit comme sous-traitant au sens de l'article 28 du RGPD.</p>
@@ -91,6 +100,9 @@
 <tr><td>Photos de récompense</td><td>Jusqu'à leur remplacement ou la suppression du compte</td></tr>
 <tr><td>Invitation à suivre un enfant</td><td>Code valable 48 heures et à usage unique, inutilisable ensuite ; annulable à tout moment par le parent</td></tr>
 <tr><td>Accès d'un proche à un enfant</td><td>Jusqu'à son retrait par le parent ou par le proche, ou la suppression d'un des deux comptes</td></tr>
+<tr><td>Code de connexion de l'enfant</td><td>Valable 24 heures et à usage unique, inutilisable ensuite ; remplacé par un nouveau code ; effacé quand le parent retire l'accès</td></tr>
+<tr><td>Accès de l'enfant sur son téléphone</td><td>La ligne d'accès est gardée, marquée « retirée », jusqu'à la suppression du compte parent ou de la fiche de l'enfant ; elle ne donne plus aucun droit</td></tr>
+<tr><td>Session anonyme du téléphone de l'enfant</td><td>Supprimée quand l'accès prend fin (retrait par le parent, nouveau code, déconnexion de l'enfant, suppression de la fiche de l'enfant ou du compte parent) ; si le serveur est occupé à cet instant, au plus tard à la suppression suivante</td></tr>
 <tr><td>Ouvertures quotidiennes de l'application</td><td>Treize mois, puis effacées ; effacées aussitôt avec le compte</td></tr>
 <tr><td>Compte inactif</td><td>Supprimé au bout de trente-six mois sans connexion, après un avertissement par e-mail</td></tr>
 <tr><td>Après suppression du compte</td><td>Effacement immédiat et définitif (voir <a href="#suppression">§8</a>)</td></tr>
@@ -103,12 +115,13 @@
 <li><strong>Effacement</strong> : voir la section suivante.</li>
 <li><strong>Portabilité</strong> : écrivez à <strong><a href="mailto:zawarsoftware@gmail.com">zawarsoftware@gmail.com</a></strong>, nous vous transmettons vos données dans un format lisible par machine sous trente jours.</li>
 <li><strong>Retrait d'un accès</strong> : le parent modifie ou retire l'accès d'un proche à tout moment (fiche de l'enfant → « Qui suit »), et le proche peut choisir « Ne plus suivre ». L'effet est immédiat.</li>
+<li><strong>Retrait du téléphone de l'enfant</strong> : le parent le retire à tout moment (fiche de l'enfant → « Son téléphone »), ou donne un nouveau code, ce qui retire l'ancien téléphone. L'effet est immédiat (voir <a href="#ado">§10</a>).</li>
 <li><strong>Opposition au comptage des ouvertures</strong> : écrivez à la même adresse, nous effaçons sous trente jours les ouvertures déjà enregistrées pour votre compte.</li>
 </ul>
 <p>Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>
 
 <h2 id="suppression">8. Suppression du compte</h2>
-<p>La suppression est <strong>définitive et sans récupération possible</strong>. Elle efface le compte, les profils des enfants, les défis, les récompenses, les photos et l'historique complet, ainsi que les invitations en cours et les accès donnés aux proches : un proche ne voit alors plus rien.</p>
+<p>La suppression est <strong>définitive et sans récupération possible</strong>. Elle efface le compte, les profils des enfants, les défis, les récompenses, les photos et l'historique complet, ainsi que les invitations en cours, les accès donnés aux proches et les accès donnés aux téléphones de vos enfants : un proche ne voit alors plus rien, et le téléphone d'un enfant ne donne plus accès à rien (sa session anonyme est supprimée).</p>
 <p>Deux moyens, au choix :</p>
 <ol>
 <li><strong>Depuis l'application</strong> : Espace parents → Réglages → « Supprimer mon compte et toutes les données ».</li>
@@ -135,28 +148,45 @@
 </ul>
 <p>Le proche n'est pas un sous-traitant : c'est une personne que le parent choisit d'informer. Le parent est responsable de ce choix, en tant que titulaire de l'autorité parentale.</p>
 
-<h2>10. Enfants</h2>
+<h2 id="ado">10. Enfant sur son propre téléphone</h2>
+<p>Le parent peut permettre à un enfant d'utiliser Manhaj Kids sur <strong>son propre téléphone</strong>. L'application est conseillée à partir de 10 ans pour cet usage. Le parent décide, enfant par enfant, et peut revenir en arrière à tout moment.</p>
+<ul>
+<li><strong>Comment</strong> : dans la fiche de l'enfant (« Son téléphone »), le parent crée un code de 12 signes, valable 24 heures et utilisable une seule fois. Il le donne lui-même à l'enfant ; nous n'envoyons rien. Sur son téléphone, l'enfant choisit « J'ai un code de mes parents » et le saisit. Le nombre d'essais est limité.</li>
+<li><strong>Aucune donnée personnelle de plus</strong> : pas d'e-mail, pas de mot de passe, pas de nom. L'application ouvre une session anonyme, c'est-à-dire un identifiant technique tiré au hasard, que le serveur relie à cet enfant seulement.</li>
+<li><strong>Consentement</strong> : il est donné par le parent, par le geste de créer le code et de le donner. Sans ce geste, l'enfant ne peut pas se connecter.</li>
+<li><strong>Ce que l'enfant voit</strong> : sa propre journée, ses défis, son Coran, ses étoiles (son solde) et les récompenses qu'il peut demander. Il ne voit ni les autres enfants, ni l'espace parents, ni les réglages de la famille.</li>
+<li><strong>Ce que l'enfant peut faire, selon les droits réglés par le parent</strong> : cocher ses prières et ses défis, au choix du parent : pas du tout, directement, ou « à valider ». Par défaut, tout est à valider. Une coche à valider attend la réponse du parent ; l'enfant peut la retirer tant qu'elle attend. Il peut aussi demander une récompense, si le parent le permet : c'est toujours une demande, que le parent accepte ou refuse, et l'enfant peut la retirer tant qu'elle attend.</li>
+<li><strong>Les étoiles</strong> : l'enfant ne les calcule jamais. C'est le serveur qui les compte, de la même façon que pour une coche du parent, et rien ne se retire de son solde sans l'accord du parent.</li>
+<li><strong>Ce qu'il n'y a pas</strong> : pas de message, pas de notification envoyée à l'enfant, pas de lien vers l'extérieur.</li>
+<li><strong>Un enfant, un téléphone</strong> : un nouveau code retire l'accès de l'ancien téléphone. Si l'enfant désinstalle l'application, le parent redonne un code.</li>
+<li><strong>Retirer l'accès</strong> : le parent le retire dans la fiche de l'enfant. Au plus tard à la prochaine action de l'application, le téléphone revient à l'écran « Bienvenue » et ne peut plus rien lire. L'enfant peut aussi se déconnecter lui-même ; le parent voit alors que le téléphone n'est plus connecté.</li>
+<li><strong>Ce qui est effacé, ce qui est gardé</strong> : au retrait, le code en attente est effacé, et la session anonyme du téléphone (son identifiant technique et ses essais de code) est supprimée du serveur d'authentification (si le serveur est occupé à cet instant, au plus tard à la suppression suivante). C'est pareil quand le parent crée un nouveau code (pour l'ancien téléphone) et quand l'enfant se déconnecte. La ligne d'accès est gardée, marquée « retirée » avec sa date, sans plus aucun lien avec le téléphone : elle sert d'historique au parent et ne donne plus aucun droit. Les prières, défis et demandes de l'enfant restent dans son profil, chez le parent. Quand le parent supprime la fiche de l'enfant ou son compte, la ligne d'accès, les codes, les coches en attente et la session anonyme sont effacés. Seule reste une session ouverte sur un téléphone où aucun bon code n'a été saisi : elle n'est reliée à aucun enfant ni à aucune famille.</li>
+</ul>
+<p>Le parent est responsable de ce choix, en tant que titulaire de l'autorité parentale.</p>
+
+<h2>11. Enfants</h2>
 <p>Manhaj Kids est conçue pour être utilisée par des enfants, sous la responsabilité de leurs parents.</p>
 <ul>
-<li>Aucun enfant ne peut créer de compte : seuls des adultes le peuvent (parents, et proches invités par un parent).</li>
+<li>Aucun enfant ne peut créer de compte : seuls des adultes le peuvent (parents, et proches invités par un parent). L'enfant qui utilise son propre téléphone n'a ni e-mail ni mot de passe : il entre avec un code du parent, et la session anonyme qui en découle n'existe que pour cet enfant (<a href="#ado">§10</a>).</li>
 <li>L'espace parents est protégé par un code à quatre chiffres ou, tant qu'aucun code n'a été défini, par une question arithmétique hors de portée d'un jeune enfant.</li>
 <li>L'application ne contient <strong>aucun lien vers l'extérieur</strong>, aucun achat intégré et aucune messagerie. Le seul contenu venant d'une autre personne que le parent est une mission « Sur mesure » ajoutée par un proche, que le parent a autorisé à le faire et qu'il peut retirer (voir <a href="#suivi">§9</a>).</li>
-<li>Les seules données concernant un enfant sont celles saisies par son parent : prénom, âge et avatar choisi dans une liste. Aucune photo d'enfant n'est demandée ni stockée.</li>
+<li>Les seules données concernant un enfant sont celles saisies par son parent : prénom, âge et avatar choisi dans une liste, plus ce que l'enfant coche ou demande lui-même s'il utilise son téléphone (<a href="#ado">§10</a>). Aucune photo d'enfant n'est demandée ni stockée.</li>
 <li>Conformément au RGPD, le consentement est donné par le titulaire de l'autorité parentale à la création du compte.</li>
 <li>Pour les États-Unis, l'éditeur n'adresse pas l'application aux enfants de moins de treize ans sans consentement parental vérifiable au sens du COPPA.</li>
 </ul>
 
-<h2>11. Sécurité</h2>
+<h2>12. Sécurité</h2>
 <ul>
 <li>Chiffrement de bout en bout des échanges (HTTPS/TLS).</li>
-<li>Cloisonnement par compte au niveau de la base de données : les politiques de sécurité au niveau des lignes interdisent à un parent d'accéder aux données d'un autre. La seule exception est l'accès qu'un parent accorde lui-même à un proche (<a href="#suivi">§9</a>), limité à l'enfant choisi et aux droits donnés.</li>
+<li>Cloisonnement par compte au niveau de la base de données : les politiques de sécurité au niveau des lignes interdisent à un parent d'accéder aux données d'un autre. La seule exception est l'accès qu'un parent accorde lui-même à un proche (<a href="#suivi">§9</a>), limité à l'enfant choisi et aux droits donnés ; il en va de même pour le téléphone d'un enfant (<a href="#ado">§10</a>).</li>
 <li>Codes d'invitation : conservés uniquement hachés, valables 48 heures, à usage unique, avec un nombre d'essais limité.</li>
+<li>Codes de connexion de l'enfant : conservés uniquement hachés, valables 24 heures, à usage unique, avec un nombre d'essais limité. Une session anonyme ne peut ni créer de famille, ni devenir proche, ni lire une autre famille : elle ne voit que l'enfant auquel le parent l'a liée.</li>
 <li>Mots de passe hachés, jamais stockés en clair.</li>
 <li>Code parents haché, conservé uniquement sur l'appareil, et effacé quand le parent se déconnecte ou qu'un autre compte se connecte.</li>
 <li>Cartes du mode tablette : seules leurs empreintes sont gardées, sur la tablette, et effacées quand le parent quitte le mode tablette ou se déconnecte.</li>
 </ul>
 
-<h2>12. Modifications</h2>
+<h2>13. Modifications</h2>
 <p>Toute modification substantielle de cette politique sera annoncée dans l'application avant son entrée en vigueur. La date en tête de document indique la dernière mise à jour.</p>
 </main>
 <footer><a href="../">Accueil</a> · <a href="../supprimer-mon-compte/">Supprimer mon compte</a> · Zawar Software</footer>
