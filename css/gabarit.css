@@ -1,0 +1,168 @@
+/* Gabarit commun : barre du haut, menu mobile, pied de page, bouton pause, entrées au défilement. */
+
+.conteneur { width: 100%; max-width: var(--largeur-max); margin: 0 auto; padding: 0 var(--gouttiere); }
+@media (min-width: 900px) { .conteneur { padding: 0 var(--e6); } }
+
+.lien-evitement {
+  position: absolute; left: var(--e4); top: -100px; z-index: 100;
+  background: var(--papier); color: var(--vert-nuit); padding: var(--e3) var(--e4);
+  border-radius: var(--r-petit); font-weight: 700;
+}
+.lien-evitement:focus { top: var(--e2); }
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e2);
+  min-height: var(--cible); padding: 0 var(--e5);
+  border: 0; border-radius: var(--r-pastille);
+  background: var(--vert-action); color: #fff;
+  font: 600 1.0625rem/1 var(--police-titre); text-decoration: none; cursor: pointer;
+  transition: background var(--duree-micro) var(--courbe-sortie), transform var(--duree-micro) var(--courbe-sortie);
+}
+.bouton:hover { background: var(--vert-foret); color: #fff; }
+.bouton:active { transform: scale(.97); }
+
+/* ---------- Barre du haut ---------- */
+.barre {
+  position: sticky; top: 0; z-index: 50;
+  background: transparent;
+  transition: background var(--duree-micro) var(--courbe-sortie), box-shadow var(--duree-micro) var(--courbe-sortie);
+}
+.barre__interieur {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--e4);
+  height: var(--barre-haut);
+  transition: height var(--duree-micro) var(--courbe-sortie);
+}
+.barre.est-defile, .barre.menu-ouvert { background: var(--papier); box-shadow: var(--ombre-barre); }
+.barre.est-defile .barre__interieur { height: var(--barre-fine); }
+
+.marque {
+  display: inline-flex; align-items: center; gap: var(--e3);
+  min-height: var(--cible);
+  font: 600 1.375rem/1 var(--police-titre); color: var(--vert-nuit); text-decoration: none;
+}
+.marque img { width: 40px; height: 40px; border-radius: 10px; }
+
+.navigation { display: none; align-items: center; gap: var(--e1); }
+.navigation a {
+  display: inline-flex; align-items: center; min-height: var(--cible); padding: 0 var(--e4);
+  border-radius: var(--r-pastille);
+  font: 700 1rem/1 var(--police-texte); color: var(--encre); text-decoration: none;
+  transition: background var(--duree-micro) var(--courbe-sortie);
+}
+.navigation a:hover { background: var(--sable); color: var(--encre); }
+
+.barre__actions { display: flex; align-items: center; gap: var(--e2); }
+.barre .bouton { min-height: 44px; padding: 0 var(--e4); font-size: 1rem; }
+
+.burger {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--cible); height: var(--cible); padding: 0;
+  border: 0; border-radius: var(--r-pastille); background: transparent; color: var(--vert-nuit); cursor: pointer;
+}
+.burger:hover { background: var(--sable); }
+.burger svg { width: 26px; height: 26px; }
+.burger .ico-fermer { display: none; }
+.menu-ouvert .burger .ico-ouvrir { display: none; }
+.menu-ouvert .burger .ico-fermer { display: block; }
+
+@media (min-width: 900px) {
+  .navigation { display: flex; }
+  .burger { display: none; }
+}
+
+/* Menu plein écran (mobile) */
+.menu {
+  position: fixed; inset: 0; z-index: 40;
+  display: none; flex-direction: column; justify-content: center; gap: var(--e2);
+  padding: calc(var(--barre-fine) + var(--e5)) var(--gouttiere) var(--e7);
+  background: var(--papier);
+  overflow-y: auto;
+}
+.menu.est-ouvert { display: flex; }
+.menu a:not(.bouton) {
+  display: flex; align-items: center; min-height: 56px; padding: 0 var(--e4);
+  border-radius: var(--r-carte);
+  font: 600 1.625rem/1 var(--police-titre); color: var(--vert-nuit); text-decoration: none;
+}
+.menu a:not(.bouton):hover { background: var(--sable); }
+.menu .bouton { margin-top: var(--e4); min-height: 56px; font-size: 1.25rem; }
+@media (min-width: 900px) { .menu { display: none !important; } }
+body.menu-bloque { overflow: hidden; }
+
+/* ---------- Accueil provisoire ---------- */
+.accueil-provisoire { padding: var(--e8) 0 var(--e9); }
+.accueil-provisoire h1 { max-width: 14ch; }
+.accueil-provisoire .accroche { max-width: 36em; margin-top: var(--e5); font-size: var(--t-grand); color: var(--encre-douce); }
+.accueil-provisoire .bouton { margin-top: var(--e6); }
+
+/* ---------- Pied de page ---------- */
+/* Le bas du pied réserve la place du bouton « Pause » flottant : en fin de page, il ne cache aucun lien. */
+.pied { background: var(--vert-nuit); color: var(--creme); padding: var(--e8) 0 calc(var(--e9) + var(--cible) + var(--e4)); }
+.pied a { color: var(--creme); }
+.pied a:hover { color: var(--ambre); }
+.pied__haut { display: flex; flex-direction: column; gap: var(--e6); }
+.pied .marque { color: var(--creme); }
+.pied__liens { display: flex; flex-wrap: wrap; gap: var(--e1) var(--e5); margin: 0; padding: 0; list-style: none; }
+.pied__liens a { display: inline-flex; align-items: center; min-height: var(--cible); font-weight: 600; }
+.pied__soin { font: 600 1.125rem/1.3 var(--police-titre); }
+.pied__marques { margin-top: var(--e6); padding-top: var(--e5); border-top: 1px solid rgba(252,245,237,.2); font-size: var(--t-petit); color: var(--gris-clair); max-width: 52em; }
+@media (min-width: 900px) {
+  .pied__haut { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+/* ---------- Bouton « Pause des animations » ---------- */
+.pause-anim {
+  position: fixed; left: var(--e4); bottom: var(--e4); z-index: 60;
+  display: inline-flex; align-items: center; gap: var(--e2);
+  min-height: var(--cible); padding: 0 var(--e4) 0 var(--e3);
+  border: 1px solid var(--filet); border-radius: var(--r-pastille);
+  background: var(--papier); color: var(--encre);
+  box-shadow: var(--ombre-carte);
+  font: 700 var(--t-petit)/1 var(--police-texte); cursor: pointer;
+  opacity: .92;
+  transition: opacity var(--duree-micro) var(--courbe-sortie), transform var(--duree-micro) var(--courbe-sortie);
+}
+.pause-anim:hover, .pause-anim:focus-visible { opacity: 1; }
+.pause-anim:active { transform: scale(.97); }
+.pause-anim svg { width: 20px; height: 20px; }
+.pause-anim .ico-lecture { display: none; }
+.pause-anim[aria-pressed="true"] .ico-pause { display: none; }
+.pause-anim[aria-pressed="true"] .ico-lecture { display: block; }
+.pause-anim[aria-pressed="true"] { background: var(--ambre-pale); border-color: var(--ambre); }
+
+/* ---------- Mouvement : pause et mouvement réduit ----------
+   API pour les tâches suivantes (voir js/mouvement.js) :
+   - <html class="anim-pause"> : l'utilisateur a mis en pause ; toute animation CSS est suspendue ;
+   - <html class="mouvement-reduit"> : l'appareil demande moins de mouvement ;
+   - une boucle décorative porte la classe .boucle (arrêtée dans les deux cas) ;
+   - JS : MK.mouvement.enBoucle() dit si les boucles peuvent tourner ; événement « mk:mouvement ». */
+html.anim-pause *, html.anim-pause *::before, html.anim-pause *::after { animation-play-state: paused !important; }
+html.mouvement-reduit .boucle, html.mouvement-reduit .boucle::before, html.mouvement-reduit .boucle::after { animation: none !important; }
+html.mouvement-reduit { scroll-behavior: auto; }
+
+/* ---------- Entrée au défilement : montée de 24 px + fondu, cascade 60 ms, une seule fois ----------
+   Sans JS (pas de classe .js sur <html>), tout est visible. */
+html.js .entree { opacity: 0; transform: translateY(var(--montee)); }
+html.js .entree.est-visible {
+  opacity: 1; transform: none;
+  transition: opacity var(--duree-entree) var(--courbe-sortie), transform var(--duree-entree) var(--courbe-sortie);
+  transition-delay: calc(var(--i, 0) * var(--cascade));
+}
+/* Mouvement réduit : simples fondus, sans déplacement */
+html.mouvement-reduit.js .entree { transform: none; }
+html.mouvement-reduit.js .entree.est-visible { transition: opacity var(--duree-entree) var(--courbe-sortie); transition-delay: calc(var(--i, 0) * var(--cascade)); }
+@media (prefers-reduced-motion: reduce) {
+  html.js .entree { transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Petits écrans : le nom à côté du logo laisse la place au bouton et au menu */
+@media (max-width: 419px) {
+  .barre .marque .marque__nom { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Le pied de page reste en bas même quand le contenu est court */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body > main { flex: 1 0 auto; }
+body > .menu, body > .pause-anim, body > .lien-evitement { flex: 0 0 auto; }

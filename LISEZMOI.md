@@ -1,6 +1,14 @@
 # Site statique Manhaj Kids
 
-Ce dossier contient les pages web exigées par Google Play et l'App Store : accueil, politique de confidentialité (`confidentialite/`) et suppression de compte (`supprimer-mon-compte/`). HTML et CSS seulement, aucune ressource externe.
+Ce dossier contient le site vitrine et les pages web exigées par Google Play et l'App Store. HTML, CSS et JavaScript simples, aucune ressource externe.
+
+## Pages
+
+- `index.html` : accueil.
+- `confidentialite/` et `supprimer-mon-compte/` : déclarées aux stores, adresse et texte inchangés (gabarit de texte : `css/texte.css`, `js/texte.js`).
+- `mentions-legales/` : publiée avec ses champs `[à fournir : …]` visibles, sur décision de Yassin (2026-12-01) ; à remplir dès que possible (forme juridique, adresse, SIREN, directeur de la publication, date : tâche T9). Page en `noindex`.
+- `404.html` : « Cette page s'est perdue en chemin ». GitHub Pages la sert à toute profondeur : elle pose `<base href="/manhaj-kids/">` (valeur de production, valable sans JavaScript) et un petit script la ramène à `/` en aperçu local. Si le site passe un jour à la racine d'un domaine, changer cette valeur et l'expression du script.
+- `style.css` : plus utilisé par aucune page (reste de l'ancien gabarit), à supprimer quand Yassin le décide.
 
 ## Publier
 

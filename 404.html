@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable, Manhaj Kids</title>
+<meta name="description" content="Cette page s’est perdue en chemin. Revenez à l’accueil de Manhaj Kids.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FCF5ED">
+<!-- GitHub Pages sert cette page à n'importe quelle profondeur (/manhaj-kids/x/y/z) : les liens relatifs
+     partiraient de ce dossier-là. Toutes les adresses de la page sont donc écrites depuis la racine du site
+     et résolues par <base>. En production, la racine est /manhaj-kids/ (valeur ci-dessous, valable sans JavaScript).
+     En local (aperçu à la racine du serveur), le petit script ci-dessous la ramène à « / ». -->
+<base href="/manhaj-kids/">
+<script>
+(function () {
+  var racine = /^\/manhaj-kids(\/|$)/.test(location.pathname) ? '/manhaj-kids/' : '/';
+  document.getElementsByTagName('base')[0].setAttribute('href', racine);
+})();
+</script>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/Fredoka-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NunitoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/jetons.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/gabarit.css">
+<link rel="stylesheet" href="css/texte.css">
+<script src="js/reglages.js"></script>
+<script src="js/mouvement.js" defer></script>
+<script src="js/gabarit.js" defer></script>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu" data-evitement>Aller au contenu</a>
+
+<header class="barre" data-barre>
+  <div class="conteneur barre__interieur">
+    <a class="marque" href="./" aria-label="Manhaj Kids, accueil">
+      <img src="icone.png" alt="" width="40" height="40">
+      <span class="marque__nom">Manhaj Kids</span>
+    </a>
+    <nav class="navigation" aria-label="Principale">
+      <a href="./#fonctionnalites">Fonctionnalités</a>
+      <a href="./#comment-ca-marche">Comment ça marche</a>
+      <a href="./#tarifs" data-premium-only>Tarifs</a>
+      <a href="./#questions">Questions</a>
+    </nav>
+    <div class="barre__actions">
+      <a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        Télécharger
+      </a>
+      <button class="burger" type="button" data-menu-bouton aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <svg class="ico-ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ico-fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu>
+  <a href="./#fonctionnalites">Fonctionnalités</a>
+  <a href="./#comment-ca-marche">Comment ça marche</a>
+  <a href="./#tarifs" data-premium-only>Tarifs</a>
+  <a href="./#questions">Questions</a>
+  <a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">Télécharger</a>
+</div>
+
+<main id="contenu" tabindex="-1">
+<section class="perdu">
+<div class="conteneur">
+  <p class="perdu__etiquette">Erreur 404</p>
+  <h1>Cette page s’est <span>perdue en chemin</span></h1>
+  <p class="perdu__mot">Le sentier s’arrête ici, mais votre journée continue. Reprenons la bonne route.</p>
+  <svg class="perdu__sentier" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path class="sn-fantome" d="M610 85 C 650 85, 658 55, 702 52 C 748 50, 752 100, 792 100"/>
+    <path class="sn-bande" d="M-20 120 L380 120 C 520 120, 540 85, 610 85"/>
+    <path class="sn-pointille" d="M-20 120 L380 120 C 520 120, 540 85, 610 85"/>
+    <path class="sn-trait" d="M-20 120 L380 120 C 520 120, 540 85, 610 85"/>
+    <circle class="sn-noeud-vide" cx="610" cy="85" r="9"/>
+    <path class="sn-bande" d="M792 100 C 850 100, 880 70, 960 70 L1460 70"/>
+    <path class="sn-pointille" d="M792 100 C 850 100, 880 70, 960 70 L1460 70"/>
+    <path class="sn-trait" d="M792 100 C 850 100, 880 70, 960 70 L1460 70"/>
+    <circle class="sn-noeud-plein" cx="792" cy="100" r="9"/>
+    <g transform="translate(672 8)"><svg class="boucle etoile-perdue etoile-perdue--flotte" width="60" height="60" viewBox="0 0 24 24"><path class="sn-etoile" d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg></g>
+    <svg class="boucle etoile-perdue etoile-perdue--2" x="636" y="30" width="14" height="14" viewBox="0 0 24 24"><path fill="#FCB901" d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>
+    <svg class="boucle etoile-perdue etoile-perdue--3" x="746" y="20" width="10" height="10" viewBox="0 0 24 24"><path fill="#FCB901" d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>
+  </svg>
+  <a class="bouton perdu__bouton" href="./">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 3 10.6V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.4z"/></svg>
+    Revenir à l’accueil
+  </a>
+  <nav class="perdu__liens" aria-label="Liens utiles">
+    <p>Ou rejoignez directement :</p>
+    <ul>
+      <li><a href="./#fonctionnalites">Fonctionnalités</a></li>
+      <li data-premium-only><a href="./#tarifs">Tarifs</a></li>
+      <li><a href="./#questions">Questions</a></li>
+      <li><a href="confidentialite/">Confidentialité</a></li>
+    </ul>
+  </nav>
+</div>
+</section>
+</main>
+
+
+<footer class="pied" id="contact">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <a class="marque" href="./" aria-label="Manhaj Kids, accueil">
+        <img src="icone.png" alt="" width="40" height="40">
+        <span>Manhaj Kids</span>
+      </a>
+      <ul class="pied__liens">
+        <li><a href="confidentialite/">Confidentialité</a></li>
+        <li><a href="supprimer-mon-compte/">Supprimer mon compte</a></li>
+        <li><a href="mentions-legales/">Mentions légales</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="pied__soin">Fait avec soin pour les familles</p>
+    </div>
+    <p class="pied__marques">Google Play et le logo Google Play sont des marques de Google LLC. Apple, le logo Apple et l’App Store sont des marques d’Apple Inc. Manhaj Kids n’est affiliée ni à Google ni à Apple.</p>
+  </div>
+</footer>
+
+<button class="pause-anim" type="button" data-pause-anim aria-pressed="false">
+  <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+  <svg class="ico-lecture" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>
+  Pause des animations
+</button>
+<script>
+/* Avec <base>, « #contenu » mènerait à l'accueil : le lien d'évitement met le focus sur le contenu à la place. */
+document.addEventListener('DOMContentLoaded', function () {
+  var lien = document.querySelector('[data-evitement]');
+  if (lien) lien.addEventListener('click', function (ev) { ev.preventDefault(); document.getElementById('contenu').focus(); });
+});
+</script>
+</body>
+</html>

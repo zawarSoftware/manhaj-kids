@@ -1,0 +1,570 @@
+/* ==========================================================================
+   Sections 2 à 5 : ce qui coince, comment ça marche, essayez vous-même, missions et étoiles.
+   D'après les planches Page-{1440,390}-1 (sections 2 à 4) et -2 (section 5), le prototype Proto-Demo-*
+   et les notes d'animation de canvas.json (docs/design/site-vitrine/maquette/).
+   Mobile d'abord ; ordinateur dès 900 px ; le sentier passe sur le côté dès 1300 px (bornes en bas du fichier).
+   Sans JS (pas de classe .js sur <html>) : tout le contenu reste lisible, versos des cartes compris.
+   ========================================================================== */
+
+/* Teintes des pictos, lues dans les planches (pas encore dans jetons.css) : à y reporter si d'autres sections s'en servent */
+:root {
+  --peche: #F8E0D2;          /* picto « bon comportement », « repas » */
+  --peche-texte: #9C4F28;
+  --olive-pale: #E9F0C9;     /* picto « apprentissage », « aide à la maison » */
+  --olive-texte: #55700F;
+  --vert-pale: #E6F4EA;      /* puces de prières */
+  --vert-pale-2: #EAF8EF;    /* choix coché */
+  --corail: #E8956A;         /* picto « dire bismillah » de la démo */
+}
+
+.section-a { position: relative; padding: var(--e8) 0; }
+.section-a[id] { scroll-margin-top: var(--barre-fine); }
+.section-a .ic { display: block; width: 1em; height: 1em; flex: none; }
+@media (min-width: 900px) { .section-a { padding: var(--e9) 0; } }
+
+/* Pictos colorés (cartes, phone, listes) */
+.picto--ambre { background: var(--ambre-pale); color: var(--ambre-texte); }
+.picto--menthe { background: var(--vert-menthe); color: var(--vert-action); }
+.picto--peche { background: var(--peche); color: var(--peche-texte); }
+.picto--olive { background: var(--olive-pale); color: var(--olive-texte); }
+
+/* ---------- En-tête de section (pastille, titre, phrase) : réutilisable par les sections suivantes ---------- */
+.entete-section { position: relative; max-width: 760px; }
+.pastille-titre {
+  display: inline-flex; align-items: center; gap: var(--e2);
+  min-height: 32px; padding: var(--e1) var(--e3) var(--e1) var(--e2);
+  border-radius: var(--r-pastille); background: var(--sable); color: var(--encre);
+  font: 700 0.8125rem/1.3 var(--police-texte);
+}
+.pastille-titre .ic { font-size: 18px; color: var(--vert-action); }
+.entete-section h2 { margin-top: 14px; font-size: clamp(1.875rem, 1.25rem + 2.7vw, 3.125rem); line-height: 1.1; }
+.entete-section h2 .accent { color: var(--vert-action); }
+.entete-section__texte { margin-top: var(--e3); max-width: 620px; font-size: 1rem; line-height: 1.5; color: var(--encre-douce); text-wrap: pretty; }
+@media (min-width: 900px) {
+  .pastille-titre { min-height: 36px; padding-right: var(--e4); font-size: var(--t-petit); }
+  .pastille-titre .ic { font-size: 20px; }
+  .entete-section h2 { margin-top: 18px; }
+  .entete-section__texte { margin-top: 18px; font-size: 1.1875rem; }
+  .entete-section--centre { margin-left: auto; margin-right: auto; text-align: center; }
+  .entete-section--centre .entete-section__texte { margin-left: auto; margin-right: auto; max-width: 600px; }
+}
+
+/* Sur téléphone (et jusqu'à 1299 px), le sentier passe au centre, derrière les blocs de texte : ils ont le fond de la page */
+@media (max-width: 1299px) {
+  .coince .entete-section, .comment .entete-section, .missions .entete-section, .cartes, .etape__corps, .selecteur-etape { background: var(--creme); }
+}
+
+/* ==========================================================================
+   2 · Ce qui coince à la maison : cartes qui se retournent
+   ========================================================================== */
+.coince { padding-top: var(--e7); }
+.cartes { list-style: none; margin: var(--e6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4); }
+@media (min-width: 900px) {
+  .coince { padding-top: var(--e7); }
+  .cartes { margin-top: var(--e7); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e5); }
+}
+
+.carte-retour { position: relative; min-width: 0; }
+.carte-retour__face { box-sizing: border-box; padding: var(--e4); border-radius: var(--r-carte); box-shadow: var(--ombre-carte); }
+.carte-retour__recto {
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--e4);
+  border: 2px solid var(--filet); background: var(--papier);
+}
+.carte-retour__verso {
+  display: flex; flex-direction: column; gap: 6px; margin-top: var(--e2);
+  background: var(--vert-nuit); color: var(--creme); border-radius: 24px;
+}
+.carte-retour__picto { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; font-size: 32px; }
+.carte-retour__titre { margin: 0; font: 600 1.25rem/1.15 var(--police-titre); color: var(--encre); }
+.carte-retour__bouton {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: var(--e1); min-height: 44px; padding: 0;
+  border: 0; background: none; color: var(--vert-action); cursor: pointer;
+  font: 700 0.8125rem/1.2 var(--police-texte); text-align: left;
+}
+.carte-retour__bouton .ic { font-size: 16px; }
+.carte-retour__etiquette { font: 700 0.75rem/1.3 var(--police-texte); letter-spacing: .06em; text-transform: uppercase; color: var(--ambre); }
+.carte-retour__verso .carte-retour__titre { color: var(--creme); }
+.routine { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.routine li {
+  display: flex; align-items: center; gap: 10px; padding: 6px 0;
+  border-top: 1px solid rgba(183, 201, 192, .18);
+  font: 600 0.9375rem/1.2 var(--police-titre); color: var(--creme);
+}
+.picto-mini { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex: none; font-size: 22px; }
+.carte-retour__note { display: none; margin-top: auto; font-size: var(--t-petit); line-height: 1.4; color: var(--gris-clair); }
+
+@media (min-width: 900px) {
+  .carte-retour__face { padding: var(--e5); border-radius: var(--r-grand); }
+  .carte-retour__verso { padding: var(--e5); border-radius: var(--r-grand); gap: 10px; }
+  .carte-retour__picto { width: 72px; height: 72px; border-radius: 22px; font-size: 40px; }
+  .carte-retour__titre { font-size: 1.625rem; }
+  .carte-retour__bouton {
+    gap: 6px; margin-top: 14px; min-height: var(--cible); padding: 0 var(--e4) 0 var(--e3);
+    border: 1.5px solid var(--filet); border-radius: var(--r-pastille); background: var(--creme);
+    font-size: 0.9375rem; transition: background var(--duree-micro) var(--courbe-sortie);
+  }
+  .carte-retour__bouton:hover { background: var(--sable); }
+  .carte-retour__bouton .ic { font-size: 20px; }
+  .routine li { gap: 10px; padding: 8px 0; font-size: 1.0625rem; }
+  .picto-mini { width: 40px; height: 40px; }
+  .carte-retour__note { display: block; }
+}
+
+/* Sans JS : recto puis verso, l'un sous l'autre, et pas de bouton */
+html:not(.js) .carte-retour__bouton { display: none; }
+
+/* Avec JS : une pièce à deux faces, qui se retourne de 180° (450 ms sur ordinateur, 400 ms sur téléphone, ressort doux) */
+html.js .carte-retour { cursor: pointer; perspective: 1200px; -webkit-tap-highlight-color: transparent; }
+html.js .carte-retour__piece {
+  display: grid; height: 100%; min-height: 200px;
+  transform-style: preserve-3d;
+  transition: transform 400ms var(--courbe-ressort);
+}
+html.js .carte-retour__face { grid-area: 1 / 1; margin-top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+html.js .carte-retour__verso { transform: rotateY(180deg); }
+html.js .carte-retour:is(.est-retournee, .est-survolee) .carte-retour__piece { transform: rotateY(180deg); }
+@media (min-width: 900px) {
+  html.js .carte-retour__piece { min-height: 300px; transition-duration: 450ms; }
+}
+
+/* Mouvement réduit ou pause : pas de rotation, un fondu de 200 ms entre les deux faces (le verso reste lu par les lecteurs d'écran) */
+html:is(.mouvement-reduit, .anim-pause).js .carte-retour { perspective: none; }
+html:is(.mouvement-reduit, .anim-pause).js .carte-retour__piece { transform: none !important; transform-style: flat; transition: none; }
+html:is(.mouvement-reduit, .anim-pause).js .carte-retour__verso { transform: none; opacity: 0; pointer-events: none; }
+html:is(.mouvement-reduit, .anim-pause).js .carte-retour__recto,
+html:is(.mouvement-reduit, .anim-pause).js .carte-retour__verso { transition: opacity 200ms linear; }
+html:is(.mouvement-reduit, .anim-pause).js .carte-retour:is(.est-retournee, .est-survolee) .carte-retour__recto { opacity: 0; pointer-events: none; }
+html:is(.mouvement-reduit, .anim-pause).js .carte-retour:is(.est-retournee, .est-survolee) .carte-retour__verso { opacity: 1; pointer-events: auto; }
+
+/* Carte retournée : le bouton qui a le focus est sur la face cachée, l'anneau passe sur la carte entière */
+html.js .carte-retour:is(.est-retournee, .est-survolee):has(.carte-retour__bouton:focus-visible) {
+  outline: 3px solid var(--ambre); outline-offset: 3px; border-radius: var(--r-carte);
+}
+@media (min-width: 900px) {
+  html.js .carte-retour:is(.est-retournee, .est-survolee):has(.carte-retour__bouton:focus-visible) { border-radius: var(--r-grand); }
+}
+
+/* ==========================================================================
+   3 · Comment ça marche : trois étapes reliées par le chemin, le téléphone change d'écran
+   ========================================================================== */
+.comment__grille { display: grid; gap: var(--e7); }
+.comment__colonne { position: relative; min-width: 0; }
+.etapes { list-style: none; margin: var(--e6) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--e5); }
+.etape { position: relative; display: flex; align-items: flex-start; gap: 14px; }
+.etape__pastille {
+  position: relative; z-index: 1; flex: none; width: 48px; height: 48px; border-radius: 50%; box-sizing: border-box;
+  display: grid; place-items: center; background: var(--vert-action); color: #fff;
+  font: 600 1.375rem/1 var(--police-titre);
+}
+.etape__corps { padding-top: 2px; min-width: 0; }
+.etape__corps h3 { font-size: 1.25rem; line-height: 1.2; }
+.etape__corps p { margin-top: var(--e1); max-width: 470px; font-size: 0.9375rem; line-height: 1.45; color: var(--encre-douce); }
+
+/* Avec JS : pastille à venir (pointillés), atteinte par le chemin (verte), en cours (ambre, halo) */
+html.js .etape__pastille { background: var(--papier); color: var(--encre-douce); border: 2.5px dashed var(--gris-vert); transition: background var(--duree-micro) var(--courbe-sortie); }
+html.js .etape.est-allumee .etape__pastille { background: var(--vert-action); color: #fff; border-color: var(--vert-action); animation: pastilleAllume 300ms var(--courbe-ressort); }
+html.js .etape.est-courante .etape__pastille { background: var(--ambre); color: var(--vert-nuit); border-color: var(--ambre); box-shadow: 0 0 0 6px rgba(252, 185, 1, .22); }
+@keyframes pastilleAllume { from { transform: scale(.8); } to { transform: scale(1); } }
+html:is(.mouvement-reduit, .anim-pause) .etape.est-allumee .etape__pastille { animation: none; }
+
+/* Téléphone, sélecteur d'étape (proposition de la maquette) : téléphone seulement, et avec JS */
+.selecteur-etape { display: none; position: relative; }
+html.js .selecteur-etape { display: flex; gap: 6px; margin-bottom: var(--e4); }
+.selecteur-etape button {
+  flex: 1; min-height: var(--cible); padding: 0 var(--e2); border: 0; border-radius: var(--r-pastille);
+  background: var(--sable); color: var(--encre); font: 600 0.9375rem/1.1 var(--police-titre); cursor: pointer;
+  transition: background var(--duree-micro) var(--courbe-sortie), color var(--duree-micro) var(--courbe-sortie);
+}
+.selecteur-etape button[aria-pressed="true"] { background: var(--vert-nuit); color: var(--creme); }
+.selecteur-etape button:not([aria-pressed="true"]):hover { background: var(--filet); }
+.comment__visuel { display: flex; flex-direction: column; align-items: center; justify-self: center; width: 100%; }
+.comment__visuel .selecteur-etape { align-self: stretch; }
+
+.comment__telephone { --tel-echelle: .72; }
+.comment__telephone .telephone__ecran { background: var(--creme); }
+@media (max-width: 379px) { .comment__telephone { --tel-echelle: .68; } }
+
+/* Changement d'écran : fondu avec un glissement de 12 px, 400 ms (mouvement réduit : fondu de 200 ms) */
+.comment__telephone .ecran.ecran--entre { animation: ecranGlisse 400ms var(--courbe-sortie) both; }
+@keyframes ecranGlisse {
+  from { opacity: 0; transform: scale(var(--tel-echelle)) translateY(12px); }
+  to { opacity: 1; transform: scale(var(--tel-echelle)); }
+}
+html:is(.mouvement-reduit, .anim-pause) .comment__telephone .ecran.ecran--entre { animation: ecranFondu 200ms linear both; }
+@keyframes ecranFondu { from { opacity: 0; } to { opacity: 1; } }
+
+@media (min-width: 900px) {
+  .comment__grille { grid-template-columns: minmax(0, 1fr) auto; gap: var(--e8); align-items: start; }
+  .comment__visuel { position: sticky; top: calc(var(--barre-fine) + var(--e5)); width: auto; }
+  .comment__telephone { --tel-echelle: .8; }
+  /* Le bas de la colonne laisse le téléphone en place jusqu'à la dernière étape */
+  .comment { padding-bottom: var(--e5); }
+  .comment__colonne { padding-bottom: 180px; }
+  .etapes { margin-top: var(--e8); gap: 0; }
+  .etape { gap: 28px; min-height: 220px; }
+  .etape__pastille { width: 64px; height: 64px; font-size: 1.75rem; }
+  .etape__corps { padding-top: 4px; }
+  .etape__corps h3 { font-size: 1.625rem; }
+  .etape__corps p { margin-top: var(--e2); font-size: var(--t-base); line-height: 1.5; }
+  html.js .etape.est-courante .etape__pastille { box-shadow: 0 0 0 8px rgba(252, 185, 1, .22); }
+  .selecteur-etape, html.js .selecteur-etape { display: none; }
+}
+/* Écrans peu hauts : le téléphone, qui reste en place, ne doit pas dépasser de la fenêtre */
+@media (min-width: 900px) and (max-height: 820px) { .comment__telephone { --tel-echelle: .66; } }
+
+/* ---------- Écrans du téléphone de la section 3 (pixels « téléphone », 390 × 844) ---------- */
+.ecran--clair { background: var(--creme); color: var(--encre); }
+.ecran--nuit { background: var(--vert-nuit); color: var(--creme); }
+
+/* Question */
+.qu-haut { display: flex; align-items: center; gap: 16px; height: 56px; margin-top: 40px; padding: 0 20px; font-size: 28px; color: var(--encre); }
+.qu-progres { position: relative; flex: 1; height: 8px; border-radius: 4px; background: var(--filet); }
+.qu-progres span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--vert-action); }
+.qu-haut--plan .qu-progres { margin-right: 48px; }
+.qu-passer { font: 600 17px/1 var(--police-titre); color: var(--vert-action); }
+.qu-titre { margin: 24px 20px 0; font: 600 30px/1.2 var(--police-titre); color: var(--vert-action); }
+.qu-aide { margin: 10px 20px 0; font-size: 16px; color: var(--encre-douce); }
+.qu-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 26px 20px 0; }
+.qu-tuile {
+  position: relative; height: 146px; box-sizing: border-box; padding: 16px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border: 2px solid var(--filet); border-radius: 24px; background: var(--papier);
+}
+.qu-tuile--choisie { border-color: var(--vert-action); background: var(--vert-pale-2); }
+.qu-coche { position: absolute; right: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--vert-action); color: #fff; display: grid; place-items: center; font-size: 20px; }
+.qu-picto { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 30px; }
+.qu-nom { font: 600 19px/1.2 var(--police-titre); color: var(--encre); }
+.qu-bouton, .pl-parti { background: var(--vert-action); color: #fff; }
+.qu-bouton { position: absolute; left: 20px; right: 20px; bottom: 24px; height: 56px; border-radius: 999px; display: grid; place-items: center; font: 600 19px/1 var(--police-titre); }
+
+/* Le plan de Maryam */
+.pl-titre { margin: 14px 20px 0; font: 600 34px/1.15 var(--police-titre); color: var(--vert-action); }
+.pl-aide { margin: 6px 20px 0; font-size: 16px; color: var(--encre-douce); }
+.pl-carte { margin: 16px 16px 0; padding: 16px; border-radius: 28px; background: var(--papier); box-shadow: 0 1px 2px rgba(11, 43, 34, .06), 0 10px 24px -16px rgba(11, 43, 34, .25); }
+.pl-carte + .pl-carte { margin-top: 12px; }
+.pl-carte__entete { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pl-carte__titre { display: block; font: 600 19px/1.2 var(--police-titre); color: var(--encre); }
+.pl-carte__info { font: 700 13px/1.3 var(--police-texte); color: var(--encre-douce); white-space: nowrap; }
+.pl-routine { margin-top: 2px; font-size: 14px; color: var(--encre-douce); }
+.pl-ligne { display: flex; align-items: center; gap: 14px; padding: 8px 0; }
+.pl-ligne--entete { padding: 0; }
+.pl-picto { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; flex: none; font-size: 26px; }
+.pl-ligne__texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pl-ligne__nom { font: 600 18px/1.2 var(--police-texte); color: var(--encre); }
+.pl-ligne__cat { font-size: 14px; color: var(--encre-douce); }
+.pl-ligne__cat--petit { font-size: 13px; }
+.pl-etoiles { display: inline-flex; align-items: center; gap: 2px; height: 30px; padding: 0 10px 0 6px; border-radius: 999px; background: var(--ambre); color: var(--vert-nuit); font: 600 16px/1 var(--police-titre); }
+.pl-etoiles .ic { font-size: 18px; }
+.pl-puces { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pl-puces span { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--vert-pale); color: var(--vert-action); font: 700 14px/1 var(--police-texte); }
+.pl-carte--coran { display: flex; align-items: center; gap: 14px; }
+.pl-coran__duree { font: 700 14px/1.3 var(--police-texte); color: var(--encre); }
+.pl-bas { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; padding: 20px 16px 24px; background: var(--creme); }
+.pl-ajuster, .pl-parti { height: 56px; border-radius: 999px; display: grid; place-items: center; font: 600 19px/1 var(--police-titre); }
+.pl-ajuster { flex: 1; box-sizing: border-box; border: 2px solid var(--vert-action); color: var(--vert-action); }
+.pl-parti { flex: 1.3; }
+
+/* Célébration (sans verset, D6) */
+.br-rayons { position: absolute; left: 0; top: -40px; width: 390px; height: 700px; opacity: .9; }
+.br-rayons span { position: absolute; left: 165px; top: -40px; width: 60px; height: 300px; border-radius: 30px; background: var(--vert-profond); transform-origin: 30px 340px; transform: rotate(var(--r)); }
+.br-etoile { position: absolute; }
+.br-etoile--1 { left: 40px; top: 96px; font-size: 16px; color: var(--ambre); }
+.br-etoile--2 { left: 328px; top: 140px; font-size: 12px; color: var(--creme); }
+.br-centre { position: absolute; left: 0; right: 0; top: 180px; display: flex; flex-direction: column; align-items: center; padding: 0 24px; text-align: center; }
+.br-halo { width: 150px; height: 150px; border-radius: 50%; background: rgba(252, 185, 1, .14); display: grid; place-items: center; }
+.br-disque { width: 112px; height: 112px; border-radius: 50%; background: var(--ambre); color: var(--vert-nuit); display: grid; place-items: center; font-size: 60px; }
+.br-mot { margin-top: 14px; font: 700 15px/1.3 var(--police-texte); letter-spacing: .08em; color: var(--ambre); }
+.br-titre { margin-top: 10px; font: 600 38px/1.1 var(--police-titre); }
+.br-sous-titre { margin-top: 14px; font-size: 17px; color: var(--gris-clair); }
+.br-bouton { position: absolute; left: 24px; right: 24px; bottom: 28px; height: 62px; border-radius: 999px; background: var(--ambre); color: var(--vert-nuit); display: grid; place-items: center; font: 600 20px/1 var(--police-titre); }
+
+/* ==========================================================================
+   4 · Essayez vous-même (proposition) : la démo jouable « Ma journée »
+   ========================================================================== */
+.essai { padding: var(--e5) 0; }
+.essai__panneau {
+  position: relative; overflow: hidden; display: grid; gap: var(--e4);
+  padding: var(--e5) var(--e4) 20px; border-radius: 32px;
+  background: var(--vert-nuit); color: var(--creme);
+}
+.essai__panneau > * { position: relative; z-index: 1; }
+.essai__deco { position: absolute; z-index: 0; display: block; pointer-events: none; }
+.essai__deco--croissant { right: 20px; top: 22px; width: 28px; height: 28px; color: var(--ambre); }
+.essai__deco--etoile-creme { right: 64px; top: 44px; width: 12px; height: 12px; color: var(--creme); }
+.essai__deco--etoile-ambre { left: 8%; bottom: 40px; width: 10px; height: 10px; color: var(--ambre); }
+.essai__etiquettes { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.pastille-titre--nuit { background: var(--vert-foret); color: var(--creme); }
+.pastille-titre--nuit .ic { color: var(--ambre); }
+.essai h2 { margin-top: 14px; font-size: clamp(1.875rem, 1.25rem + 2.7vw, 3.125rem); line-height: 1.1; color: var(--creme); }
+.essai__phrase { margin-top: var(--e3); max-width: 440px; font-size: 1rem; line-height: 1.5; color: var(--gris-clair); text-wrap: pretty; }
+.essai__note { margin-top: 14px; font: 700 var(--t-petit)/1.4 var(--police-texte); color: var(--gris-clair); }
+.essai__sans-js { display: none; }
+html:not(.js) .essai__sans-js { display: block; margin-top: 14px; font-size: 0.9375rem; line-height: 1.5; color: var(--gris-clair); }
+html:not(.js) .essai__bouton { display: none; }
+.essai__bouton { margin-top: 4px; }
+.essai__demo { min-width: 0; }
+
+.bouton-contour {
+  display: inline-flex; align-items: center; gap: var(--e2); min-height: var(--cible); padding: 0 20px 0 14px;
+  border: 1.5px solid var(--gris-clair); border-radius: var(--r-pastille); background: transparent; color: var(--creme);
+  font: 600 1.0625rem/1 var(--police-titre); cursor: pointer;
+  transition: background var(--duree-micro) var(--courbe-sortie), transform var(--duree-micro) var(--courbe-sortie);
+}
+.bouton-contour .ic { font-size: 22px; }
+.bouton-contour:hover { background: var(--vert-foret); }
+.bouton-contour:active { transform: translateY(2px); }
+
+/* La carte de la démo */
+.demo { position: relative; padding: 15px; border-radius: 28px; background: var(--vert-foret); color: var(--creme); }
+.demo [hidden] { display: none !important; }
+.demo__entete { display: flex; align-items: center; gap: var(--e3); }
+.demo__avatar { flex: none; width: 45px; height: 45px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; outline: 3px solid var(--ambre); outline-offset: 2px; }
+.demo__identite { flex: 1; min-width: 0; }
+.demo__titre { display: block; font: 600 1.3125rem/1.1 var(--police-titre); }
+.demo__compteur {
+  display: inline-flex; align-items: center; gap: 3px; height: 29px; margin-top: 6px; padding: 0 12px 0 8px;
+  border-radius: var(--r-pastille); background: var(--ambre); color: var(--vert-nuit);
+  font: 600 0.9375rem/1 var(--police-titre); font-variant-numeric: tabular-nums; transform-origin: 30% 50%;
+}
+.demo__compteur .ic { font-size: 19px; }
+.demo__anneau { position: relative; flex: none; width: 65px; height: 65px; }
+.demo__anneau svg { width: 100%; height: 100%; }
+.demo__piste { stroke: rgba(183, 201, 192, .22); stroke-width: 10; }
+.demo__plein { stroke: var(--vert-vif); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 238.8 238.8; }
+.anneau { transition: stroke-dashoffset 400ms var(--courbe-sortie), stroke-opacity 150ms linear; }
+.anneau.r0 { stroke-dashoffset: 238.8; stroke-opacity: 0; }
+.anneau.r1 { stroke-dashoffset: 179.1; }
+.anneau.r2 { stroke-dashoffset: 119.4; }
+.anneau.r3 { stroke-dashoffset: 59.7; }
+.anneau.r4 { stroke-dashoffset: 0; }
+.demo__progression { position: absolute; inset: 0; display: grid; place-items: center; font: 600 1.0625rem/1 var(--police-titre); font-variant-numeric: tabular-nums; }
+
+.demo__missions { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.mission {
+  position: relative; box-sizing: border-box; min-height: 72px; padding: 10px;
+  display: flex; align-items: center; gap: 10px; border-radius: 22px; background: var(--vert-profond);
+}
+.mission__picto { width: 48px; height: 48px; border-radius: 15px; flex: none; display: grid; place-items: center; font-size: 26px; color: var(--vert-nuit); transition: opacity var(--duree-micro) var(--courbe-sortie); }
+.mission__picto--ambre { background: var(--ambre); }
+.mission__picto--corail { background: var(--corail); }
+.mission__picto--citron { background: var(--citron); }
+.mission__texte { flex: 1; min-width: 0; }
+.mission__titre { display: block; font: 600 1rem/1.2 var(--police-titre); color: var(--creme); transition: opacity var(--duree-micro) var(--courbe-sortie); }
+.mission__etoiles { display: flex; gap: 1px; margin-top: 3px; color: var(--ambre); font-size: 18px; }
+.mission.fait .mission__picto, .mission.fait .mission__titre { opacity: .78; }
+
+/* Bouton de coche : cible de 56 px (60 px sur ordinateur) */
+.coche {
+  flex: none; box-sizing: border-box; width: 56px; height: 56px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; font-size: 28px; cursor: pointer;
+  border: 3px dashed var(--ambre); background: transparent; color: var(--ambre);
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+.coche:hover { background: rgba(252, 185, 1, .16); }
+.coche:active { transform: scale(.94); }
+.coche:disabled { cursor: default; }
+.coche.fait { border-style: solid; background: var(--ambre); color: var(--vert-nuit); animation: cochePop 250ms var(--courbe-ressort); }
+.coche .coche__pleine { display: none; }
+.coche.fait .coche__pleine { display: block; }
+.coche.fait .coche__vide { display: none; }
+@keyframes cochePop { 0% { transform: scale(.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* « Encore N missions » puis « Ta journée est complète ! » */
+.demo__etat { position: relative; margin-top: var(--e3); min-height: 64px; }
+.demo__reste {
+  display: flex; align-items: center; justify-content: center; gap: var(--e2); min-height: 64px; padding: 0 var(--e3);
+  box-sizing: border-box; border: 2px dashed rgba(183, 201, 192, .45); border-radius: 24px;
+  font: 600 0.9375rem/1.25 var(--police-titre); color: var(--gris-clair); text-align: center;
+}
+.demo__reste .ic { font-size: 22px; }
+.demo__bravo {
+  display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 18px; box-sizing: border-box;
+  border-radius: 24px; background: var(--ambre); color: var(--vert-nuit);
+  animation: demoBravo 400ms var(--courbe-ressort) 450ms both;
+}
+.demo__bravo-rond { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--vert-nuit); color: var(--ambre); display: grid; place-items: center; font-size: 26px; }
+.demo__bravo-texte { flex: 1; min-width: 0; }
+.demo__bravo-titre { display: block; font: 600 1.375rem/1.15 var(--police-titre); }
+.demo__bravo-detail { display: block; font: 700 var(--t-petit)/1.3 var(--police-texte); }
+@keyframes demoBravo { 0% { opacity: 0; transform: translateY(8px) scale(.96); } 100% { opacity: 1; transform: none; } }
+
+/* Étoile qui s'envole vers le compteur (créée par js/demo.js) et pluie d'étoiles douce (une fois) */
+.demo__vol { position: absolute; z-index: 5; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; color: var(--ambre); pointer-events: none; }
+.demo__vol svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 1px var(--vert-nuit)); }
+.demo__pluie { position: absolute; inset: 0; z-index: 6; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.goutte { position: absolute; top: 0; display: block; animation: demoPluie 1200ms cubic-bezier(.4, 0, .7, 1) both; }
+@keyframes demoPluie {
+  0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { transform: translateY(560px) rotate(200deg); opacity: 0; }
+}
+
+/* Mouvement réduit ou pause : coches et compteur en fondu de 150 ms, ni envol ni pluie */
+html:is(.mouvement-reduit, .anim-pause) .demo__vol,
+html:is(.mouvement-reduit, .anim-pause) .demo__pluie { display: none; }
+html:is(.mouvement-reduit, .anim-pause) .coche.fait { animation: demoFondu 150ms linear; }
+html:is(.mouvement-reduit, .anim-pause) .demo__bravo { animation: demoFondu 150ms linear both; }
+html:is(.mouvement-reduit, .anim-pause) .anneau,
+html:is(.mouvement-reduit, .anim-pause) .coche,
+html:is(.mouvement-reduit, .anim-pause) .mission__picto,
+html:is(.mouvement-reduit, .anim-pause) .mission__titre { transition-duration: 150ms; }
+@keyframes demoFondu { from { opacity: .2; } to { opacity: 1; } }
+
+@media (min-width: 900px) {
+  .essai { padding: var(--e5) 0; }
+  .essai__panneau { padding: 48px 40px; border-radius: 40px; gap: var(--e5); justify-items: start; }
+  .essai__demo { width: 100%; max-width: 500px; }
+  .essai h2 { margin-top: 18px; }
+  .essai__phrase { margin-top: 18px; font-size: 1.1875rem; }
+  .essai__deco--croissant { right: auto; left: 45%; top: 52px; width: 34px; height: 34px; }
+  .essai__deco--etoile-creme { right: auto; left: 42%; top: 120px; }
+  .demo { padding: 18px; border-radius: 32px; }
+  .demo__entete { gap: var(--e3); height: 76px; }
+  .demo__avatar { width: 52px; height: 52px; }
+  .demo__titre { font-size: 1.5rem; }
+  .demo__compteur { height: 34px; padding: 0 12px 0 8px; font-size: 1.125rem; }
+  .demo__compteur .ic { font-size: 22px; }
+  .demo__anneau { width: 76px; height: 76px; }
+  .demo__progression { font-size: 1.25rem; }
+  .demo__missions { margin-top: var(--e4); gap: 10px; }
+  .mission { min-height: 84px; padding: 12px; gap: 12px; border-radius: 26px; }
+  .mission__picto { width: 56px; height: 56px; border-radius: 18px; font-size: 30px; }
+  .mission__titre { font-size: 1.1875rem; }
+  .mission__etoiles { font-size: 20px; }
+  .coche { width: 60px; height: 60px; font-size: 30px; }
+  .demo__etat { min-height: 72px; }
+  .demo__reste, .demo__bravo { min-height: 72px; }
+  .demo__reste { font-size: 1.0625rem; }
+  .goutte { animation-duration: 1600ms; }
+}
+@media (min-width: 1000px) {
+  .essai__panneau {
+    padding: 64px 72px; column-gap: 64px; row-gap: 0; align-items: center; justify-items: stretch;
+    grid-template-columns: minmax(0, 1fr) 500px; grid-template-areas: "texte demo" "bouton demo";
+  }
+  .essai__texte { grid-area: texte; align-self: end; }
+  .essai__demo { grid-area: demo; }
+  .essai__bouton { grid-area: bouton; align-self: start; margin-top: 28px; }
+  .essai__deco--etoile-creme { left: 42%; top: 120px; }
+}
+
+/* ==========================================================================
+   5 · Les missions et les étoiles
+   ========================================================================== */
+.trio { display: grid; gap: var(--e4); margin-top: var(--e6); }
+@media (min-width: 900px) {
+  .trio { margin-top: var(--e7); max-width: 640px; margin-left: auto; margin-right: auto; gap: var(--e5); }
+}
+@media (min-width: 1100px) {
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+}
+
+.carte-info {
+  box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; padding: 18px;
+  border-radius: var(--r-grand); background: var(--papier); box-shadow: var(--ombre-carte); color: var(--encre);
+}
+@media (min-width: 900px) { .carte-info { padding: var(--e5); } }
+.carte-info__entete { display: flex; align-items: center; gap: var(--e3); }
+.carte-info__entete--entre { justify-content: space-between; }
+.carte-info__titre { font: 600 1.375rem/1.2 var(--police-titre); color: var(--encre); }
+.carte-info__sous-titre { font-size: var(--t-petit); color: var(--encre-douce); }
+.carte-info__compte { font: 700 var(--t-petit)/1.2 var(--police-texte); color: var(--encre-douce); }
+.carte-info__icone { width: 44px; height: 44px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 26px; }
+.carte-info__icone--nuit { background: var(--vert-nuit); color: var(--ambre); }
+.carte-info__icone--ambre { background: var(--ambre); color: var(--vert-nuit); }
+.carte-info__icone--rond { width: 52px; height: 52px; border-radius: 50%; font-size: 28px; box-shadow: 0 0 0 5px rgba(252, 185, 1, .2); }
+.carte-info__note { margin-top: auto; padding-top: var(--e3); font-size: 0.875rem; line-height: 1.45; color: var(--encre-douce); }
+
+/* Missions : catégories et lignes */
+.categories { list-style: none; margin: var(--e4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--e2); }
+.categories li { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 8px; border-radius: var(--r-pastille); font: 700 0.875rem/1 var(--police-texte); }
+.categories .ic { font-size: 20px; }
+.liste-missions { list-style: none; margin: var(--e4) 0 0; padding: 0; }
+.liste-missions li { display: flex; align-items: center; gap: var(--e3); padding: var(--e2) 0; border-top: 1px solid rgba(229, 218, 198, .6); }
+.picto-carre { width: 44px; height: 44px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 24px; }
+.liste-missions__texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.liste-missions__nom { font: 700 1rem/1.25 var(--police-texte); }
+.liste-missions__cat { font-size: 0.8125rem; color: var(--encre-douce); }
+.pastille-etoiles { display: inline-flex; align-items: center; gap: 2px; flex: none; height: 30px; padding: 0 10px 0 6px; border-radius: var(--r-pastille); background: var(--ambre); color: var(--vert-nuit); font: 600 1rem/1 var(--police-titre); }
+.pastille-etoiles .ic { font-size: 18px; }
+
+/* Niveaux : jauge et liste */
+.niveau-jauge { margin-top: var(--e4); }
+.niveau-jauge__bornes { display: flex; justify-content: space-between; font: 700 0.8125rem/1.3 var(--police-texte); color: var(--encre-douce); }
+.jauge { position: relative; height: 14px; margin-top: 6px; border-radius: 7px; background: var(--filet); overflow: hidden; }
+.jauge__plein {
+  position: absolute; inset: 0; border-radius: 7px; background: var(--vert-vif);
+  transform: translateX(-53.3%);   /* 34 étoiles sur le palier de 20 à 50 : 47 % */
+  transition: transform 700ms var(--courbe-sortie);
+}
+html.js .jauge:not(.est-remplie) .jauge__plein { transform: translateX(-100%); }
+html:is(.mouvement-reduit, .anim-pause) .jauge__plein { transform: translateX(-53.3%) !important; transition: none; }
+.niveau-jauge__reste { margin-top: var(--e2); font: 700 var(--t-petit)/1.35 var(--police-texte); }
+.niveaux { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.niveau { display: flex; align-items: center; gap: var(--e3); min-height: 44px; padding: 0 10px; border-radius: 14px; }
+.niveau--courant { background: var(--ambre-pale); }
+.niveau__rond { width: 36px; height: 36px; flex: none; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; font-size: 20px; border: 2px dashed var(--gris-vert); color: var(--gris-vert); }
+.niveau--atteint .niveau__rond { border: 0; background: var(--ambre); color: var(--vert-nuit); }
+.niveau__nom { flex: 1; min-width: 0; font: 600 1.0625rem/1.2 var(--police-titre); color: var(--encre-douce); }
+.niveau--atteint .niveau__nom { color: var(--encre); }
+.niveau__qui { font: 700 0.6875rem/1 var(--police-texte); letter-spacing: .04em; text-transform: uppercase; color: var(--ambre-texte); }
+.niveau__seuil { min-width: 54px; text-align: right; font: 700 var(--t-petit)/1 var(--police-texte); color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+
+/* Badges : dévoilés un à un (échelle .6 → 1 et fondu, 400 ms, ressort doux) */
+.badges { list-style: none; margin: var(--e4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px var(--e2); }
+.badge { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; transition: opacity 400ms var(--courbe-sortie), transform 400ms var(--courbe-ressort); transition-delay: var(--delai, 0ms); }
+.badge__rond { width: 60px; height: 60px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; font-size: 29px; border: 2px dashed var(--gris-vert); color: var(--gris-vert); }
+.badge--obtenu .badge__rond { border: 0; background: var(--ambre); color: var(--vert-nuit); font-size: 30px; box-shadow: 0 0 0 4px rgba(252, 185, 1, .22); }
+.badge__nom { font: 700 0.75rem/1.25 var(--police-texte); color: var(--encre-douce); }
+.badge--obtenu .badge__nom { color: var(--encre); }
+html.js .badges:not(.est-devoile) .badge { opacity: 0; transform: scale(.6); }
+html:is(.mouvement-reduit, .anim-pause) .badge { opacity: 1 !important; transform: none !important; transition: none; }
+@media (min-width: 900px) {
+  .badge__rond { width: 64px; height: 64px; }
+  .jauge__plein { transition-duration: 900ms; }
+}
+
+/* ==========================================================================
+   Bornes du chemin (voir css/chemin.css) : une borne est un point par lequel passe le sentier.
+   Jusqu'à 1299 px : le sentier passe au centre, derrière les blocs (fond de page) ; il longe les pastilles des étapes.
+   Dès 1300 px : il passe dans la marge, comme dans les planches (x = 50 et x = 1392 sur 1440).
+   Elles sont dans des éléments qui ne bougent pas (jamais dans un bloc .entree).
+   ========================================================================== */
+.borne--coince-etoile { left: 50%; bottom: 32px; }
+.borne--coince-a, .borne--coince-b { display: none; }
+
+.borne--etape { left: 24px; top: 24px; }
+.borne--etape-etoile { display: none; }
+.borne--comment-entree, .borne--comment-avant, .borne--comment-sortie { display: none; }
+.borne--comment-etoile-mobile { left: 50%; bottom: 32px; }
+.borne--selecteur { left: 50%; top: -12px; }
+
+.borne--essai-etoile, .borne--essai-sortie { display: none; }
+
+.borne--missions-entree, .borne--missions-sortie { display: none; }
+.borne--missions-etoile { left: 50%; bottom: 32px; }
+
+@media (min-width: 900px) {
+  .borne--etape { left: 32px; top: 32px; }
+  .borne--selecteur { display: none; }
+}
+
+@media (min-width: 1300px) {
+  .borne--coince-etoile { left: calc(100% - 48px); top: 46%; bottom: auto; }
+  .borne--coince-a { display: block; left: calc(100% - 96px); bottom: 44px; }
+  .borne--coince-b { display: block; left: 220px; bottom: 44px; }
+
+  .borne--comment-entree { display: block; left: 48px; top: 40px; }
+  .borne--comment-avant { display: block; left: 48px; top: 300px; }
+  .borne--etape-etoile { display: block; left: 32px; top: 132px; }
+  .borne--comment-sortie { display: block; left: 48px; bottom: 24px; }
+  .borne--comment-etoile-mobile { display: none; }
+
+  .borne--essai-etoile { display: block; left: 48px; top: 50%; }
+  .borne--essai-sortie { display: block; left: 48px; bottom: 0; }
+
+  .borne--missions-entree { display: block; left: 48px; top: 0; }
+  .borne--missions-etoile { left: 48px; top: 56%; bottom: auto; }
+  .borne--missions-sortie { display: block; left: 48px; bottom: 0; }
+}

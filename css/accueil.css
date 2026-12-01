@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Section 1 · Accueil (planches B-Accueil-1440 et B-Accueil-390).
+   Le texte ne bouge jamais : il est lisible dès le premier affichage, avant toute animation.
+   ========================================================================== */
+
+.accueil {
+  position: relative;
+  padding: var(--e5) 0 150px;
+  overflow-x: hidden;   /* repli */
+  overflow-x: clip;     /* rien ne déborde sur le côté, sans créer de zone de défilement */
+}
+.accueil__grille { position: relative; display: grid; gap: var(--e7); }
+
+/* ---------- Texte ---------- */
+.accueil__texte { position: relative; z-index: 2; max-width: 680px; }
+.accueil__public {
+  display: inline-flex; align-items: center; gap: var(--e2);
+  min-height: 32px; padding: var(--e1) var(--e3) var(--e1) var(--e2);
+  border-radius: var(--r-pastille); background: var(--sable);
+  font: 700 0.8125rem/1.3 var(--police-texte); color: var(--encre);
+}
+.accueil__public .ic { width: 18px; height: 18px; flex: none; color: var(--vert-action); }
+.seulement-large { display: none; }
+
+.accueil h1 {
+  margin-top: var(--e4);
+  font-size: clamp(2.625rem, 1.8rem + 2.6vw, 3.625rem);   /* 42 px à 390, 58 px à 1440 */
+  line-height: 1.07;
+  max-width: 13ch;
+}
+.accueil__accent { display: block; color: var(--vert-action); }
+.accueil__accroche {
+  margin-top: var(--e4); max-width: 540px;
+  font-size: var(--t-base); line-height: 1.5; color: var(--encre-douce); text-wrap: pretty;
+}
+
+.accueil__stores { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3) var(--e4); margin-top: var(--e5); }
+/* Badges officiels Google Play et App Store (T3) : 48 px de haut (40 minimum), espace libre d'un quart de sa hauteur */
+.badge-store { display: inline-block; padding: 12px; margin: -12px; border-radius: var(--r-petit); }
+.badge-store img { display: block; height: 48px; width: auto; }
+.accueil__iphone {
+  display: inline-flex; align-items: center; min-height: var(--cible);
+  font: 600 1rem/1.2 var(--police-titre); color: var(--vert-foret);
+}
+
+.accueil__confiance {
+  display: flex; align-items: flex-start; gap: var(--e2); margin-top: var(--e4);
+  font: 700 var(--t-petit)/1.4 var(--police-texte); color: var(--encre-douce);
+}
+.accueil__confiance .ic { width: 20px; height: 20px; flex: none; color: var(--vert-action); }
+
+/* QR code : ordinateur seulement */
+.accueil__qr { display: none; align-items: center; gap: var(--e4); margin-top: 28px; }
+.accueil__qr img { width: 112px; height: 112px; flex: none; border-radius: var(--r-petit); }
+.accueil__qr p { max-width: 230px; font-size: 0.9375rem; line-height: 1.45; color: var(--encre-douce); }
+.accueil__qr strong { color: var(--encre); font-weight: 700; }
+
+/* ---------- Visuel : téléphone et cartes ---------- */
+.accueil__visuel { position: relative; z-index: 1; justify-self: center; margin-top: var(--e5); }
+.accueil__telephone { --tel-echelle: .72; z-index: 1; }
+
+.carte-flottante {
+  position: absolute; z-index: 2; box-sizing: border-box;
+  padding: var(--e3); border-radius: 24px; background: var(--papier); box-shadow: var(--ombre-carte);
+  color: var(--encre);
+}
+/* Les cartes ne débordent que sur le bord du téléphone (cadre et marge intérieure de l'écran, une
+   vingtaine de pixels) : jamais sur un libellé ni un bouton de l'écran. Sous 900 px, le téléphone prend
+   toute la largeur : une seule carte, sous le téléphone, à cheval sur son bord bas ; le sentier passe à gauche.
+   De 900 à 999 px, aucune : la colonne de texte touche le téléphone et le sentier passe dessous.
+   De 1000 à 1299 px, une seule carte (à gauche du téléphone) ; les deux à partir de 1300 px. */
+.carte-flottante--soir { display: flex; align-items: center; gap: 10px; width: 192px; right: -33px; top: -30px; }
+.carte-flottante--demande { width: 216px; right: -33px; top: calc(100% - 4px); }
+/* Jusqu'à 1299 px, la carte du soir n'a pas de place libre (elle couvrirait le texte de l'accroche) */
+@media (max-width: 1299px) {
+  .carte-flottante--soir { display: none; }
+}
+@media (min-width: 900px) and (max-width: 999px) {
+  .carte-flottante--demande { display: none; }
+}
+.carte-flottante__avatar { position: relative; flex: none; width: 40px; height: 40px; }
+.carte-flottante__avatar img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
+.carte-flottante__lune {
+  position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--ambre); color: var(--vert-nuit);
+  box-shadow: 0 0 0 2px var(--papier);
+}
+.carte-flottante__lune .ic { width: 13px; height: 13px; }
+.carte-flottante__texte { display: block; min-width: 0; }
+.carte-flottante__sur-titre { display: block; font: 700 0.75rem/1.3 var(--police-texte); color: var(--encre-douce); }
+.carte-flottante__titre { display: block; font: 600 0.9375rem/1.2 var(--police-titre); color: var(--encre); }
+.carte-flottante--demande .carte-flottante__titre { white-space: nowrap; }
+.carte-flottante__detail { display: none; margin-top: 2px; font-size: 0.8125rem; line-height: 1.35; color: var(--encre-douce); }
+.carte-flottante__ligne { display: flex; align-items: center; gap: 10px; }
+.carte-flottante__picto {
+  flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--ambre-pale); color: var(--ambre-texte);
+}
+.carte-flottante__picto .ic { width: 22px; height: 22px; }
+.carte-flottante__actions { display: flex; gap: var(--e2); margin-top: 10px; }
+.carte-flottante__accorder, .carte-flottante__plus-tard {
+  flex: 1; height: 36px; border-radius: var(--r-pastille); display: grid; place-items: center;
+  font: 600 0.875rem/1 var(--police-titre);
+}
+.carte-flottante__accorder { background: var(--vert-action); color: #fff; }
+.carte-flottante__plus-tard { display: none; border: 1.5px solid var(--gris-clair); color: var(--encre-douce); }
+
+/* Flottement doux (boucles de décor : arrêtées par la pause et le mouvement réduit, voir gabarit.css) */
+@keyframes accueilFlotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+html.js .carte-flottante--soir { animation: accueilFlotte 7s ease-in-out infinite; }
+html.js .carte-flottante--demande { animation: accueilFlotte 11s ease-in-out -6s infinite; }
+html.js .accueil__deco--croissant { animation: accueilFlotte 9s ease-in-out -3s infinite; }
+html.js .accueil__deco--etoile-1 { animation: accueilFlotte 7s ease-in-out infinite; }
+html.js .accueil__deco--etoile-2 { animation: accueilFlotte 11s ease-in-out -6s infinite; }
+
+/* ---------- Décor ---------- */
+.accueil__deco { position: absolute; z-index: 0; display: block; pointer-events: none; }
+.accueil__deco--croissant { width: 32px; height: 32px; right: 40px; top: 92px; color: var(--ambre); }
+.accueil__deco--etoile-1 { width: 12px; height: 12px; right: 26px; top: 34px; color: var(--ambre); }
+.accueil__deco--etoile-2 { display: none; width: 12px; height: 12px; color: var(--orange); }
+.accueil__deco--point-1, .accueil__deco--point-2 { display: none; border-radius: 50%; background: var(--filet); }
+
+/* ---------- Bornes du chemin (téléphone : le sentier longe le bord gauche) ---------- */
+.borne--accueil-depart { left: calc(100% - 44px); top: calc(100% + 20px); }
+.borne--accueil-etoile { left: 14px; top: -44px; }
+.borne--accueil-bord-1 { left: -22px; top: 82px; }
+.borne--accueil-bord-2 { left: -16px; top: 602px; }
+.borne--accueil-sortie { left: 44px; top: calc(100% + 146px); }
+
+@media (max-width: 379px) {
+  .accueil__telephone { --tel-echelle: .68; }
+  .carte-flottante--soir, .carte-flottante--demande { right: -20px; }
+  .borne--accueil-bord-1 { left: -20px; }
+  .borne--accueil-bord-2 { left: -16px; top: 570px; }
+}
+
+/* ---------- Ordinateur ---------- */
+@media (min-width: 900px) {
+  .accueil { padding: var(--e7) 0 150px; }
+  .accueil__grille { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--e7); }
+  .accueil__public { min-height: 36px; padding-right: var(--e4); font-size: var(--t-petit); }
+  .accueil__public .ic { width: 20px; height: 20px; }
+  .seulement-large { display: inline; }
+  .seulement-etroit { display: none; }
+  .accueil h1 { margin-top: 20px; max-width: none; }
+  .accueil__accroche { margin-top: 22px; font-size: var(--t-grand); }
+  .accueil__stores { margin-top: 30px; }
+  .accueil__confiance { margin-top: 20px; align-items: center; }
+  .accueil__qr { display: flex; }
+
+  .accueil__visuel { justify-self: end; margin-top: calc(-1 * var(--e5)); }
+  .accueil__telephone { --tel-echelle: .72; }
+
+  .carte-flottante { padding: 14px; }
+  /* Ordinateur : les cartes à gauche du téléphone, l'une sous l'autre, à cheval sur son bord gauche
+     (au-dessus de l'étoile du chemin, posée à gauche du bas du téléphone ; la carte du soir dès 1300 px) */
+  .carte-flottante--soir { gap: 12px; width: 270px; right: auto; left: -256px; top: 236px; padding-right: var(--e4); }
+  .carte-flottante--demande { width: 240px; right: auto; left: -226px; top: 404px; }
+  .carte-flottante__avatar, .carte-flottante__avatar img { width: 48px; height: 48px; }
+  .carte-flottante__lune { width: 24px; height: 24px; }
+  .carte-flottante__lune .ic { width: 16px; height: 16px; }
+  .carte-flottante__titre { font-size: 1.0625rem; }
+  .carte-flottante__detail { display: block; }
+  .carte-flottante__picto { width: 44px; height: 44px; border-radius: 14px; }
+  .carte-flottante__picto .ic { width: 24px; height: 24px; }
+  .carte-flottante__actions { margin-top: var(--e3); }
+  .carte-flottante__accorder, .carte-flottante__plus-tard { height: 40px; font-size: 0.9375rem; }
+  .carte-flottante__plus-tard { display: grid; }
+
+  .accueil__deco--croissant { width: 40px; height: 40px; right: 48px; top: 52px; }
+  .accueil__deco--etoile-1 { width: 16px; height: 16px; right: auto; left: 66%; top: 12px; }
+  .accueil__deco--etoile-2 { display: block; right: 44px; top: 382px; }
+  .accueil__deco--point-1 { display: block; width: 6px; height: 6px; left: 55.5%; top: 532px; }
+  .accueil__deco--point-2 { display: block; width: 5px; height: 5px; right: 59px; top: 212px; }
+
+  /* Ordinateur : départ sous le texte, étoile à gauche du bas du téléphone, sortie sous le téléphone */
+  .borne--accueil-depart { left: 20px; top: calc(100% + 96px); }
+  .borne--accueil-etoile { left: -120px; top: calc(100% - 11px); }
+  .borne--accueil-bord-1, .borne--accueil-bord-2 { display: none; }
+  .borne--accueil-sortie { left: calc(100% - 42px); top: calc(100% + 150px); }
+}
+@media (min-width: 1100px) {
+  .accueil__telephone { --tel-echelle: .8; }
+}

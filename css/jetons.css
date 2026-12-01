@@ -1,0 +1,81 @@
+/* Jetons du site vitrine, piste « Le chemin ».
+   Valeurs lues dans docs/design/site-vitrine/piste-b/*.dc.html et docs/design/maquette/source/.
+   Règles : vert -> ambre -> crème seulement. Pas de bleu, de violet, d'indigo ni de rose.
+   L'ambre et le vert vif ne portent jamais de texte blanc : texte sombre dessus. */
+:root {
+  /* --- Couleurs : verts --- */
+  --vert-nuit: #002C23;      /* titres, pied de page, ciel de nuit */
+  --vert-profond: #063D30;   /* fonds sombres, survol des boutons sombres */
+  --vert-foret: #0E5241;     /* liens, survol */
+  --vert-action: #017746;    /* bouton principal (texte blanc : contraste 5,4:1) */
+  --vert-vif: #01B44B;       /* accents, coches ; jamais de texte blanc dessus */
+  --vert-menthe: #CFF0DA;    /* pastilles claires */
+  --citron: #B5CF4A;         /* feuillage, décor */
+
+  /* --- Couleurs : ambre et orange --- */
+  --ambre: #FCB901;          /* étoiles, anneau de focus ; texte sombre dessus */
+  --ambre-pale: #FFF0BF;     /* fonds doux */
+  --orange: #F08A00;         /* décor du coucher de soleil */
+  --ambre-texte: #9A5200;    /* ambre assez foncé pour du texte sur crème (5,4:1) */
+
+  /* --- Couleurs : encres et fonds --- */
+  --encre: #0B2B22;          /* texte courant */
+  --encre-douce: #4F6259;    /* texte secondaire (contraste 6:1 sur crème) */
+  --gris-vert: #6E857A;      /* détails, non porteur de texte courant */
+  --gris-clair: #B7C9C0;     /* traits discrets */
+  --filet: #E5DAC6;          /* bordures */
+  --sable: #F4ECDD;          /* fonds de cartes, survol */
+  --creme: #FCF5ED;          /* fond de page */
+  --papier: #FFFDF8;         /* surfaces claires, barre opaque */
+
+  /* --- Polices --- */
+  --police-titre: 'Fredoka', 'Nunito Sans', system-ui, sans-serif;
+  --police-texte: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --police-arabe: 'Amiri', 'Noto Naskh Arabic', serif;
+
+  /* --- Tailles de texte (fluides entre 390 et 1440 px) --- */
+  --t-petit: 0.875rem;                          /* 14 px : mentions */
+  --t-base: 1.0625rem;                          /* 17 px : texte courant */
+  --t-grand: 1.25rem;                           /* 20 px : phrase d'accroche */
+  --t-h3: 1.375rem;                             /* 22 px */
+  --t-h2: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);   /* 28 à 40 px */
+  --t-h1: clamp(2.25rem, 1.4rem + 3.4vw, 3.625rem); /* 36 à 58 px */
+  --interligne-titre: 1.08;
+  --interligne-texte: 1.6;
+
+  /* --- Espacements (échelle de 4) --- */
+  --e1: 4px;  --e2: 8px;  --e3: 12px; --e4: 16px;
+  --e5: 24px; --e6: 32px; --e7: 48px; --e8: 64px; --e9: 96px;
+  --gouttiere: 16px;         /* marge latérale minimale, mobile */
+  --largeur-max: 1200px;     /* colonne du site */
+  --cible: 48px;             /* taille minimale d'une cible tactile */
+
+  /* --- Barre du haut --- */
+  --barre-haut: 80px;        /* au sommet de la page */
+  --barre-fine: 60px;        /* une fois la page défilée */
+
+  /* --- Rayons --- */
+  --r-petit: 8px;
+  --r-carte: 20px;
+  --r-grand: 28px;
+  --r-pastille: 999px;
+
+  /* --- Ombres (teintées de vert nuit) --- */
+  --ombre-carte: 0 1px 2px rgba(11,43,34,.06), 0 10px 24px -14px rgba(11,43,34,.25), 0 18px 40px -24px rgba(11,43,34,.3);
+  --ombre-barre: 0 1px 0 rgba(11,43,34,.06), 0 8px 24px -16px rgba(11,43,34,.35);
+  --ombre-telephone: 0 2px 4px rgba(11,43,34,.08), 0 40px 70px -30px rgba(11,43,34,.45);
+  --halo-focus: 0 0 0 4px rgba(252,185,1,.18);
+
+  /* --- Mouvement : trois vitesses --- */
+  --duree-micro: 200ms;      /* survol, appui, bascule (150 à 250 ms) */
+  --duree-entree: 500ms;     /* entrée d'une section (400 à 600 ms) */
+  --duree-decor: 8s;         /* boucles de décor : étoiles, nuages, soleil (4 à 12 s) */
+  --duree-sequence: 12s;     /* grande séquence du téléphone et du chemin */
+  --cascade: 60ms;           /* décalage entre éléments d'un même groupe */
+  --montee: 24px;            /* distance de montée à l'entrée */
+
+  /* --- Courbes --- */
+  --courbe-ressort: cubic-bezier(.34, 1.56, .64, 1);  /* « ressort doux » : léger dépassement, pour le ludique */
+  --courbe-sortie: cubic-bezier(.2, .8, .2, 1);       /* ease-out : texte, fondus, apparitions */
+  --courbe-trace: cubic-bezier(.4, 0, .3, 1);         /* tracé du sentier */
+}
