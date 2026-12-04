@@ -94,16 +94,38 @@
 .ligne--non { color: var(--encre-douce); }
 .ligne--non .ic { color: var(--gris-clair); }
 
-/* Avant la sortie (D12) : ce qu'est une famille pionnière, collé au bouton qui y mène */
+/* Avant la sortie (D12) : ce qu'est une famille pionnière, collé au bouton qui y mène.
+   Bloc clair sur le vert de la carte, titre en grand : on voit tout de suite qu'on parle d'autre chose que la liste. */
 .offre__pionniere {
-  margin-top: 18px; padding: 12px 14px; border-radius: 16px;
-  background: rgba(252, 185, 1, .12); border: 1px solid rgba(252, 185, 1, .5);
-  font: 400 0.9375rem/1.45 var(--police-texte); color: var(--creme);
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-top: 20px; padding: 16px; border-radius: 18px;
+  background: var(--ambre-pale); color: var(--vert-nuit);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .55);
 }
-.offre__pionniere b { color: var(--ambre); }
-.offre__pionniere-titre { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font: 600 1.0625rem/1.25 var(--police-titre); color: var(--ambre); }
-.offre__pionniere-titre .ic { flex: none; width: 22px; height: 22px; }
-.offre__pionniere + .offre__bouton { margin-top: 12px; }
+.offre__pionniere-rond {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--ambre); color: var(--vert-nuit);
+}
+.offre__pionniere-rond .ic { width: 26px; height: 26px; }
+.offre__pionniere-sur { font: 800 0.75rem/1.2 var(--police-texte); letter-spacing: .06em; text-transform: uppercase; color: var(--ambre-texte); }
+.offre__pionniere-titre {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px;
+  font: 600 1.375rem/1.15 var(--police-titre); color: var(--vert-nuit);
+}
+.offre__pionniere-places {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--r-pastille);
+  background: var(--vert-nuit); color: var(--ambre); font: 700 0.8125rem/1 var(--police-texte); white-space: nowrap;
+}
+.offre__pionniere-texte { margin-top: 6px; font: 400 0.9375rem/1.45 var(--police-texte); color: var(--encre); }
+.offre__pionniere-texte b { color: var(--vert-nuit); font-weight: 800; }
+.offre__pionniere + .offre__bouton { margin-top: 14px; }
+@media (min-width: 900px) {
+  .offre__pionniere { gap: 14px; padding: 18px 20px; }
+  .offre__pionniere-rond { width: 52px; height: 52px; }
+  .offre__pionniere-rond .ic { width: 30px; height: 30px; }
+  .offre__pionniere-titre { font-size: 1.5rem; }
+  .offre__pionniere-texte { font-size: 1rem; }
+}
 
 .offre__bouton {
   display: flex; align-items: center; justify-content: center; gap: var(--e2);
