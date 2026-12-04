@@ -94,6 +94,17 @@
 .ligne--non { color: var(--encre-douce); }
 .ligne--non .ic { color: var(--gris-clair); }
 
+/* Avant la sortie (D12) : ce qu'est une famille pionnière, collé au bouton qui y mène */
+.offre__pionniere {
+  margin-top: 18px; padding: 12px 14px; border-radius: 16px;
+  background: rgba(252, 185, 1, .12); border: 1px solid rgba(252, 185, 1, .5);
+  font: 400 0.9375rem/1.45 var(--police-texte); color: var(--creme);
+}
+.offre__pionniere b { color: var(--ambre); }
+.offre__pionniere-titre { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font: 600 1.0625rem/1.25 var(--police-titre); color: var(--ambre); }
+.offre__pionniere-titre .ic { flex: none; width: 22px; height: 22px; }
+.offre__pionniere + .offre__bouton { margin-top: 12px; }
+
 .offre__bouton {
   display: flex; align-items: center; justify-content: center; gap: var(--e2);
   min-height: 52px; margin-top: 18px; border-radius: var(--r-pastille); box-sizing: border-box;
