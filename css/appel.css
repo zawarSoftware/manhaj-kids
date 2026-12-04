@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Appels avant la sortie (lot 1) : barre d'appel en bas de l'écran (js/appel.js) et rappels pionniers.
+   Langage de l'offre pionnière : ambre pâle, rond ambre, pastille vert nuit (comme l'encadré de la carte Premium).
+   ========================================================================== */
+
+/* ---------- Barre d'appel ----------
+   Repliée : le bouton « Pause des animations » seul, à sa place habituelle (en bas à gauche).
+   Ouverte (moins de 900 px, classe posée par js/appel.js) : barre vert nuit sur toute la largeur, la pause en icône,
+   l'offre et « Rejoindre ». Sans JS, la barre reste repliée. */
+.appel {
+  position: fixed; left: var(--e4); bottom: calc(var(--e4) + env(safe-area-inset-bottom, 0px)); z-index: 60;
+  display: flex; align-items: center; gap: 10px;
+}
+.appel .pause-anim { position: static; }
+body > .appel { flex: 0 0 auto; }
+body.menu-bloque .appel { display: none; }
+.appel__offre { display: none; }
+
+.appel__texte { display: flex; flex-direction: column; min-width: 0; }
+.appel__titre { font: 600 1rem/1.2 var(--police-titre); color: var(--creme); }
+.appel__detail { margin-top: 2px; font: 700 0.8125rem/1.3 var(--police-texte); color: var(--ambre); }
+.appel__bouton { flex: none; min-height: 44px; padding: 0 20px; font-size: 1.0625rem; }
+
+@media (max-width: 899px) {
+  .appel.est-ouverte {
+    left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 12px; padding: 8px; border-radius: 22px;
+    background: var(--vert-nuit);
+    box-shadow: 0 2px 6px rgba(0, 44, 35, .2), 0 18px 40px -16px rgba(0, 44, 35, .65);
+    animation: appelOuvre 320ms var(--courbe-sortie);
+  }
+  .appel.se-ferme { animation: appelFerme 180ms var(--courbe-sortie) forwards; }
+  .appel.vient-de-fermer { animation: appelPillule 240ms var(--courbe-sortie); }
+
+  /* La pause devient une icône ronde ; son nom reste lu (texte masqué, pas retiré) */
+  .appel.est-ouverte .pause-anim {
+    flex: none; justify-content: center; width: 44px; min-height: 44px; height: 44px; padding: 0;
+    border-color: rgba(252, 245, 237, .25); background: transparent; color: var(--creme); box-shadow: none; opacity: 1;
+  }
+  .appel.est-ouverte .pause-anim:hover { background: var(--vert-profond); }
+  .appel.est-ouverte .pause-anim[aria-pressed="true"] { background: rgba(252, 185, 1, .16); border-color: var(--ambre); }
+  .appel.est-ouverte .pause-anim__texte {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .appel.est-ouverte .appel__offre { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: space-between; gap: 10px; }
+}
+/* Petits téléphones : tout tient sur une ligne (sous 360 px, « · 3 mois offerts » laisse la place) */
+@media (max-width: 399px) {
+  .appel.est-ouverte { gap: 8px; padding: 6px; }
+  .appel.est-ouverte .appel__offre { gap: 8px; }
+  .appel__bouton { padding: 0 14px; font-size: 1rem; }
+}
+@media (max-width: 359px) {
+  .appel__titre { font-size: 0.875rem; }
+  .appel__plus { display: none; }
+}
+
+@keyframes appelOuvre { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes appelFerme { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(16px); } }
+@keyframes appelPillule { from { opacity: 0; } to { opacity: 1; } }
+/* Pause ou mouvement réduit : la barre apparaît et disparaît sans animation (une animation en pause la laisserait invisible) */
+html.anim-pause .appel, html.mouvement-reduit .appel { animation: none !important; }
+
+/* ---------- Rappels pionniers (après la démo, après l'espace parent) ---------- */
+.rappel-place { margin-top: var(--e6); }
+.rappel {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px;
+  max-width: 980px; margin: 0 auto; padding: 18px 16px;
+  border: 1.5px solid var(--ambre); border-radius: 22px; background: var(--ambre-pale); color: var(--encre);
+  box-shadow: var(--ombre-carte);
+}
+.rappel__rond {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--ambre); color: var(--vert-nuit);
+}
+.rappel__rond .ic { width: 28px; height: 28px; }
+.rappel__sur { font: 800 0.75rem/1.2 var(--police-texte); letter-spacing: .06em; text-transform: uppercase; color: var(--ambre-texte); }
+.rappel__titre { margin-top: 4px; font: 600 1.375rem/1.2 var(--police-titre); color: var(--vert-nuit); text-wrap: balance; }
+.rappel__phrase { margin-top: 6px; font-size: 1rem; line-height: 1.5; color: var(--encre); text-wrap: pretty; }
+.rappel__phrase b { font-weight: 800; color: var(--vert-nuit); }
+.rappel .insecable { white-space: nowrap; }
+.rappel__actions { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.rappel__bouton { min-height: 52px; font-size: 1.125rem; }
+.rappel__lien {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--cible);
+  font: 700 0.9375rem/1.3 var(--police-texte); color: var(--vert-foret);
+}
+.rappel__lien:hover { color: var(--vert-action); }
+
+@media (min-width: 900px) {
+  .rappel-place { margin-top: var(--e7); }
+  .rappel { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 22px 26px; }
+  .rappel__rond { width: 56px; height: 56px; }
+  .rappel__rond .ic { width: 32px; height: 32px; }
+  .rappel__titre { font-size: 1.5rem; }
+  .rappel__actions { grid-column: auto; align-items: center; }
+}

@@ -1,7 +1,9 @@
 /* Page « Rejoindre » (D12) : formulaire d'inscription à la communauté et aux familles pionnières.
    L'envoi appelle la fonction inscrire_sur_le_site du projet Supabase (migration 20261204180000_inscriptions_site.sql
    de l'app), avec la clé publique de MK.reglages.inscriptions. La base revérifie tout : ce script ne fait que guider.
-   Réglages (js/reglages.js) : inscriptions {adresse, cle}, whatsapp, pionnieres. */
+   Réglages (js/reglages.js) : inscriptions {adresse, cle}, whatsapp, pionnieres.
+   Adresse de la page : ?pionniere coche la case « famille pionnière » (boutons « Devenir famille pionnière » de l'accueil) ;
+   ?depuis=instagram coche la tuile de provenance (MK.depuis, js/gabarit.js). */
 (function () {
   'use strict';
   var form = document.querySelector('[data-formulaire]');
@@ -40,10 +42,12 @@
   }
 
   /* ----- Les détails des pionnières suivent la case et le téléphone ----- */
-  var telephone = function () {
-    var coche = form.querySelector('input[name="telephone"]:checked');
-    return coche ? coche.value : '';
+  var coche = function (nom) {
+    var el = form.querySelector('input[name="' + nom + '"]:checked');
+    return el ? el.value : '';
   };
+  var telephone = function () { return coche('telephone'); };
+  var provenance = function () { return coche('provenance'); };
   var majDetails = function (ouverture) {
     var pionniere = casePionniere.checked;
     details.hidden = !pionniere;
@@ -70,6 +74,7 @@
   var ADRESSE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   var cibleErreur = function (nom) {
     if (nom === 'telephone') return form.querySelector('.rj-choix');
+    if (nom === 'provenance') return form.querySelector('[data-sources]');
     return champ(nom);
   };
   var montrerErreur = function (nom, texte) {
@@ -88,6 +93,9 @@
     if (cible.type === 'checkbox') cible.closest('.rj-case').removeAttribute('data-invalide');
     else cible.removeAttribute('aria-invalid');
   };
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="provenance"]'), function (r) {
+    r.addEventListener('change', function () { effacerErreur('provenance'); });
+  });
   ['prenom', 'email', 'ages', 'compte_google', 'engagement', 'consentement'].forEach(function (nom) {
     var el = champ(nom);
     el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () { effacerErreur(nom); });
@@ -95,7 +103,7 @@
   champ('email').addEventListener('change', function () { if (casePionniere.checked) majDetails(false); });
 
   var focaliser = function (nom) {
-    var el = nom === 'telephone' ? form.querySelector('input[name="telephone"]') : champ(nom);
+    var el = (nom === 'telephone' || nom === 'provenance') ? form.querySelector('input[name="' + nom + '"]') : champ(nom);
     if (el) el.focus();
   };
 
@@ -121,6 +129,7 @@
       if (telephone() === 'android' && !ADRESSE.test(google)) fautes.push(['compte_google', google ? 'Cette adresse ne semble pas complète : vérifiez-la.' : 'Écrivez l’adresse du compte Google de votre téléphone.']);
       if (!champ('engagement').checked) fautes.push(['engagement', 'Cochez cette case pour demander une place pionnière.']);
     }
+    if (!provenance()) fautes.push(['provenance', 'Choisissez comment vous avez connu Manhaj Kids.']);
     if (!champ('consentement').checked) fautes.push(['consentement', 'Cochez cette case pour vous inscrire.']);
     return fautes;
   };
@@ -157,14 +166,15 @@
     ages: 'Écrivez des âges de 0 à 17 ans, pour 10 enfants au plus.',
     compte_google: 'Cette adresse n’a pas été acceptée : vérifiez-la.',
     engagement: 'Cochez cette case pour demander une place pionnière.',
-    consentement: 'Cochez cette case pour vous inscrire.'
+    consentement: 'Cochez cette case pour vous inscrire.',
+    provenance: 'Choisissez comment vous avez connu Manhaj Kids.'
   };
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (envoiEnCours || !branche) return;
     alerte.hidden = true;
-    ['prenom', 'email', 'telephone', 'ages', 'compte_google', 'engagement', 'consentement'].forEach(effacerErreur);
+    ['prenom', 'email', 'telephone', 'ages', 'compte_google', 'engagement', 'provenance', 'consentement'].forEach(effacerErreur);
 
     var fautes = verifier();
     if (fautes.length) {
@@ -184,7 +194,7 @@
       p_email: champ('email').value.trim(),
       p_telephone: telephone(),
       p_consentement: true,
-      p_provenance: champ('provenance').value || null,
+      p_provenance: provenance(),
       p_pionniere: pionniere
     };
     if (pionniere) {
@@ -225,6 +235,22 @@
       bouton.textContent = 'Je m’inscris';
     });
   });
+
+  /* ----- Partage après l'envoi : places pionnières complètes, le petit mot n'en parle plus ----- */
+  var partage = $('.rj-partager');
+  if (partage && !placesOuvertes && partage.getAttribute('data-href-complet')) {
+    partage.href = partage.getAttribute('data-href-complet');
+  }
+
+  /* ----- Ce que dit l'adresse : case pionnière et provenance cochées d'avance ----- */
+  var parametres = null;
+  try { parametres = new URLSearchParams(window.location.search); } catch (e) { /* vieux navigateur */ }
+  if (parametres && parametres.has('pionniere') && placesOuvertes) casePionniere.checked = true;
+  var source = window.MK && MK.depuis ? MK.depuis() : '';
+  if (source && !provenance()) {
+    var tuile = form.querySelector('input[name="provenance"][value="' + source + '"]');
+    if (tuile) tuile.checked = true;
+  }
 
   majDetails(false);
 })();

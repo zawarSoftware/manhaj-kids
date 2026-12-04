@@ -43,6 +43,37 @@
   font: 600 1rem/1.2 var(--police-titre); color: var(--vert-foret);
 }
 
+/* Avant la sortie : l'offre pionnière sous le bouton, même langage que l'encadré de la carte Premium
+   (fond ambre pâle, rond ambre, pastille « 50 places » vert nuit). Toute la carte est le lien. */
+.accueil__pionniere {
+  display: flex; align-items: center; gap: 12px;
+  max-width: 470px; margin-top: var(--e4); padding: 12px 14px 12px 12px;
+  border: 1.5px solid var(--ambre); border-radius: 18px; background: var(--ambre-pale);
+  color: var(--encre); text-decoration: none;
+  transition: border-color var(--duree-micro) var(--courbe-sortie), transform var(--duree-micro) var(--courbe-sortie), box-shadow var(--duree-micro) var(--courbe-sortie);
+}
+.accueil__pionniere:hover { color: var(--encre); border-color: var(--vert-action); box-shadow: var(--ombre-carte); }
+.accueil__pionniere:active { transform: scale(.98); }
+.accueil__pionniere-rond {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--ambre); color: var(--vert-nuit);
+}
+.accueil__pionniere-rond .ic { width: 26px; height: 26px; }
+.accueil__pionniere-texte { display: block; flex: 1; min-width: 0; }
+.accueil__pionniere-titre {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  font: 600 1.125rem/1.2 var(--police-titre); color: var(--vert-nuit);
+}
+.accueil__pionniere-places {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--r-pastille);
+  background: var(--vert-nuit); color: var(--ambre); font: 700 0.8125rem/1 var(--police-texte); white-space: nowrap;
+}
+.accueil__pionniere-detail { display: block; margin-top: 4px; font-size: 0.9375rem; line-height: 1.4; color: var(--encre); }
+.accueil__pionniere-detail b { font-weight: 800; color: var(--vert-nuit); }
+.accueil__pionniere-fleche { flex: none; width: 22px; height: 22px; color: var(--vert-action); transition: transform var(--duree-micro) var(--courbe-sortie); }
+.accueil__pionniere:hover .accueil__pionniere-fleche { transform: translateX(3px); }
+html.mouvement-reduit .accueil__pionniere-fleche { transition: none; }
+
 .accueil__confiance {
   display: flex; align-items: flex-start; gap: var(--e2); margin-top: var(--e4);
   font: 700 var(--t-petit)/1.4 var(--police-texte); color: var(--encre-douce);
@@ -145,6 +176,8 @@ html.js .accueil__deco--etoile-2 { animation: accueilFlotte 11s ease-in-out -6s 
   .accueil h1 { margin-top: 20px; max-width: none; }
   .accueil__accroche { margin-top: 22px; font-size: var(--t-grand); }
   .accueil__stores { margin-top: 30px; }
+  .accueil__pionniere { margin-top: 20px; padding: 14px 18px 14px 14px; gap: 14px; }
+  .accueil__pionniere-titre { font-size: 1.25rem; }
   .accueil__confiance { margin-top: 20px; align-items: center; }
   .accueil__qr { display: flex; }
 

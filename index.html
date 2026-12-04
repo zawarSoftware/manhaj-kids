@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="css/sections-b.css">
 <link rel="stylesheet" href="css/sections-c.css">
 <link rel="stylesheet" href="css/sections-d.css">
+<link rel="stylesheet" href="css/appel.css">
 <script src="js/reglages.js"></script>
 <script src="js/mouvement.js" defer></script>
 <script src="js/gabarit.js" defer></script>
@@ -50,6 +51,7 @@
 <script src="js/questions.js" defer></script>
 <script src="js/dernier.js" defer></script>
 <script src="js/chemin.js" defer></script>
+<script src="js/appel.js" defer></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -166,7 +168,7 @@
         <span class="sr-only" data-compteur-texte>0 étoile ramassée le long du chemin</span>
       </p>
       <!-- Sortie (D12) : avant la sortie, le bouton mène à la page Rejoindre ; « Télécharger » attend dans le gabarit. -->
-      <a class="bouton" href="rejoindre/" data-avant-sortie>Je m’inscris</a>
+      <a class="bouton" href="rejoindre/" data-avant-sortie>Rejoindre</a>
       <template data-apres-sortie><a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">
         <svg class="barre__ico-telecharger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
         Télécharger
@@ -184,7 +186,7 @@
   <a href="#comment-ca-marche">Comment ça marche</a>
   <a href="#tarifs" data-premium-only>Tarifs</a>
   <a href="#questions">Questions</a>
-  <a class="bouton" href="rejoindre/" data-avant-sortie>Je m’inscris</a>
+  <a class="bouton" href="rejoindre/" data-avant-sortie>Rejoindre</a>
   <template data-apres-sortie><a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">Télécharger</a></template>
 </div>
 
@@ -218,6 +220,15 @@
         <a class="bouton bouton--grand" href="rejoindre/">Rejoindre la communauté</a>
         <p class="accueil__iphone">Bientôt sur Android et iPhone</p>
       </div>
+      <!-- Avant la sortie (lot 1) : l'offre pionnière dès le premier écran ; ?pionniere coche la case du formulaire. -->
+      <a class="accueil__pionniere" href="rejoindre/?pionniere" data-avant-sortie>
+        <span class="accueil__pionniere-rond" aria-hidden="true"><svg class="ic"><use href="#i-medaille"/></svg></span>
+        <span class="accueil__pionniere-texte">
+          <span class="accueil__pionniere-titre">Familles pionnières <span class="accueil__pionniere-places">50 places</span></span>
+          <span class="accueil__pionniere-detail">L’application avant sa sortie et <b>3 mois de Premium offerts</b></span>
+        </span>
+        <svg class="ic accueil__pionniere-fleche" aria-hidden="true"><use href="#i-chevron-droite"/></svg>
+      </a>
       <template data-apres-sortie>
       <div class="accueil__stores">
         <!-- Badges officiels (T3), fichiers d'origine non retouchés, même hauteur (48 px, 40 minimum) ; css/accueil.css donne
@@ -232,7 +243,7 @@
 
       <p class="accueil__confiance">
         <svg class="ic" aria-hidden="true"><use href="#i-bouclier"/></svg>
-        <span>Sans publicité · sans traceur<template data-premium-only> · 7 jours de Premium offerts</template></span>
+        <span>Sans publicité · sans traceur<template data-premium-only><template data-apres-sortie> · 7 jours de Premium offerts</template></template></span>
       </p>
 
       <!-- QR code : ordinateur seulement (900 px et plus). Généré par tool/site/qr.mjs. Après la sortie seulement (D12). -->
@@ -696,6 +707,21 @@
       </div>
     </div>
   </div>
+  <!-- Rappel avant la sortie (lot 1, css/appel.css) : la barre d'appel se replie quand il est à l'écran. -->
+  <div class="conteneur rappel-place" data-avant-sortie>
+    <aside class="rappel entree" aria-labelledby="rappel-essai-titre">
+      <span class="rappel__rond" aria-hidden="true"><svg class="ic"><use href="#i-medaille"/></svg></span>
+      <div class="rappel__texte">
+        <p class="rappel__sur">Avant la sortie · 50 places</p>
+        <p class="rappel__titre" id="rappel-essai-titre">Maryam fait ça chaque jour. Et vos enfants&nbsp;?</p>
+        <p class="rappel__phrase">Les familles pionnières ont l’application avant tout le monde, avec <b>3 mois de Premium offerts</b>.</p>
+      </div>
+      <div class="rappel__actions">
+        <a class="bouton rappel__bouton" href="rejoindre/?pionniere">Devenir famille pionnière</a>
+        <a class="rappel__lien" href="rejoindre/">ou être prévenu de la sortie</a>
+      </div>
+    </aside>
+  </div>
   <span class="borne borne--essai-etoile" data-chemin aria-hidden="true"></span>
   <span class="borne borne--essai-sortie" data-chemin="passage" aria-hidden="true"></span>
 </section>
@@ -1110,6 +1136,21 @@
         <p>Chaque vendredi, à l’entrée de votre espace, ce qui a bien marché et ce qui peut changer.</p>
       </li>
     </ul>
+  </div>
+  <!-- Rappel avant la sortie (lot 1, css/appel.css) : la barre d'appel se replie quand il est à l'écran. -->
+  <div class="conteneur rappel-place" data-avant-sortie>
+    <aside class="rappel entree" aria-labelledby="rappel-parent-titre">
+      <span class="rappel__rond" aria-hidden="true"><svg class="ic"><use href="#i-medaille"/></svg></span>
+      <div class="rappel__texte">
+        <p class="rappel__sur">Avant la sortie · 50 places</p>
+        <p class="rappel__titre" id="rappel-parent-titre">Tout cela, chez vous avant la sortie</p>
+        <p class="rappel__phrase">Testez Manhaj Kids en <span class="insecable">avant-première</span> avec vos enfants : vos retours décident des prochaines améliorations.</p>
+      </div>
+      <div class="rappel__actions">
+        <a class="bouton rappel__bouton" href="rejoindre/?pionniere">Devenir famille pionnière</a>
+        <a class="rappel__lien" href="rejoindre/">ou être prévenu de la sortie</a>
+      </div>
+    </aside>
   </div>
   <span class="borne borne--parent-gauche" data-chemin="passage" aria-hidden="true"></span>
   <span class="borne borne--parent-etoile" data-chemin aria-hidden="true"></span>
@@ -1566,7 +1607,7 @@
             <p class="offre__pionniere-texte">L’application en avant-première et <b>3 mois de Premium offerts</b>, contre vos retours.</p>
           </div>
         </div>
-        <a class="offre__bouton offre__bouton--ambre" href="rejoindre/#inscription" data-avant-sortie><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg>Devenir famille pionnière</a>
+        <a class="offre__bouton offre__bouton--ambre" href="rejoindre/?pionniere" data-avant-sortie><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg>Devenir famille pionnière</a>
         <template data-apres-sortie><a class="offre__bouton offre__bouton--ambre" href="https://play.google.com/store/apps/details?id=com.manhajkids.app" data-vers-store><svg class="ic" aria-hidden="true"><use href="#i-telecharger"/></svg>Essayer Premium 7 jours</a></template>
       </article>
     </div>
@@ -1741,10 +1782,25 @@
   </div>
 </footer>
 
-<button class="pause-anim" type="button" data-pause-anim aria-pressed="false">
-  <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
-  <svg class="ico-lecture" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>
-  Pause des animations
-</button>
+<!-- Barre d'appel (js/appel.js, css/appel.css) : en bas de l'écran, avec le bouton « Pause des animations ».
+     Téléphone et tablette : quand le bouton du haut est passé, la barre s'ouvre sur l'offre pionnière et « Rejoindre » ;
+     elle se replie près des autres boutons (rappels, tarifs, dernier appel) et en fin de page. Ordinateur : la pause seule. -->
+<div class="appel" data-appel>
+  <button class="pause-anim" type="button" data-pause-anim aria-pressed="false">
+    <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+    <svg class="ico-lecture" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>
+    <span class="pause-anim__texte">Pause des animations</span>
+  </button>
+  <div class="appel__offre" data-appel-offre data-avant-sortie>
+    <p class="appel__texte"><span class="appel__titre">Familles pionnières</span><span class="appel__detail">50 places<span class="appel__plus"> · 3 mois offerts</span></span></p>
+    <a class="bouton bouton--ambre appel__bouton" href="rejoindre/">Rejoindre</a>
+  </div>
+  <template data-apres-sortie>
+  <div class="appel__offre" data-appel-offre>
+    <p class="appel__texte"><span class="appel__titre">Manhaj Kids</span><span class="appel__detail">Gratuit pour commencer</span></p>
+    <a class="bouton bouton--ambre appel__bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">Télécharger</a>
+  </div>
+  </template>
+</div>
 </body>
 </html>

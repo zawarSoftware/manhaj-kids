@@ -25,6 +25,24 @@
     });
   }
 
+  /* ----- D'où vient le visiteur (lot 2) : ?depuis=instagram dans le lien d'une bio. Gardé le temps de la visite
+     (sessionStorage, jamais envoyé ailleurs), pour cocher la bonne tuile « Comment avez-vous connu Manhaj Kids ? »
+     de la page Rejoindre, même après un passage par l'accueil. Le visiteur peut toujours la changer.
+     MK.depuis() -> instagram, tiktok, youtube, whatsapp, proche, autre, ou '' ----- */
+  var SOURCES = { instagram: 'instagram', insta: 'instagram', ig: 'instagram', tiktok: 'tiktok', tt: 'tiktok',
+    youtube: 'youtube', yt: 'youtube', whatsapp: 'whatsapp', wa: 'whatsapp', proche: 'proche', autre: 'autre' };
+  var CLE_DEPUIS = 'mk-depuis';
+  var lue = '';
+  try { lue = (new URLSearchParams(window.location.search).get('depuis') || '').trim().toLowerCase(); } catch (e) { /* vieux navigateur */ }
+  if (SOURCES[lue]) {
+    try { window.sessionStorage.setItem(CLE_DEPUIS, SOURCES[lue]); } catch (e) { /* stockage indisponible */ }
+  }
+  window.MK = window.MK || {};
+  MK.depuis = function () {
+    if (SOURCES[lue]) return SOURCES[lue];
+    try { return SOURCES[window.sessionStorage.getItem(CLE_DEPUIS)] || ''; } catch (e) { return ''; }
+  };
+
   /* ----- Barre : plus fine et opaque dès qu'on défile ----- */
   var barre = document.querySelector('[data-barre]');
   if (barre) {

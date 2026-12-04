@@ -1,12 +1,27 @@
-/* Page « Rejoindre » (D12) : la communauté et les familles pionnières, puis le formulaire d'inscription.
+/* Page « Rejoindre » (D12) : le formulaire dès le premier écran (lot 2), puis la communauté et les familles pionnières.
    Jetons de css/jetons.css, gabarit (barre, pied, boutons) de css/gabarit.css. Même langage que les cartes de tarifs :
    carte claire bordée pour ce qui est ouvert à tous, carte vert nuit et ambre pour l'offre réservée. */
 
 .ic { display: inline-block; width: 1em; height: 1em; flex: none; }
 
 /* ---------- Haut de page ---------- */
-.rj-haut { position: relative; padding: var(--e6) 0 var(--e7); overflow: hidden; }
-@media (min-width: 900px) { .rj-haut { padding: var(--e8) 0 var(--e8); } }
+.rj-haut { position: relative; padding: var(--e5) 0 var(--e8); overflow: hidden; }
+@media (min-width: 900px) { .rj-haut { padding: var(--e7) 0 var(--e8); } }
+
+/* Téléphone : promesse, formulaire, détail. Ordinateur : promesse et détail à gauche, formulaire à droite. */
+.rj-grille { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 980px) {
+  .rj-grille {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    grid-template-areas: "entete boite" "cartes boite";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--e7); align-items: start;
+  }
+  .rj-grille > .rj-entete { grid-area: entete; margin: 0; text-align: left; }
+  .rj-grille > .rj-entete .rj-chapo { margin-left: 0; }
+  .rj-grille > .rj-boite { grid-area: boite; margin: 0; }
+  .rj-grille > .rj-cartes { grid-area: cartes; margin-top: var(--e6); }
+}
 
 .rj-deco { position: absolute; pointer-events: none; }
 .rj-deco--croissant { width: 44px; height: 44px; top: 28px; right: 7%; color: var(--ambre); animation: rjFlotte 7s ease-in-out infinite; }
@@ -16,6 +31,8 @@
   .rj-deco--croissant { width: 30px; height: 30px; top: 12px; right: 4%; }
   .rj-deco--etoile-1 { top: 58px; right: 12%; }
 }
+/* Ordinateur : l'étoile reste dans la marge, à côté du formulaire */
+@media (min-width: 980px) { .rj-deco--etoile-1 { top: 190px; right: 3.5%; } }
 @keyframes rjFlotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes rjScintille { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 
@@ -27,17 +44,16 @@
   font: 700 var(--t-petit)/1.3 var(--police-texte);
 }
 .rj-pastille .ic { font-size: 18px; color: var(--vert-action); }
-.rj-entete h1 { margin-top: var(--e4); font-size: clamp(2.125rem, 1.4rem + 3vw, 3.5rem); line-height: 1.08; }
+.rj-entete h1 { margin-top: var(--e4); font-size: clamp(2.125rem, 1.4rem + 3vw, 3.25rem); line-height: 1.08; }
 .rj-accent { color: var(--vert-action); }
-.rj-chapo { max-width: 36em; margin: var(--e4) auto 0; font-size: 1.125rem; line-height: 1.55; color: var(--encre-douce); text-wrap: pretty; }
-.rj-date { max-width: 36em; margin: var(--e3) auto 0; font-size: 0.9375rem; line-height: 1.5; color: var(--encre-douce); }
+.rj-chapo { max-width: 36em; margin: var(--e3) auto 0; font-size: 1.0625rem; line-height: 1.5; color: var(--encre-douce); text-wrap: pretty; }
 @media (min-width: 900px) {
-  .rj-chapo { margin-top: var(--e5); font-size: var(--t-grand); }
+  .rj-chapo { margin-top: var(--e5); font-size: var(--t-grand); line-height: 1.55; }
 }
 
 /* ---------- Les deux cartes ---------- */
-.rj-cartes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 980px; margin: var(--e6) auto 0; }
-@media (min-width: 820px) { .rj-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: var(--e7); } }
+.rj-cartes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: 980px; margin: var(--e7) auto 0; }
+@media (min-width: 820px) and (max-width: 979px) { .rj-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
 
 .rj-carte { display: flex; flex-direction: column; min-width: 0; padding: 22px 20px; border-radius: 24px; }
 @media (min-width: 900px) { .rj-carte { padding: 28px 28px; } }
@@ -78,10 +94,11 @@
 .rj-carte--pionnieres .rj-carte__note { color: var(--gris-clair); }
 .rj-carte--pionnieres .rj-carte__note .ic { color: var(--ambre); }
 
+.rj-carte__note + .rj-carte__note { margin-top: 10px; }
+
 /* ---------- Formulaire ---------- */
-.rj-inscription { padding: 0 0 var(--e8); scroll-margin-top: var(--barre-fine); }
 .rj-boite {
-  max-width: 640px; margin: 0 auto; padding: 24px 18px 26px;
+  width: 100%; max-width: 640px; margin: var(--e5) auto 0; padding: 22px 18px 26px;
   border: 1.5px solid var(--filet); border-radius: 24px; background: var(--papier); box-shadow: var(--ombre-carte);
   /* Après l'envoi, la page remonte jusqu'ici : la barre du haut ne cache pas le message */
   scroll-margin-top: calc(var(--barre-fine) + var(--e5));
@@ -134,6 +151,27 @@ html.js .rj-sans-js { display: none; }
 .rj-option input:checked + span { border-color: var(--vert-action); background: var(--vert-menthe); color: var(--vert-nuit); box-shadow: inset 0 0 0 1px var(--vert-action); }
 .rj-choix[aria-invalid="true"] .rj-option span { border-color: var(--ambre-texte); }
 
+/* Comment avez-vous connu Manhaj Kids ? Six tuiles avec le logo du réseau, d'une seule couleur (palette du site) */
+.rj-sources__grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+@media (max-width: 359px) { .rj-sources__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rj-source { position: relative; display: block; cursor: pointer; }
+.rj-source input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rj-source span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 78px; padding: 10px 6px;
+  border: 1.5px solid var(--gris-clair); border-radius: 16px; background: #fff;
+  font: 600 0.9375rem/1.15 var(--police-titre); color: var(--encre); text-align: center;
+  transition: background var(--duree-micro) var(--courbe-sortie), border-color var(--duree-micro) var(--courbe-sortie), transform var(--duree-micro) var(--courbe-sortie);
+}
+.rj-source .ic { font-size: 26px; color: var(--vert-nuit); transition: transform var(--duree-micro) var(--courbe-ressort); }
+.rj-source:hover span { border-color: var(--gris-vert); }
+.rj-source:active span { transform: scale(.97); }
+.rj-source input:checked + span { border-color: var(--vert-action); background: var(--vert-menthe); color: var(--vert-nuit); box-shadow: inset 0 0 0 1px var(--vert-action); }
+.rj-source input:checked + span .ic { color: var(--vert-action); transform: scale(1.12); }
+.rj-source input:focus-visible + span { outline: 3px solid var(--ambre); outline-offset: 2px; box-shadow: var(--halo-focus); }
+.rj-sources[aria-invalid="true"] .rj-source span { border-color: var(--ambre-texte); }
+html.mouvement-reduit .rj-source .ic, html.mouvement-reduit .rj-source span { transition: none; }
+
 /* Cases à cocher */
 .rj-case { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; cursor: pointer; font-size: 0.9375rem; line-height: 1.5; }
 .rj-case input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--vert-action); cursor: pointer; }
@@ -142,14 +180,21 @@ html.js .rj-sans-js { display: none; }
   margin-top: 22px; padding: 16px; border: 1.5px solid var(--ambre); border-radius: 18px; background: var(--ambre-pale);
   font-size: 1rem;
 }
-.rj-case--grande .rj-case__texte b { display: block; font: 600 1.125rem/1.25 var(--police-titre); color: var(--vert-nuit); }
-.rj-case--grande .rj-case__texte span { display: block; margin-top: 4px; color: var(--encre); }
+.rj-case--grande .rj-case__texte b { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: 600 1.125rem/1.25 var(--police-titre); color: var(--vert-nuit); }
+.rj-case--grande .rj-case__texte > span { display: block; margin-top: 4px; color: var(--encre); }
+.rj-case--grande .rj-case__texte strong { font-weight: 800; color: var(--vert-nuit); }
+.rj-case__places {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 9px;
+  border-radius: var(--r-pastille); background: var(--vert-nuit); color: var(--ambre);
+  font: 700 0.75rem/1 var(--police-texte); white-space: nowrap;
+}
 .rj-case[data-invalide] input { outline: 2px solid var(--ambre-texte); outline-offset: 2px; }
 
 .rj-pionniere__details { margin-top: 6px; padding: 0 0 4px 16px; border-left: 3px dotted var(--ambre); }
 html.js .rj-pionniere__details.est-ouvert { animation: rjOuvre var(--duree-entree) var(--courbe-sortie); }
 @keyframes rjOuvre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 html.mouvement-reduit .rj-pionniere__details.est-ouvert { animation: none; }
+.rj-pionniere__note { margin-top: 14px; font-size: 0.875rem; line-height: 1.5; color: var(--encre-douce); }
 .rj-note-iphone { margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: var(--sable); font-size: 0.9375rem; line-height: 1.5; }
 
 .rj-erreur { margin-top: 6px; font: 700 0.9375rem/1.4 var(--police-texte); color: var(--ambre-texte); }
@@ -180,6 +225,20 @@ html.mouvement-reduit .rj-pionniere__details.est-ouvert { animation: none; }
 .rj-whatsapp .ic { font-size: 24px; }
 /* Petits téléphones : « Rejoindre sur WhatsApp » tient sur une ligne */
 @media (max-width: 400px) { .rj-whatsapp { width: 100%; padding: 0 16px; font-size: 1.0625rem; } }
+/* Partager à une autre famille : bouton au trait, sous l'étape principale */
+.rj-merci__partage { margin-top: var(--e5); padding-top: var(--e5); border-top: 1px dashed var(--filet); }
+.rj-merci__partage p:not(.rj-merci__titre-etape) { font-size: 0.9375rem; color: var(--encre-douce); }
+.rj-partager {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e2);
+  min-height: 52px; margin-top: 14px; padding: 0 24px;
+  border: 2px solid var(--vert-action); border-radius: var(--r-pastille); background: transparent;
+  font: 600 1.0625rem/1 var(--police-titre); color: var(--vert-action); text-decoration: none;
+  transition: background var(--duree-micro) var(--courbe-sortie);
+}
+.rj-partager:hover { background: var(--vert-menthe); color: var(--vert-nuit); }
+.rj-partager .ic { font-size: 22px; }
+@media (max-width: 400px) { .rj-partager { width: 100%; padding: 0 14px; } }
+
 html.js .rj-merci.est-ouvert { animation: rjOuvre var(--duree-entree) var(--courbe-sortie); }
 html.mouvement-reduit .rj-merci.est-ouvert { animation: none; }
 
