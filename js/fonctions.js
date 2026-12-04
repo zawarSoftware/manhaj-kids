@@ -86,8 +86,36 @@
   }
   window.addEventListener('hashchange', function () { depuisAncre(true); });
 
+  // Page ouverte sur l'ancre d'un panneau : le navigateur y défile lui-même, mais il calcule l'arrivée avant que
+  // les polices soient chargées (le texte au-dessus raccourcit ensuite, le panneau finit sous la barre). Une fois
+  // le défilement fini et les polices prêtes, on recale le panneau une fois, sauf si le visiteur a déjà bougé.
+  function recalerApresArrivee(i) {
+    var bouge = false, fini = false, attente = 0;
+    var marque = function () { bouge = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+      window.addEventListener(t, marque, { once: true, passive: true });
+    });
+    function recaler() {
+      if (fini) return;
+      fini = true;
+      window.removeEventListener('scroll', surDefil);
+      if (bouge || courant !== i || !panneaux[i]) return;
+      var marge = parseFloat(window.getComputedStyle(panneaux[i]).scrollMarginTop) || 0;
+      if (Math.abs(panneaux[i].getBoundingClientRect().top - marge) <= 2) return;
+      try { panneaux[i].scrollIntoView({ behavior: instant() ? 'instant' : 'smooth' }); } catch (e) { panneaux[i].scrollIntoView(true); }
+    }
+    function pret() {
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(recaler);
+      else recaler();
+    }
+    function surDefil() { window.clearTimeout(attente); attente = window.setTimeout(pret, 200); }
+    window.addEventListener('scroll', surDefil, { passive: true });
+    attente = window.setTimeout(pret, 600);
+  }
+
   var depart = 0;
   onglets.forEach(function (o, k) { if (o.getAttribute('aria-selected') === 'true') depart = k; });
   // Au chargement : le navigateur saute lui-même vers le panneau une fois qu'il est affiché
-  if (!depuisAncre(false)) choisir(depart, false);
+  if (depuisAncre(false)) recalerApresArrivee(courant);
+  else choisir(depart, false);
 })();
