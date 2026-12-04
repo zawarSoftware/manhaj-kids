@@ -51,7 +51,7 @@
 
 /* Sur téléphone (et jusqu'à 1299 px), le sentier passe au centre, derrière les blocs de texte : ils ont le fond de la page */
 @media (max-width: 1299px) {
-  .coince .entete-section, .comment .entete-section, .missions .entete-section, .cartes, .etape__corps, .selecteur-etape { background: var(--creme); }
+  .coince .entete-section, .comment .entete-section, .fonctions .entete-section, .cartes, .etape__corps, .selecteur-etape { background: var(--creme); }
 }
 
 /* ==========================================================================
@@ -450,7 +450,7 @@ html:is(.mouvement-reduit, .anim-pause) .mission__titre { transition-duration: 1
 }
 
 /* ==========================================================================
-   5 · Les missions et les étoiles
+   5 · Panneau « Missions » de la scène des fonctionnalités (mise en page dans le panneau : css/fonctions.css)
    ========================================================================== */
 .trio { display: grid; gap: var(--e4); margin-top: var(--e6); }
 @media (min-width: 900px) {

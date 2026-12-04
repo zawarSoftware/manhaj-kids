@@ -1,9 +1,10 @@
 /* ==========================================================================
-   Sections 10 à 12 : toute la famille, pour chaque âge, confiance.
-   D'après les planches Page-{1440,390}-3 et le prototype Proto-Age-{1440,390}
+   Section 7 : toute la famille, une journée à la taille de chacun (lot 3, D14 : les anciennes sections 10 « Toute la famille »
+   et 11 « Pour chaque âge » réunies ; la section 12 « Confiance » est devenue la rangée d'engagements du dernier appel,
+   css/sections-d.css). D'après les planches Page-{1440,390}-3 et le prototype Proto-Age-{1440,390}
    (docs/design/site-vitrine/maquette/), reprises avec les jetons du site (D5, D11).
    S'appuie sur sections-a.css (.section-a, .entete-section, .pastille-titre) et telephone.css (téléphone, briques app-*).
-   Mobile d'abord ; deux colonnes dès 900 px, trois dès 1100 px ; le sentier passe sur le côté dès 1300 px (bornes en bas du fichier).
+   Mobile d'abord ; deux colonnes dès 900 px ; le sentier passe sur le côté dès 1300 px (bornes en bas du fichier).
    États animés : posés par js/sections-c.js et js/age.js. Sans JS, en pause ou en mouvement réduit : états finaux,
    rien ne bouge (bloc « Mouvement réduit » en bas du fichier).
    ========================================================================== */
@@ -18,7 +19,8 @@
 /* ==========================================================================
    10 · Toute la famille : mosaïque
    ========================================================================== */
-.mosaique { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e4); margin-top: var(--e6); }
+/* Deux tuiles sous le sélecteur d'âge : le proche et le mode tablette (côte à côte dès 900 px) */
+.mosaique { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e4); margin-top: var(--e7); }
 .tuile {
   position: relative; box-sizing: border-box; min-width: 0; overflow: hidden; padding: 22px 20px;
   border-radius: var(--r-carte); background: var(--papier); box-shadow: var(--ombre-carte);
@@ -36,25 +38,6 @@ html.js .tuile.entree.est-visible {
   .tuile:hover { translate: 0 -4px; box-shadow: 0 2px 4px rgba(11, 43, 34, .06), 0 16px 32px -14px rgba(11, 43, 34, .3), 0 28px 56px -26px rgba(11, 43, 34, .35); }
 }
 
-/* Jusqu'à 4 enfants */
-.fam-enfants { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.fam-enfant {
-  min-width: 0; padding: 10px 2px; border-radius: 16px; background: var(--sable);
-  display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center;
-}
-.fam-enfant img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
-.fam-enfant__nom { font: 600 0.875rem/1.15 var(--police-titre); color: var(--encre); }
-.fam-enfant__age { font: 700 0.75rem/1.3 var(--police-texte); color: var(--encre-douce); }
-.fam-etoiles {
-  display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 10px 0 6px; border-radius: var(--r-pastille);
-  background: var(--ambre); color: var(--vert-nuit); font: 600 0.9375rem/1 var(--police-titre); font-variant-numeric: tabular-nums;
-}
-.fam-etoiles .ic { font-size: 18px; }
-.fam-enfant--libre { justify-content: center; border: 2px dashed var(--gris-clair); background: transparent; color: var(--encre-douce); }
-.fam-enfant--libre .fam-enfant__nom { color: var(--encre-douce); }
-.fam-enfant__plus { width: 44px; height: 44px; border-radius: 50%; border: 2px dashed var(--gris-vert); display: grid; place-items: center; font-size: 24px; }
-.fam-enfant__nom-long { display: none; }
-
 /* Un proche suit à distance */
 .tuile--proche h3 { padding-right: 44px; }
 .fam-suivi { margin-top: 16px; padding: 14px; border-radius: 20px; background: var(--sable); }
@@ -65,26 +48,6 @@ html.js .tuile.entree.est-visible {
 .fam-suivi__texte strong { display: block; font: 700 1rem/1.3 var(--police-texte); color: var(--encre); }
 .fam-suivi__texte span { display: block; font-size: 0.8125rem; line-height: 1.4; color: var(--encre-douce); }
 .fam-coeur { position: absolute; right: 20px; top: 20px; font-size: 32px; color: var(--orange); }
-
-/* Son téléphone dès 10 ans : le haut de l'écran de l'ado, en cadre qui dépasse en bas de la tuile */
-.tuile--ado { display: flex; flex-direction: column; padding-bottom: 0; }
-.tuile--ado > p { margin-bottom: 18px; }
-.mini-tel {
-  width: 224px; max-width: 100%; height: 230px; margin: auto auto 0; padding: 7px 7px 0; border-radius: 36px 36px 0 0;
-  background: var(--encre); flex: none;
-}
-.mini-tel__ecran { position: relative; width: 100%; height: 100%; border-radius: 30px 30px 0 0; overflow: hidden; background: var(--vert-nuit); isolation: isolate; }
-.mini-tel__contenu {
-  position: absolute; left: 0; top: 0; width: 390px; transform: scale(.538); transform-origin: 0 0;
-  padding: 44px 16px 0; color: var(--creme); font: 400 15px/1.4 var(--police-texte); text-align: left;
-}
-.mini-tel .ado-prenom { font-size: 26px; }
-.mini-tel .ado-date { font-size: 14px; }
-.mini-tel .ado-tete img { width: 52px; height: 52px; }
-.mini-tel .ado-niveau { margin-top: 12px; }
-.mini-tel .ado-niveau__nom { font-size: 17px; }
-.mini-tel .ado-niveau__reste { font-size: 13px; }
-.mini-tel .ado-titre { font-size: 18px; padding-top: 16px; }
 
 /* Le mode tablette : dessinée en unités --u (1 u = 1 px à 500 px de large), elle rétrécit avec sa zone */
 .tab-zone { container-type: inline-size; width: 100%; max-width: 500px; margin-top: 16px; }
@@ -120,47 +83,30 @@ html.js .tuile.entree.est-visible {
 }
 .scan-carte img { width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
 
-/* Micro-animations : au survol (ordinateur) ou à l'entrée de la tuile (classe .joue, posée par js/sections-c.js) */
-@keyframes famSautille { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+/* Micro-animations : au survol (ordinateur) ou à l'entrée de la tuile (classe .joue, posée par js/sections-c.js) ; le cœur du proche bat, la carte se pose sur la tablette */
 @keyframes famBat { 0%, 100% { transform: scale(1); } 25%, 75% { transform: scale(1.18); } 50% { transform: scale(1); } }
-@keyframes famCoche { from { transform: scale(.6); opacity: .4; } to { transform: scale(1); opacity: 1; } }
 @keyframes famPose { from { transform: translateY(-16px) rotate(-8deg); } to { transform: none; } }   /* annotation de la maquette : de −8° à 0° (décision Yassin 2026-12-01) */
 @keyframes famPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-.tuile--enfants.joue .fam-enfant:not(.fam-enfant--libre) img { animation: famSautille 250ms var(--courbe-sortie) calc(var(--k, 0) * 60ms) both; }
 .tuile--proche.joue .fam-coeur { animation: famBat 600ms var(--courbe-ressort) both; }
-.tuile--ado.joue .fam-ado-coche { animation: famCoche 200ms var(--courbe-sortie) both; }
 .tuile--tablette.joue .scan-carte { animation: famPose 450ms var(--courbe-ressort) both; }
 .tuile--tablette.joue .scan__cercle { animation: famPulse 400ms var(--courbe-sortie) 450ms both; }
 @media (hover: hover) {
-  .tuile--enfants:hover .fam-enfant:not(.fam-enfant--libre) img { animation: famSautille 250ms var(--courbe-sortie) calc(var(--k, 0) * 60ms) both; }
   .tuile--proche:hover .fam-coeur { animation: famBat 600ms var(--courbe-ressort) both; }
-  .tuile--ado:hover .fam-ado-coche { animation: famCoche 200ms var(--courbe-sortie) both; }
 }
 
 @media (min-width: 900px) {
   .section-c { padding-top: var(--e7); }
   .mosaique { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e5); margin-top: var(--e7); }
-  .tuile--large { grid-column: span 2; }
   .tuile { padding: 28px; border-radius: var(--r-grand); }
   .tuile h3 { font-size: 1.5rem; }
   .tuile > p, .tuile__texte > p { margin-top: 8px; font-size: 1rem; }
   .tuile--proche h3 { padding-right: 56px; }
-  .fam-enfants { margin-top: 24px; gap: 16px; }
-  .fam-enfant { padding: 18px 12px; gap: 6px; border-radius: 22px; }
-  .fam-enfant img { width: 72px; height: 72px; }
-  .fam-enfant__nom { font-size: 1.125rem; }
-  .fam-enfant__age { font-size: 0.8125rem; }
-  .fam-enfant__plus { width: 72px; height: 72px; font-size: 32px; }
-  .fam-enfant__nom-long { display: inline; }
   .fam-suivi { margin-top: 24px; padding: 16px; border-radius: 22px; }
   .fam-suivi__rond { width: 48px; height: 48px; }
   .fam-coeur { right: 28px; top: 26px; font-size: 36px; }
-  .mini-tel { height: 250px; }
-  .tuile--ado > p { margin-bottom: 22px; }
   .tab-zone { margin-top: 24px; }
 }
 @media (min-width: 1100px) {
-  .mosaique { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tuile--tablette { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: center; }
   .tuile--tablette .tab-zone { margin-top: 0; }
 }
@@ -175,11 +121,12 @@ html.js .tuile.entree.est-visible {
 .ages__tel .telephone { --tel-echelle: .6; }
 .ages__textes { grid-area: textes; display: grid; min-width: 0; }
 
-/* Onglets : la pastille verte glisse sous l'onglet choisi (250 ms, ressort doux) ; l'onglet choisi porte aussi une coche */
+/* Onglets (âges ici, fonctionnalités dans css/fonctions.css) : la pastille verte glisse sous l'onglet choisi (250 ms, ressort doux),
+   d'après --onglet (rang de l'onglet choisi, posé par le JS) ; ici, l'onglet choisi porte aussi une coche */
 .onglets { position: relative; display: flex; padding: 4px; border-radius: var(--r-pastille); background: var(--sable); }
 .onglets__indic {
   position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc((100% - 8px) / 4); border-radius: var(--r-pastille);
-  background: var(--vert-action); transform: translateX(calc(var(--age, 1) * 100%));
+  background: var(--vert-action); transform: translateX(calc(var(--onglet, 1) * 100%));
   transition: transform 250ms var(--courbe-ressort);
 }
 .onglet {
@@ -341,58 +288,12 @@ html:not(.js) .ages__textes { display: block; }
 }
 
 /* ==========================================================================
-   12 · Confiance : quatre engagements, icônes au trait, Coran 31:18
-   ========================================================================== */
-.engagements { list-style: none; margin: var(--e6) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.engagement {
-  position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: start;
-  padding: 16px; border-radius: var(--r-carte); background: var(--papier); box-shadow: var(--ombre-carte);
-}
-.engagement__icone { grid-row: 1 / span 2; width: 44px; height: 44px; stroke: var(--vert-action); stroke-width: 1.6; }
-.engagement h3 { font-size: 1.1875rem; line-height: 1.25; color: var(--vert-nuit); }
-.engagement p { margin-top: 4px; font-size: 0.875rem; line-height: 1.45; color: var(--encre-douce); }
-
-/* Tracé : stroke-dashoffset de 100 % à 0 (pathLength = 1), 600 ms (400 ms sur téléphone), 120 ms d'écart entre icônes */
-.trait { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 400ms var(--courbe-sortie), opacity 60ms linear; }
-.confiance.est-prete .engagement:not(.est-dessinee) .trait { stroke-dashoffset: 1; opacity: 0; }
-
-/* Le verset : un seul bloc, simple fondu après les icônes. Aucun déplacement, aucune animation de mot. */
-.verset {
-  box-sizing: border-box; max-width: 720px; margin: var(--e5) auto 0; padding: 22px 18px; border-radius: 24px;
-  background: var(--vert-profond); color: var(--creme); text-align: center;
-  transition: opacity 500ms var(--courbe-sortie);
-}
-.confiance.est-prete .verset:not(.est-vu) { opacity: 0; }
-.verset figcaption { font: 700 0.75rem/1.4 var(--police-texte); color: var(--gris-clair); }
-.verset blockquote { margin: 8px 0 0; }
-.verset__arabe { margin: 0; font: 400 1.875rem/1.9 var(--police-arabe); direction: rtl; }
-.verset__traduction { margin-top: 2px; font-size: 1.125rem; line-height: 1.45; }
-.verset__reference { margin-top: 6px; font: 700 0.8125rem/1.3 var(--police-texte); color: var(--gris-clair); }
-
-@media (min-width: 900px) {
-  .engagements { margin-top: var(--e7); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e5); }
-  .engagement { display: block; padding: 28px 24px; border-radius: var(--r-grand); }
-  .engagement__icone { width: 56px; height: 56px; }
-  .engagement h3 { margin-top: 16px; font-size: 1.3125rem; }
-  .engagement p { margin-top: 8px; font-size: 0.9375rem; line-height: 1.5; }
-  .trait { transition: stroke-dashoffset 600ms var(--courbe-sortie) calc(var(--k, 0) * 120ms), opacity 60ms linear calc(var(--k, 0) * 120ms); }
-  .verset { margin-top: var(--e6); padding: 28px 32px; border-radius: var(--r-grand); transition-duration: 600ms; }
-  .verset figcaption { font-size: 0.8125rem; }
-  .verset blockquote { margin-top: 10px; }
-  .verset__arabe { font-size: 2.25rem; }
-  .verset__traduction { margin-top: 4px; font-size: 1.25rem; }
-  .verset__reference { margin-top: 6px; font-size: 0.875rem; }
-}
-
-/* ==========================================================================
    Mouvement réduit ou pause des animations : états finaux, rien ne bouge
    (la section entre avec .entree, en fondu ; survol = ombre seulement ; le sélecteur change d'écran par un fondu de 150 ms)
    ========================================================================== */
 html:is(.mouvement-reduit, .anim-pause) .tuile * { animation: none !important; }
 html:is(.mouvement-reduit, .anim-pause) .tuile:hover { translate: none; }
 html:is(.mouvement-reduit, .anim-pause) .tuile.entree { transition: box-shadow 200ms linear; }
-html:is(.mouvement-reduit, .anim-pause) .trait { stroke-dashoffset: 0 !important; opacity: 1 !important; transition: none; }
-html:is(.mouvement-reduit, .anim-pause) .verset { opacity: 1 !important; transition: none; }
 html:is(.mouvement-reduit, .anim-pause) .onglets__indic, html:is(.mouvement-reduit, .anim-pause) .onglet { transition: none; }
 html:is(.mouvement-reduit, .anim-pause) .ag-ecran, html:is(.mouvement-reduit, .anim-pause) .ag-ecran.avant { transform: scale(var(--tel-echelle)); transition: opacity 150ms linear, visibility 0s linear 150ms; }
 html:is(.mouvement-reduit, .anim-pause) .ag-ecran.est-choisi { transition: opacity 150ms linear, visibility 0s; }
@@ -406,22 +307,14 @@ html:is(.mouvement-reduit, .anim-pause) .age-pan, html:is(.mouvement-reduit, .an
 
 /* ==========================================================================
    Bornes du chemin (voir css/chemin.css et sections-a.css).
-   Jusqu'à 1299 px : une étoile au centre en bas de chaque section, le sentier passe derrière les blocs (fond de page).
-   Dès 1300 px : il passe dans la marge, comme dans les planches. La section 9 sort à gauche (x = 48) : la 10 y reste,
-   passe au centre en bas, la 11 reprend à droite (le téléphone est à gauche du sentier), la 12 revient à gauche.
+   Jusqu'à 1299 px : une étoile au centre en bas de la section, le sentier passe derrière les blocs (fond de page).
+   Dès 1300 px : il passe dans la marge, comme dans les planches. La section 6 sort à gauche (x = 48) : celle-ci y reste
+   (étoile à gauche, à hauteur du texte), puis passe au centre en bas ; les tarifs reprennent à gauche (css/sections-d.css).
    ========================================================================== */
-.borne--famille-sortie, .borne--ages-entree, .borne--ages-sortie, .borne--confiance-entree, .borne--confiance-sortie { display: none; }
-.borne--famille-etoile, .borne--ages-etoile, .borne--confiance-etoile { left: 50%; bottom: 32px; }
+.borne--famille-sortie { display: none; }
+.borne--famille-etoile { left: 50%; bottom: 32px; }
 
 @media (min-width: 1300px) {
-  .borne--famille-etoile { left: 48px; bottom: auto; top: 42%; }
+  .borne--famille-etoile { left: 48px; bottom: auto; top: 34%; }
   .borne--famille-sortie { display: block; left: 50%; bottom: 0; }
-
-  .borne--ages-entree { display: block; left: calc(100% - 48px); top: 150px; }
-  .borne--ages-etoile { left: calc(100% - 48px); bottom: auto; top: 56%; }
-  .borne--ages-sortie { display: block; left: 50%; bottom: 0; }
-
-  .borne--confiance-entree { display: block; left: 48px; top: 150px; }
-  .borne--confiance-etoile { left: 48px; bottom: auto; top: 60%; }
-  .borne--confiance-sortie { display: block; left: 48px; bottom: 0; }
 }

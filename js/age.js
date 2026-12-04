@@ -22,7 +22,7 @@
 
   function choisir(i, focus) {
     courant = i;
-    liste.style.setProperty('--age', String(i));
+    liste.style.setProperty('--onglet', String(i));
     onglets.forEach(function (o, k) {
       var actif = k === i;
       o.setAttribute('aria-selected', actif ? 'true' : 'false');

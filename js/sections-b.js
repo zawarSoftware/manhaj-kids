@@ -1,4 +1,4 @@
-/* Sections 6 à 9 : prières, Coran, trésor, espace parent.
+/* Section 5, panneaux Prières, Coran et Trésor (lot 3, D14 : onglets de js/fonctions.js), et section 6, l'espace parent.
    D'après les notes d'animation des planches (docs/design/site-vitrine/maquette/, D11).
    - Prières : les fleurs éclosent une à une (450 ms, ressort doux, cascade de 450 ms), puis une fleur pousse dans « Mon jardin ».
    - Coran : les pièces gagnées du puzzle s'emboîtent une fois (500 ms, cascade de 150 ms), le nom revient en fondu.
@@ -9,6 +9,8 @@
 
    Une seule grande animation à la fois : les scènes passent par une file (les fleurs, le puzzle et le trésor s'attendent, dans
    l'ordre où elles sont demandées) ; le défilement du téléphone parent se met en pause pendant une scène.
+   Une scène dans un panneau pas encore ouvert attend : elle se joue quand son onglet est choisi et qu'elle est à l'écran ;
+   quitter l'onglet en cours de route la pose dans son état final (comme sortir de l'écran).
    Sans JS, en pause ou en mouvement réduit : états finaux affichés (le CSS les impose, les classes « est-prete » sont retirées).
    Le compteur d'étoiles de la barre n'est pas touché : les étoiles du sentier sont gérées par js/chemin.js. */
 (function () {
@@ -110,6 +112,8 @@
     return v.vis >= Math.min(v.h * part, window.innerHeight * 0.45) - 1;
   }
   function sousLEcran(el) { return !!el && el.getBoundingClientRect().top > window.innerHeight; }
+  // Dans un panneau d'onglet fermé (display: none) : pas encore vu
+  function cache(el) { return !!el && el.getClientRects().length === 0; }
   function observer(el, part, action) {
     if (!el) return;
     if (!('IntersectionObserver' in window)) { action(true, true); return; }
@@ -132,7 +136,7 @@
     });
   }
 
-  /* ----- 6 · Les fleurs éclosent, puis le jardin grandit ----- */
+  /* ----- Prières : les fleurs éclosent, puis le jardin grandit ----- */
   var priere = arc ? Array.prototype.slice.call(arc.querySelectorAll('.priere')) : [];
   var fleursFinies = false;
 
@@ -155,13 +159,13 @@
     if (fleursFinies) demander(sceneJardin);
   }
 
-  /* ----- 7 · Le puzzle s'emboîte ----- */
+  /* ----- Coran : le puzzle s'emboîte ----- */
   var scenePuzzle = scene('puzzle', puzzle, function (fin) {
     cl(puzzle, 'est-pose', true);
     attendre(2 * 150 + 500 + 200 + 100, fin);
   }, function () { cl(puzzle, 'est-pose', true); });
 
-  /* ----- 8 · Le trésor : la demande voyage d'un téléphone à l'autre ----- */
+  /* ----- Trésor : la demande voyage d'un téléphone à l'autre ----- */
   var bouton = tresor ? tresor.querySelector('[data-bouton-demander]') : null;
   var demande = tresor ? tresor.querySelector('[data-demande]') : null;
   var accorder = tresor ? tresor.querySelector('[data-bouton-accorder]') : null;
@@ -251,7 +255,7 @@
     })();
   }, nettoyerTresor);
 
-  /* ----- 9 · Espace parent : bulles une à une, téléphone qui défile ----- */
+  /* ----- Section 6 · Espace parent : bulles une à une, téléphone qui défile ----- */
   var defil = parent ? parent.querySelector('[data-parent-defil]') : null;
   var bullesFaites = false, parentVisible = false, animDefil = null;
 
@@ -303,9 +307,10 @@
 
   /* ----- Mise en route ----- */
   function init() {
-    // État « vide » avant le jeu seulement pour ce qui est encore sous l'écran (sinon : flash, ou rien ne se jouerait)
+    // État « vide » avant le jeu seulement pour ce qui est encore sous l'écran ou dans un onglet fermé
+    // (sinon : flash, ou rien ne se jouerait)
     if (enBoucle()) {
-      [arc, jardin, puzzle, tresor, bulles].forEach(function (el) { if (sousLEcran(el)) cl(el, 'est-prete', true); });
+      [arc, jardin, puzzle, tresor, bulles].forEach(function (el) { if (sousLEcran(el) || cache(el)) cl(el, 'est-prete', true); });
     }
     if (bulles && !bulles.classList.contains('est-prete')) bullesFaites = true;
     suivre(sceneFleurs, arc, 0.5);
@@ -329,6 +334,11 @@
         }, 150);
       });
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(tracerArc);
+      // Onglet choisi (js/fonctions.js) : le trésor vient peut-être de s'afficher, le panneau entre en 280 ms
+      document.addEventListener('mk:fonction', function () {
+        window.requestAnimationFrame(tracerArc);
+        window.setTimeout(tracerArc, 320);
+      });
     }
     if (MK.mouvement) {
       MK.mouvement.surChangement(function (d) {

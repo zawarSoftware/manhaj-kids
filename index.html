@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="css/sections-b.css">
 <link rel="stylesheet" href="css/sections-c.css">
 <link rel="stylesheet" href="css/sections-d.css">
+<link rel="stylesheet" href="css/fonctions.css">
 <link rel="stylesheet" href="css/appel.css">
 <script src="js/reglages.js"></script>
 <script src="js/mouvement.js" defer></script>
@@ -45,6 +46,7 @@
 <script src="js/demo.js" defer></script>
 <script src="js/missions.js" defer></script>
 <script src="js/sections-b.js" defer></script>
+<script src="js/fonctions.js" defer></script>
 <script src="js/age.js" defer></script>
 <script src="js/sections-c.js" defer></script>
 <script src="js/tarifs.js" defer></script>
@@ -726,74 +728,312 @@
   <span class="borne borne--essai-sortie" data-chemin="passage" aria-hidden="true"></span>
 </section>
 
-<!-- ============ 5 · Les missions et les étoiles (ancre « Fonctionnalités » de la barre) ============
-     Trois cartes ; badges dévoilés un à un et jauge qui se remplit au défilement (js/missions.js). -->
-<section class="section-a missions" id="fonctionnalites" aria-labelledby="missions-titre">
-  <div class="conteneur">
+<!-- ============ 5 · Dans l'application : une scène à quatre onglets (ancre « Fonctionnalités » de la barre) ============
+     Lot 3 (D14) : les anciennes sections Missions, Prières, Coran et Trésor, réunies. Un panneau à la fois (js/fonctions.js :
+     rôles tablist / tab / tabpanel, flèches, Début et Fin, ancres #missions #prieres #coran #tresor) ; chaque panneau joue son
+     animation quand il s'affiche (js/missions.js, js/sections-b.js). Sans JS : les quatre panneaux l'un sous l'autre.
+     Aucune borne du sentier dans les panneaux : elles changeraient avec l'onglet. Styles : css/fonctions.css. -->
+<section class="section-a section-b fonctions" id="fonctionnalites" aria-labelledby="fonctions-titre">
+  <div class="conteneur" data-fonctions>
     <header class="entete-section entete-section--centre entree">
-      <p class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>Missions et étoiles</p>
-      <h2 id="missions-titre">Des étoiles <span class="accent">qui ont du sens</span></h2>
-      <p class="entete-section__texte">Chaque mission cochée rapporte des étoiles. Elles font monter son niveau, débloquent des badges et s’échangent contre des récompenses.</p>
+      <p class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>Dans l’application</p>
+      <h2 id="fonctions-titre">Tout ce qui fait <span class="accent">sa journée</span></h2>
+      <p class="entete-section__texte">Ses missions, ses prières, son Coran et ses récompenses, dans une seule application.</p>
     </header>
 
-    <div class="trio">
-      <div class="carte-info entree" role="group" aria-label="Les missions et leurs catégories">
-        <div class="carte-info__entete">
-          <span class="carte-info__icone carte-info__icone--nuit"><svg class="ic" aria-hidden="true"><use href="#i-valide"/></svg></span>
-          <h3 class="carte-info__titre">Ses missions</h3>
-        </div>
-        <ul class="categories">
-          <li class="picto--menthe"><svg class="ic" aria-hidden="true"><use href="#i-mosquee"/></svg>Prière</li>
-          <li class="picto--olive"><svg class="ic" aria-hidden="true"><use href="#i-livre"/></svg>Apprentissage</li>
-          <li class="picto--ambre"><svg class="ic" aria-hidden="true"><use href="#i-balai"/></svg>Rangement</li>
-          <li class="picto--peche"><svg class="ic" aria-hidden="true"><use href="#i-main-coeur"/></svg>Bon comportement</li>
-        </ul>
-        <ul class="liste-missions">
-          <li><span class="picto-carre picto--ambre"><svg class="ic" aria-hidden="true"><use href="#i-balai"/></svg></span><span class="liste-missions__texte"><span class="liste-missions__nom">Faire son lit</span><span class="liste-missions__cat">Rangement</span></span><span class="pastille-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>2<span class="sr-only"> étoiles</span></span></li>
-          <li><span class="picto-carre picto--menthe"><svg class="ic" aria-hidden="true"><use href="#i-mosquee"/></svg></span><span class="liste-missions__texte"><span class="liste-missions__nom">Réciter Al-Fatiha</span><span class="liste-missions__cat">Prière</span></span><span class="pastille-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>3<span class="sr-only"> étoiles</span></span></li>
-          <li><span class="picto-carre picto--peche"><svg class="ic" aria-hidden="true"><use href="#i-main-coeur"/></svg></span><span class="liste-missions__texte"><span class="liste-missions__nom">Parler avec douceur</span><span class="liste-missions__cat">Bon comportement</span></span><span class="pastille-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>2<span class="sr-only"> étoiles</span></span></li>
-          <li><span class="picto-carre picto--olive"><svg class="ic" aria-hidden="true"><use href="#i-livre"/></svg></span><span class="liste-missions__texte"><span class="liste-missions__nom">Lire une page chaque soir</span><span class="liste-missions__cat">Apprentissage</span></span><span class="pastille-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>2<span class="sr-only"> étoiles</span></span></li>
-        </ul>
-        <p class="carte-info__note">Choisies dans la bibliothèque ou créées sur mesure, chacune avec sa valeur en étoiles.</p>
+    <div class="fonctions__onglets">
+      <div class="onglets onglets--fonctions" role="tablist" aria-label="Ce que fait l’application" data-fonctions-onglets style="--onglet:0">
+        <span class="onglets__indic" aria-hidden="true"></span>
+        <button class="onglet est-choisi" type="button" role="tab" id="onglet-missions" aria-selected="true" aria-controls="missions" tabindex="0"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>Missions</button>
+        <button class="onglet" type="button" role="tab" id="onglet-prieres" aria-selected="false" aria-controls="prieres" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-fleur"/></svg>Prières</button>
+        <button class="onglet" type="button" role="tab" id="onglet-coran" aria-selected="false" aria-controls="coran" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-livre-ouvert"/></svg>Coran</button>
+        <button class="onglet" type="button" role="tab" id="onglet-tresor" aria-selected="false" aria-controls="tresor" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-cadeau"/></svg>Trésor</button>
       </div>
+    </div>
 
-      <div class="carte-info entree" role="group" aria-label="Les niveaux">
-        <div class="carte-info__entete">
-          <span class="carte-info__icone carte-info__icone--ambre carte-info__icone--rond"><svg class="ic" aria-hidden="true"><use href="#i-boussole"/></svg></span>
-          <div>
-            <h3 class="carte-info__titre">Son niveau</h3>
-            <p class="carte-info__sous-titre">Maryam · 34 étoiles gagnées</p>
+    <div class="fonctions__panneaux">
+      <!-- Missions et étoiles : badges dévoilés un à un et jauge qui se remplit (js/missions.js) ; sur téléphone, les trois cartes défilent de côté -->
+      <div class="fonction fonction--missions est-choisie" role="tabpanel" id="missions" aria-labelledby="onglet-missions" tabindex="0">
+        <div class="fonction__tete">
+          <h3 class="fonction__titre">Des étoiles <span class="accent">qui ont du sens</span></h3>
+          <p class="fonction__texte">Chaque mission cochée rapporte des étoiles. Elles font monter son niveau, débloquent des badges et s’échangent contre des récompenses.</p>
+        </div>
+        <div class="trio">
+          <div class="carte-info entree" role="group" aria-label="Les missions et leurs catégories">
+            <div class="carte-info__entete">
+              <span class="carte-info__icone carte-info__icone--nuit"><svg class="ic" aria-hidden="true"><use href="#i-valide"/></svg></span>
+              <h3 class="carte-info__titre">Ses missions</h3>
+            </div>
+            <ul class="categories">
+              <li class="picto--menthe"><svg class="ic" aria-hidden="true"><use href="#i-mosquee"/></svg>Prière</li>
+              <li class="picto--olive"><svg class="ic" aria-hidden="true"><use href="#i-livre"/></svg>Apprentissage</li>
+              <li class="picto--ambre"><svg class="ic" aria-hidden="true"><use href="#i-balai"/></svg>Rangement</li>
+              <li class="picto--peche"><svg class="ic" aria-hidden="true"><use href="#i-main-coeur"/></svg>Bon comportement</li>
+            </ul>
+            <ul class="liste-missions">
+              <li><span class="picto-carre picto--ambre"><svg class="ic" aria-hidden="true"><use href="#i-balai"/></svg></span><span class="liste-missions__texte"><span class="liste-missions__nom">Faire son lit</span><span class="liste-missions__cat">Rangement</span></span><span class="pastille-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>2<span class="sr-only"> étoiles</span></span></li>
+              <li><span class="picto-carre picto--menthe"><svg class="ic" aria-hidden="true"><use href="#i-mosquee"/></svg></span><span class="liste-missions__texte"><span class="liste-missions__nom">Réciter Al-Fatiha</span><span class="liste-missions__cat">Prière</span></span><span class="pastille-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>3<span class="sr-only"> étoiles</span></span></li>
+              <li><span class="picto-carre picto--peche"><svg class="ic" aria-hidden="true"><use href="#i-main-coeur"/></svg></span><span class="liste-missions__texte"><span class="liste-missions__nom">Parler avec douceur</span><span class="liste-missions__cat">Bon comportement</span></span><span class="pastille-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>2<span class="sr-only"> étoiles</span></span></li>
+              <li><span class="picto-carre picto--olive"><svg class="ic" aria-hidden="true"><use href="#i-livre"/></svg></span><span class="liste-missions__texte"><span class="liste-missions__nom">Lire une page chaque soir</span><span class="liste-missions__cat">Apprentissage</span></span><span class="pastille-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>2<span class="sr-only"> étoiles</span></span></li>
+            </ul>
+            <p class="carte-info__note">Choisies dans la bibliothèque ou créées sur mesure, chacune avec sa valeur en étoiles.</p>
+          </div>
+
+          <div class="carte-info entree" role="group" aria-label="Les niveaux">
+            <div class="carte-info__entete">
+              <span class="carte-info__icone carte-info__icone--ambre carte-info__icone--rond"><svg class="ic" aria-hidden="true"><use href="#i-boussole"/></svg></span>
+              <div>
+                <h3 class="carte-info__titre">Son niveau</h3>
+                <p class="carte-info__sous-titre">Maryam · 34 étoiles gagnées</p>
+              </div>
+            </div>
+            <div class="niveau-jauge">
+              <div class="niveau-jauge__bornes"><span>Explorateur · 20 ★</span><span>50 ★</span></div>
+              <div class="jauge" role="img" aria-label="34 étoiles sur 50" data-jauge><span class="jauge__plein"></span></div>
+              <p class="niveau-jauge__reste">Encore 16 étoiles avant Étoile montante</p>
+            </div>
+            <ol class="niveaux">
+              <li class="niveau niveau--atteint"><span class="niveau__rond"><svg class="ic" aria-hidden="true"><use href="#i-plante"/></svg></span><span class="niveau__nom">Débutant</span><span class="niveau__seuil">0 ★</span></li>
+              <li class="niveau niveau--atteint niveau--courant" aria-current="true"><span class="niveau__rond"><svg class="ic" aria-hidden="true"><use href="#i-boussole"/></svg></span><span class="niveau__nom">Explorateur</span><span class="niveau__qui">Maryam</span><span class="niveau__seuil">20 ★</span></li>
+              <li class="niveau"><span class="niveau__rond"><svg class="ic" aria-hidden="true"><use href="#i-etoile-vide"/></svg></span><span class="niveau__nom">Étoile montante</span><span class="niveau__seuil">50 ★</span></li>
+              <li class="niveau"><span class="niveau__rond"><svg class="ic" aria-hidden="true"><use href="#i-trophee"/></svg></span><span class="niveau__nom">Champion</span><span class="niveau__seuil">100 ★</span></li>
+              <li class="niveau"><span class="niveau__rond"><svg class="ic" aria-hidden="true"><use href="#i-rosette"/></svg></span><span class="niveau__nom">Maître du Manhaj</span><span class="niveau__seuil">200 ★</span></li>
+            </ol>
+          </div>
+
+          <div class="carte-info entree" role="group" aria-label="Les badges, 4 sur 9">
+            <div class="carte-info__entete carte-info__entete--entre">
+              <h3 class="carte-info__titre">Ses badges</h3>
+              <span class="carte-info__compte">4 sur 9</span>
+            </div>
+            <ul class="badges" data-badges>
+              <li class="badge badge--obtenu"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg></span><span class="badge__nom">Première étoile</span></li>
+              <li class="badge badge--obtenu"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-flamme"/></svg></span><span class="badge__nom">Trois jours d’affilée</span></li>
+              <li class="badge badge--obtenu"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-livre-ouvert"/></svg></span><span class="badge__nom">Première sourate</span></li>
+              <li class="badge badge--obtenu"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-fleur"/></svg></span><span class="badge__nom">Cinq fleurs</span></li>
+              <li class="badge"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-calendrier"/></svg></span><span class="badge__nom">Une semaine complète<span class="sr-only"> (à gagner)</span></span></li>
+              <li class="badge"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-main-coeur"/></svg></span><span class="badge__nom">Main tendue<span class="sr-only"> (à gagner)</span></span></li>
+              <li class="badge"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-livre"/></svg></span><span class="badge__nom">Petit lecteur<span class="sr-only"> (à gagner)</span></span></li>
+              <li class="badge"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-lit"/></svg></span><span class="badge__nom">Chambre rangée<span class="sr-only"> (à gagner)</span></span></li>
+              <li class="badge"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg></span><span class="badge__nom">Trente journées<span class="sr-only"> (à gagner)</span></span></li>
+            </ul>
           </div>
         </div>
-        <div class="niveau-jauge">
-          <div class="niveau-jauge__bornes"><span>Explorateur · 20 ★</span><span>50 ★</span></div>
-          <div class="jauge" role="img" aria-label="34 étoiles sur 50" data-jauge><span class="jauge__plein"></span></div>
-          <p class="niveau-jauge__reste">Encore 16 étoiles avant Étoile montante</p>
-        </div>
-        <ol class="niveaux">
-          <li class="niveau niveau--atteint"><span class="niveau__rond"><svg class="ic" aria-hidden="true"><use href="#i-plante"/></svg></span><span class="niveau__nom">Débutant</span><span class="niveau__seuil">0 ★</span></li>
-          <li class="niveau niveau--atteint niveau--courant" aria-current="true"><span class="niveau__rond"><svg class="ic" aria-hidden="true"><use href="#i-boussole"/></svg></span><span class="niveau__nom">Explorateur</span><span class="niveau__qui">Maryam</span><span class="niveau__seuil">20 ★</span></li>
-          <li class="niveau"><span class="niveau__rond"><svg class="ic" aria-hidden="true"><use href="#i-etoile-vide"/></svg></span><span class="niveau__nom">Étoile montante</span><span class="niveau__seuil">50 ★</span></li>
-          <li class="niveau"><span class="niveau__rond"><svg class="ic" aria-hidden="true"><use href="#i-trophee"/></svg></span><span class="niveau__nom">Champion</span><span class="niveau__seuil">100 ★</span></li>
-          <li class="niveau"><span class="niveau__rond"><svg class="ic" aria-hidden="true"><use href="#i-rosette"/></svg></span><span class="niveau__nom">Maître du Manhaj</span><span class="niveau__seuil">200 ★</span></li>
-        </ol>
+        <button class="fonction__suivant" type="button" data-fonction-vers="prieres">Ensuite : ses prières<svg class="ic" aria-hidden="true"><use href="#i-chevron-droite"/></svg></button>
       </div>
 
-      <div class="carte-info entree" role="group" aria-label="Les badges, 4 sur 9">
-        <div class="carte-info__entete carte-info__entete--entre">
-          <h3 class="carte-info__titre">Ses badges</h3>
-          <span class="carte-info__compte">4 sur 9</span>
+      <!-- Prières : les fleurs éclosent une à une, puis une fleur pousse dans « Mon jardin » (js/sections-b.js).
+           Jamais d'état « manquée » : une prière pas encore faite reste en pointillés, sans rouge. -->
+      <div class="fonction fonction--prieres" role="tabpanel" id="prieres" aria-labelledby="onglet-prieres" tabindex="0">
+        <div class="fonction__tete">
+          <h3 class="fonction__titre">Pas de prière manquée : <span class="accent">des fleurs qui poussent.</span></h3>
+          <p class="fonction__texte">Chaque prière faite fait éclore une fleur. Rien ne s’affiche en rouge : on ne compte que ce qui est fait.</p>
         </div>
-        <ul class="badges" data-badges>
-          <li class="badge badge--obtenu"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg></span><span class="badge__nom">Première étoile</span></li>
-          <li class="badge badge--obtenu"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-flamme"/></svg></span><span class="badge__nom">Trois jours d’affilée</span></li>
-          <li class="badge badge--obtenu"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-livre-ouvert"/></svg></span><span class="badge__nom">Première sourate</span></li>
-          <li class="badge badge--obtenu"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-fleur"/></svg></span><span class="badge__nom">Cinq fleurs</span></li>
-          <li class="badge"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-calendrier"/></svg></span><span class="badge__nom">Une semaine complète<span class="sr-only"> (à gagner)</span></span></li>
-          <li class="badge"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-main-coeur"/></svg></span><span class="badge__nom">Main tendue<span class="sr-only"> (à gagner)</span></span></li>
-          <li class="badge"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-livre"/></svg></span><span class="badge__nom">Petit lecteur<span class="sr-only"> (à gagner)</span></span></li>
-          <li class="badge"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-lit"/></svg></span><span class="badge__nom">Chambre rangée<span class="sr-only"> (à gagner)</span></span></li>
-          <li class="badge"><span class="badge__rond"><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg></span><span class="badge__nom">Trente journées<span class="sr-only"> (à gagner)</span></span></li>
+        <ol class="arc-prieres" data-arc-prieres aria-label="Les cinq prières du jour">
+          <li class="priere">
+            <span class="priere__fleur" aria-hidden="true"><svg class="ic"><use href="#i-fl-5"/></svg></span>
+            <span class="priere__texte"><span class="priere__nom">Fajr</span><span class="priere__moment">à l’aube</span></span>
+          </li>
+          <li class="priere">
+            <span class="priere__fleur" aria-hidden="true"><svg class="ic"><use href="#i-fl-5"/></svg></span>
+            <span class="priere__texte"><span class="priere__nom">Dhuhr</span><span class="priere__moment">à midi</span></span>
+          </li>
+          <li class="priere">
+            <span class="priere__fleur" aria-hidden="true"><svg class="ic"><use href="#i-fl-5"/></svg></span>
+            <span class="priere__texte"><span class="priere__nom">Asr</span><span class="priere__moment">l’après-midi</span></span>
+          </li>
+          <li class="priere">
+            <span class="priere__fleur" aria-hidden="true"><svg class="ic"><use href="#i-fl-5"/></svg></span>
+            <span class="priere__texte"><span class="priere__nom">Maghrib</span><span class="priere__moment">au coucher du soleil</span></span>
+          </li>
+          <li class="priere">
+            <span class="priere__fleur" aria-hidden="true"><svg class="ic"><use href="#i-fl-5"/></svg></span>
+            <span class="priere__texte"><span class="priere__nom">Isha</span><span class="priere__moment">la nuit</span></span>
+          </li>
+        </ol>
+        <div class="prieres__bas">
+        <div class="carte-nuit carte-jardin entree" role="group" aria-label="Mon jardin" data-jardin>
+          <div class="carte-nuit__entete"><h3>Mon jardin</h3><span class="jardin__compte"><span class="jc12" aria-hidden="true">12 journées complètes</span><span class="jc13">13 journées complètes</span></span></div>
+          <div class="jardin__scene" aria-hidden="true">
+            <svg class="jardin__lune" viewBox="0 0 32 32"><use href="#i-croissant"/></svg>
+            <span class="jardin__sol"></span>
+            <span class="plante" style="--x:6%;--h:34px;--c:var(--ambre)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:13.4%;--h:54px;--c:var(--creme)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:20.8%;--h:74px;--c:var(--corail)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:28.2%;--h:44px;--c:var(--citron)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:35.6%;--h:64px;--c:var(--ambre)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:43%;--h:34px;--c:var(--creme)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:50.4%;--h:54px;--c:var(--corail)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:57.8%;--h:74px;--c:var(--citron)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:65.2%;--h:44px;--c:var(--ambre)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:72.6%;--h:64px;--c:var(--creme)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:80%;--h:34px;--c:var(--corail)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante" style="--x:87.4%;--h:54px;--c:var(--citron)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+            <span class="plante plante--fantome"></span>
+            <span class="plante plante--nouvelle" style="--x:94.8%;--h:44px;--c:var(--ambre)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
+          </div>
+          <p class="carte-nuit__note">Une fleur pousse à chaque journée complète.</p>
+        </div>
+        <!-- Seul verset du site (D6), déplacé ici depuis la section Confiance (D14) : un seul bloc, aucune animation de mot ni de lettre. Lecture Hafs : « تُصَعِّرْ ». -->
+        <figure class="verset entree">
+          <figcaption>Un rappel, tel qu’il s’affiche dans l’application quand la journée est complète</figcaption>
+          <blockquote>
+            <p class="verset__arabe" lang="ar" dir="rtl">وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ</p>
+            <p class="verset__traduction">« Et ne dédaigne pas les gens. »</p>
+          </blockquote>
+          <p class="verset__reference">Coran 31:18</p>
+        </figure>
+        </div>
+        <button class="fonction__suivant" type="button" data-fonction-vers="coran">Ensuite : son Coran<svg class="ic" aria-hidden="true"><use href="#i-chevron-droite"/></svg></button>
+      </div>
+
+      <!-- Coran : noms de sourates seulement, aucun verset (D6). Le puzzle s'emboîte une fois (js/sections-b.js). -->
+      <div class="fonction fonction--coran" role="tabpanel" id="coran" aria-labelledby="onglet-coran" tabindex="0">
+        <div class="fonction__tete">
+          <p class="fonction__etiquette" data-premium-only><span class="pastille-premium"><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg>Avec Premium</span></p>
+          <h3 class="fonction__titre">Le Coran, <span class="accent">à son rythme</span></h3>
+          <p class="fonction__texte">Une séance guidée, une sourate à la fois. L’application n’écoute rien : c’est vous qui écoutez, puis validez.</p>
+        </div>
+        <div class="coran__corps">
+          <div class="puzzle-panneau entree" data-puzzle>
+            <p class="puzzle-panneau__titre"><svg class="ic" aria-hidden="true"><use href="#i-puzzle"/></svg>Objectif : les 9 premières sourates</p>
+            <div class="puzzle">
+              <ol class="puzzle__grille" aria-label="Puzzle du Coran : 3 pièces sur 9, une par sourate">
+                <li class="piece piece--gagnee" style="--k:0;--piece:var(--ambre)"><span class="piece__corps"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg><span class="piece__nom">Al-Fatiha</span><span class="sr-only"> (apprise)</span></span></li>
+                <li class="piece piece--gagnee" style="--k:1;--piece:var(--vert-vif)"><span class="piece__corps"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg><span class="piece__nom">An-Nas</span><span class="sr-only"> (apprise)</span></span></li>
+                <li class="piece piece--gagnee" style="--k:2;--piece:var(--citron)"><span class="piece__corps"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg><span class="piece__nom">Al-Falaq</span><span class="sr-only"> (apprise)</span></span></li>
+                <li class="piece piece--en-cours"><span class="piece__fente">Al-Ikhlas<span class="sr-only"> (en cours d’apprentissage)</span></span></li>
+                <li class="piece piece--a-venir"><span class="piece__nom">Al-Masad</span></li>
+                <li class="piece piece--a-venir"><span class="piece__nom">An-Nasr</span></li>
+                <li class="piece piece--a-venir"><span class="piece__nom">Al-Kafirun</span></li>
+                <li class="piece piece--a-venir"><span class="piece__nom">Al-Kawthar</span></li>
+                <li class="piece piece--a-venir"><span class="piece__nom">Al-Ma’un</span></li>
+              </ol>
+              <div class="piece-libre" aria-hidden="true"><svg class="ic"><use href="#i-horloge"/></svg><span class="piece-libre__nom">Al-Ikhlas</span><span class="piece-libre__etat">J’apprends</span></div>
+            </div>
+            <p class="puzzle-panneau__bas">3 pièces sur 9 · une par sourate</p>
+          </div>
+          <div class="coran__seance entree">
+            <p class="etiquette-petite">La séance, en trois temps</p>
+            <ol class="seance">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-recommencer"/></svg>Je relis<svg class="seance__fleche" aria-hidden="true"><use href="#i-chevron-droite"/></svg></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-ecole"/></svg>J’apprends<svg class="seance__fleche" aria-hidden="true"><use href="#i-chevron-droite"/></svg></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-micro"/></svg>Je récite</li>
+            </ol>
+          </div>
+          <div class="coran__parent entree" role="group" aria-label="Le parent écoute, puis valide">
+            <p class="coran__parent-titre"><svg class="ic" aria-hidden="true"><use href="#i-ecoute"/></svg>Le parent écoute, puis valide</p>
+            <div class="coran__recite">
+              <img src="img/avatars/maryam.webp" alt="" width="44" height="44">
+              <span><span class="coran__recite-qui">Maryam récite</span><span class="coran__recite-sourate">Al-Ikhlas</span></span>
+            </div>
+            <div class="coran__choix"><span class="coran__choix-bouton">À retravailler</span><span class="coran__choix-bouton coran__choix-bouton--plein">Je la connais</span></div>
+            <p class="coran__parent-note"><svg class="ic" aria-hidden="true"><use href="#i-famille"/></svg>L’application n’écoute rien. Avant 8 ans, la séance se fait avec un parent.</p>
+          </div>
+          <div class="coran__objectif entree">
+            <p class="etiquette-petite">Un objectif à sa mesure</p>
+            <ul class="objectifs">
+              <li class="objectif objectif--choisi" aria-current="true"><span class="objectif__rond" aria-hidden="true"></span><span><span class="objectif__nom">Les 9 premières sourates</span></span></li>
+              <li class="objectif"><span class="objectif__rond" aria-hidden="true"></span><span><span class="objectif__nom">Hizb Sabbih</span><span class="objectif__nb">28 sourates</span></span></li>
+              <li class="objectif"><span class="objectif__rond" aria-hidden="true"></span><span><span class="objectif__nom">Juz ’Amma</span><span class="objectif__nb">37 sourates</span></span></li>
+            </ul>
+          </div>
+        </div>
+        <button class="fonction__suivant" type="button" data-fonction-vers="tresor">Ensuite : ses récompenses<svg class="ic" aria-hidden="true"><use href="#i-chevron-droite"/></svg></button>
+      </div>
+
+      <!-- Trésor : deux téléphones, « Demander » côté enfant, « Accorder » côté parent. La bulle « Sortie au parc · 30 ★ » part de
+           l'un et arrive dans l'autre (js/sections-b.js). Sur téléphone, seul le haut des deux écrans se voit (css/fonctions.css).
+           État fixe (sans JS, pause, mouvement réduit) : les deux écrans, sans bulle. -->
+      <div class="fonction fonction--tresor" role="tabpanel" id="tresor" aria-labelledby="onglet-tresor" tabindex="0">
+        <div class="fonction__tete">
+          <h3 class="fonction__titre">Des récompenses <span class="accent">choisies ensemble</span></h3>
+          <p class="fonction__texte">Quand Maryam a ses étoiles, elle demande « Sortie au parc ». Vous recevez la demande dans votre espace, et vous l’accordez.</p>
+        </div>
+        <div class="tresor__scene" data-tresor>
+          <figure class="tresor__tel entree">
+            <div class="tresor__coupe">
+            <div class="telephone" role="img" aria-label="Côté enfant : l’écran « Mon trésor » de Maryam. 34 étoiles à dépenser, niveau Explorateur. Trois récompenses : « Sortie au parc » à 30 étoiles et « Une histoire en plus ce soir » à 15 étoiles, à demander, et « Choisir le dessert » à 5 étoiles, à prendre.">
+              <div class="telephone__ecran" aria-hidden="true">
+                <div class="ecran ecran--nuit" data-ecran="tresor-enfant">
+                  <div class="tr-haut">Mon trésor</div>
+                  <div class="tr-solde">
+                    <svg class="ic tr-solde__etoile"><use href="#i-etoile"/></svg>
+                    <span><span class="tr-solde__nombre">34</span><span class="tr-solde__texte">étoiles à dépenser</span></span>
+                    <span class="tr-niveau">Explorateur</span>
+                  </div>
+                  <div class="tr-liste-titre">Mes récompenses</div>
+                  <div class="tr-reco" data-reco-parc>
+                    <span class="app-picto app-picto--56 app-picto--citron"><svg class="ic"><use href="#i-arbre"/></svg></span>
+                    <span class="tr-reco__texte"><span class="tr-reco__nom">Sortie au parc</span><span class="tr-reco__prix"><svg class="ic"><use href="#i-etoile"/></svg>30</span></span>
+                    <span class="tr-bouton" data-bouton-demander><span class="tr-bouton__demander">Demander</span><span class="tr-bouton__accordee"><svg class="ic"><use href="#i-coche"/></svg>Accordée !</span></span>
+                  </div>
+                  <div class="tr-reco">
+                    <span class="app-picto app-picto--56 app-picto--ambre"><svg class="ic"><use href="#i-livre-ouvert"/></svg></span>
+                    <span class="tr-reco__texte"><span class="tr-reco__nom">Une histoire en plus ce soir</span><span class="tr-reco__prix"><svg class="ic"><use href="#i-etoile"/></svg>15</span></span>
+                    <span class="tr-bouton"><span class="tr-bouton__demander">Demander</span></span>
+                  </div>
+                  <div class="tr-reco">
+                    <span class="app-picto app-picto--56 app-picto--citron"><svg class="ic"><use href="#i-glace"/></svg></span>
+                    <span class="tr-reco__texte"><span class="tr-reco__nom">Choisir le dessert</span><span class="tr-reco__prix"><svg class="ic"><use href="#i-etoile"/></svg>5</span></span>
+                    <span class="tr-bouton"><span class="tr-bouton__demander">Prendre</span></span>
+                  </div>
+                  <div class="tr-liste-titre tr-liste-titre--badges">Mes badges<span>4 sur 9</span></div>
+                  <div class="app-onglets">
+                    <span class="app-onglet"><span class="app-onglet__ico"><svg class="ic"><use href="#i-soleil"/></svg></span>Ma journée</span>
+                    <span class="app-onglet"><span class="app-onglet__ico"><svg class="ic"><use href="#i-livre-ouvert"/></svg></span>Mon Coran</span>
+                    <span class="app-onglet"><span class="app-onglet__ico"><svg class="ic"><use href="#i-fleur"/></svg></span>Mes prières</span>
+                    <span class="app-onglet app-onglet--actif"><span class="app-onglet__ico"><svg class="ic"><use href="#i-cadeau"/></svg></span>Mon trésor</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+            <figcaption>Côté enfant : « Demander »</figcaption>
+          </figure>
+
+          <svg class="tresor__arc" aria-hidden="true" focusable="false"><path class="tresor__arc-trait" d=""/></svg>
+
+          <figure class="tresor__tel entree">
+            <div class="tresor__coupe">
+            <div class="telephone" role="img" aria-label="Côté parent : l’écran « Ma famille ». Deux missions sur trois sont faites. Dans « À traiter » : Maryam demande « Sortie au parc », 30 étoiles, avec les boutons Refuser et Accorder. En dessous, Maryam, 7 ans, 2 sur 3, 34 étoiles, et Yusuf, 11 ans, 1 sur 4.">
+              <div class="telephone__ecran" aria-hidden="true">
+                <div class="ecran ecran--clair" data-ecran="tresor-parent">
+                  <div class="pa-haut"><span class="pa-titre">Ma famille</span><span class="pa-mode"><svg class="ic"><use href="#i-visage"/></svg>Mode enfant</span><span class="pa-reglage"><svg class="ic"><use href="#i-reglages"/></svg></span></div>
+                  <div class="pa-resume">
+                    <span class="pa-anneau"><svg viewBox="0 0 64 64" fill="none"><circle class="pa-anneau__piste" cx="32" cy="32" r="27"/><circle class="pa-anneau__plein" cx="32" cy="32" r="27" transform="rotate(-90 32 32)" style="stroke-dashoffset:56.5"/></svg><span>2/3</span></span>
+                    <span><span class="pa-date">jeudi 3 décembre</span><span class="pa-fait">2 missions sur 3 sont faites</span></span>
+                  </div>
+                  <div class="pa-h">À traiter<span class="pa-compte">1</span></div>
+                  <div class="pa-carte pa-demande" data-demande>
+                    <div class="pa-demande__haut">
+                      <img src="img/avatars/maryam.webp" alt="" width="44" height="44">
+                      <span class="pa-demande__texte"><span>Maryam demande</span><strong>« Sortie au parc »</strong></span>
+                      <span class="pl-etoiles"><svg class="ic"><use href="#i-etoile"/></svg>30</span>
+                    </div>
+                    <div class="pa-actions">
+                      <span class="pa-refuser">Refuser</span>
+                      <span class="pa-accorder" data-bouton-accorder><span class="pa-accorder__texte">Accorder</span><span class="pa-accorder__ok"><svg class="ic"><use href="#i-coche"/></svg>Accordée</span></span>
+                    </div>
+                  </div>
+                  <div class="pa-carte pa-enfant">
+                    <span class="pa-enfant__texte"><strong>Maryam, 7 ans</strong><span class="pa-enfant__progres"><span>2 / 3</span><span class="pa-barre"><span style="width:66%"></span></span></span></span>
+                    <span class="pl-etoiles"><svg class="ic"><use href="#i-etoile"/></svg>34</span>
+                  </div>
+                  <div class="pa-carte pa-enfant">
+                    <span class="pa-enfant__texte"><strong>Yusuf, 11 ans</strong><span class="pa-enfant__progres"><span>1 / 4</span><span class="pa-barre"><span style="width:25%"></span></span></span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+            <figcaption>Côté parent : « Accorder »</figcaption>
+          </figure>
+        </div>
+        <ul class="idees idees--tresor">
+          <li class="idee entree"><span class="idee__icone picto--menthe"><svg class="ic" aria-hidden="true"><use href="#i-cadeau"/></svg></span><div><h3>Les récompenses, vous les choisissez ensemble</h3><p>Une sortie, un livre, une histoire de plus : avec leur prix en étoiles.</p></div></li>
+          <li class="idee entree"><span class="idee__icone picto--ambre"><svg class="ic" aria-hidden="true"><use href="#i-lune-etoile"/></svg></span><div><h3>Mon ciel</h3><p>Une étoile de plus dans son ciel à chaque journée complète.</p></div></li>
+          <li class="idee entree"><span class="idee__icone picto--olive"><svg class="ic" aria-hidden="true"><use href="#i-livre-ouvert"/></svg></span><div><h3>Les étoiles d’or du Coran</h3><p>Elles vont dans son Coran et ne se dépensent pas.</p></div></li>
         </ul>
       </div>
     </div>
@@ -803,270 +1043,7 @@
   <span class="borne borne--missions-sortie" data-chemin="passage" aria-hidden="true"></span>
 </section>
 
-<!-- ============ 6 · Les prières ============
-     L'arc des cinq prières : le sentier passe par chaque fleur (bornes), les fleurs éclosent une à une (js/sections-b.js).
-     Jamais d'état « manquée » : une prière pas encore faite reste en pointillés, sans rouge. -->
-<section class="section-a section-b prieres" id="prieres" aria-labelledby="prieres-titre">
-  <!-- Bornes du sentier dans l'ordre du document : descente le long de la marge (ordinateur), les cinq fleurs, l'étoile, la sortie -->
-  <span class="borne borne--pri-descente" data-chemin="passage" aria-hidden="true"></span>
-  <div class="conteneur">
-    <header class="entete-section entete-section--centre entree">
-      <p class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-fleur"/></svg>Les prières</p>
-      <h2 id="prieres-titre">Pas de prière manquée : <span class="accent">des fleurs qui poussent.</span></h2>
-      <p class="entete-section__texte">Chaque prière faite fait éclore une fleur. Rien ne s’affiche en rouge : on ne compte que ce qui est fait.</p>
-    </header>
-
-    <ol class="arc-prieres" data-arc-prieres aria-label="Les cinq prières du jour">
-      <li class="priere">
-        <span class="priere__fleur" aria-hidden="true"><svg class="ic"><use href="#i-fl-5"/></svg></span>
-        <span class="priere__texte"><span class="priere__nom">Fajr</span><span class="priere__moment">à l’aube</span></span>
-        <span class="borne borne--priere" data-chemin="passage" aria-hidden="true"></span>
-      </li>
-      <li class="priere">
-        <span class="priere__fleur" aria-hidden="true"><svg class="ic"><use href="#i-fl-5"/></svg></span>
-        <span class="priere__texte"><span class="priere__nom">Dhuhr</span><span class="priere__moment">à midi</span></span>
-        <span class="borne borne--priere" data-chemin="passage" aria-hidden="true"></span>
-      </li>
-      <li class="priere">
-        <span class="priere__fleur" aria-hidden="true"><svg class="ic"><use href="#i-fl-5"/></svg></span>
-        <span class="priere__texte"><span class="priere__nom">Asr</span><span class="priere__moment">l’après-midi</span></span>
-        <span class="borne borne--priere" data-chemin="passage" aria-hidden="true"></span>
-      </li>
-      <li class="priere">
-        <span class="priere__fleur" aria-hidden="true"><svg class="ic"><use href="#i-fl-5"/></svg></span>
-        <span class="priere__texte"><span class="priere__nom">Maghrib</span><span class="priere__moment">au coucher du soleil</span></span>
-        <span class="borne borne--priere" data-chemin="passage" aria-hidden="true"></span>
-      </li>
-      <li class="priere">
-        <span class="priere__fleur" aria-hidden="true"><svg class="ic"><use href="#i-fl-5"/></svg></span>
-        <span class="priere__texte"><span class="priere__nom">Isha</span><span class="priere__moment">la nuit</span></span>
-        <span class="borne borne--priere" data-chemin="passage" aria-hidden="true"></span>
-        <span class="borne borne--pri-etoile-centre" data-chemin aria-hidden="true"></span>
-      </li>
-    </ol>
-
-    <div class="prieres__bas">
-      <ul class="idees">
-        <li class="idee entree"><span class="idee__icone picto--menthe"><svg class="ic" aria-hidden="true"><use href="#i-fleur"/></svg></span><div><h3>Une fleur par prière</h3><p>Chaque prière cochée fait éclore sa fleur, de Fajr à Isha.</p></div></li>
-        <li class="idee entree"><span class="idee__icone picto--ambre"><svg class="ic" aria-hidden="true"><use href="#i-plante"/></svg></span><div><h3>Un jardin qui grandit</h3><p>Chaque journée complète fait pousser une fleur de plus dans son jardin.</p></div></li>
-        <li class="idee entree"><span class="idee__icone picto--peche"><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg></span><div><h3>Jamais de reproche</h3><p>Aucun état « manquée » : une prière pas encore faite reste en pointillés.</p></div></li>
-      </ul>
-
-      <div class="carte-nuit carte-fleurs entree" role="group" aria-label="Mes fleurs, 15 derniers jours">
-        <div class="carte-nuit__entete"><h3>Mes fleurs</h3><span>15 derniers jours</span></div>
-        <ol class="fleurs-jours">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">19<span class="sr-only"> : 5 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">20<span class="sr-only"> : 5 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-4"/></svg><span class="fleurs-jours__jour">21<span class="sr-only"> : 4 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">22<span class="sr-only"> : 5 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-3"/></svg><span class="fleurs-jours__jour">23<span class="sr-only"> : 3 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">24<span class="sr-only"> : 5 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">25<span class="sr-only"> : 5 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">26<span class="sr-only"> : 5 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-2"/></svg><span class="fleurs-jours__jour">27<span class="sr-only"> : 2 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-4"/></svg><span class="fleurs-jours__jour">28<span class="sr-only"> : 4 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">29<span class="sr-only"> : 5 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">30<span class="sr-only"> : 5 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">1<span class="sr-only"> : 5 prières sur 5</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">2<span class="sr-only"> : 5 prières sur 5</span></span></li>
-          <li class="est-aujourdhui"><svg class="ic" aria-hidden="true"><use href="#i-fl-5"/></svg><span class="fleurs-jours__jour">3<span class="sr-only"> : 5 prières sur 5, aujourd’hui</span></span></li>
-        </ol>
-        <p class="serie"><svg class="ic" aria-hidden="true"><use href="#i-flamme"/></svg>5 jours de suite avec toutes tes prières</p>
-      </div>
-
-      <div class="carte-nuit carte-jardin entree" role="group" aria-label="Mon jardin" data-jardin>
-        <div class="carte-nuit__entete"><h3>Mon jardin</h3><span class="jardin__compte"><span class="jc12" aria-hidden="true">12 journées complètes</span><span class="jc13">13 journées complètes</span></span></div>
-        <div class="jardin__scene" aria-hidden="true">
-          <svg class="jardin__lune" viewBox="0 0 32 32"><use href="#i-croissant"/></svg>
-          <span class="jardin__sol"></span>
-          <span class="plante" style="--x:6%;--h:34px;--c:var(--ambre)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:13.4%;--h:54px;--c:var(--creme)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:20.8%;--h:74px;--c:var(--corail)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:28.2%;--h:44px;--c:var(--citron)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:35.6%;--h:64px;--c:var(--ambre)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:43%;--h:34px;--c:var(--creme)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:50.4%;--h:54px;--c:var(--corail)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:57.8%;--h:74px;--c:var(--citron)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:65.2%;--h:44px;--c:var(--ambre)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:72.6%;--h:64px;--c:var(--creme)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:80%;--h:34px;--c:var(--corail)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante" style="--x:87.4%;--h:54px;--c:var(--citron)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-          <span class="plante plante--fantome"></span>
-          <span class="plante plante--nouvelle" style="--x:94.8%;--h:44px;--c:var(--ambre)"><span class="plante__tete"></span><span class="plante__feuille"></span></span>
-        </div>
-        <p class="carte-nuit__note">Une fleur pousse à chaque journée complète.</p>
-      </div>
-    </div>
-  </div>
-  <span class="borne borne--pri-etoile" data-chemin aria-hidden="true"></span>
-  <span class="borne borne--pri-sortie" data-chemin="passage" aria-hidden="true"></span>
-</section>
-
-<!-- ============ 7 · Le Coran ============
-     Noms de sourates seulement, aucun verset (D6). Le puzzle s'emboîte une fois (js/sections-b.js).
-     Le seul verset du site, Coran 31:18, est dans la section Confiance (T6). -->
-<section class="section-a section-b coran" id="coran" aria-labelledby="coran-titre">
-  <div class="conteneur coran__grille">
-    <header class="coran__tete entete-section entree">
-      <div class="coran__etiquettes">
-        <p class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-livre-ouvert"/></svg>Le Coran</p>
-        <span class="pastille-premium" data-premium-only><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg>Avec Premium</span>
-      </div>
-      <h2 id="coran-titre">Le Coran, <span class="accent">à son rythme</span></h2>
-      <p class="entete-section__texte">Une séance guidée, une sourate à la fois. L’application n’écoute rien : c’est vous qui écoutez, puis validez.</p>
-    </header>
-
-    <div class="puzzle-panneau entree" data-puzzle>
-      <p class="puzzle-panneau__titre"><svg class="ic" aria-hidden="true"><use href="#i-puzzle"/></svg>Objectif Hizb ’Amma · 9 sourates</p>
-      <div class="puzzle">
-        <ol class="puzzle__grille" aria-label="Puzzle du Coran : 3 pièces sur 9, une par sourate">
-          <li class="piece piece--gagnee" style="--k:0;--piece:var(--ambre)"><span class="piece__corps"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg><span class="piece__nom">Al-Fatiha</span><span class="sr-only"> (apprise)</span></span></li>
-          <li class="piece piece--gagnee" style="--k:1;--piece:var(--vert-vif)"><span class="piece__corps"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg><span class="piece__nom">An-Nas</span><span class="sr-only"> (apprise)</span></span></li>
-          <li class="piece piece--gagnee" style="--k:2;--piece:var(--citron)"><span class="piece__corps"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg><span class="piece__nom">Al-Falaq</span><span class="sr-only"> (apprise)</span></span></li>
-          <li class="piece piece--en-cours"><span class="piece__fente">Al-Ikhlas<span class="sr-only"> (en cours d’apprentissage)</span></span></li>
-          <li class="piece piece--a-venir"><span class="piece__nom">Al-Masad</span></li>
-          <li class="piece piece--a-venir"><span class="piece__nom">An-Nasr</span></li>
-          <li class="piece piece--a-venir"><span class="piece__nom">Al-Kafirun</span></li>
-          <li class="piece piece--a-venir"><span class="piece__nom">Al-Kawthar</span></li>
-          <li class="piece piece--a-venir"><span class="piece__nom">Al-Ma’un</span></li>
-        </ol>
-        <div class="piece-libre" aria-hidden="true"><svg class="ic"><use href="#i-horloge"/></svg><span class="piece-libre__nom">Al-Ikhlas</span><span class="piece-libre__etat">J’apprends</span></div>
-      </div>
-      <p class="puzzle-panneau__bas">3 pièces sur 9 · une par sourate</p>
-    </div>
-
-    <div class="coran__seance entree">
-      <p class="etiquette-petite">La séance, en trois temps</p>
-      <ol class="seance">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-recommencer"/></svg>Je relis<svg class="seance__fleche" aria-hidden="true"><use href="#i-chevron-droite"/></svg></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-ecole"/></svg>J’apprends<svg class="seance__fleche" aria-hidden="true"><use href="#i-chevron-droite"/></svg></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-micro"/></svg>Je récite</li>
-      </ol>
-    </div>
-
-    <div class="coran__parent entree" role="group" aria-label="Le parent écoute, puis valide">
-      <p class="coran__parent-titre"><svg class="ic" aria-hidden="true"><use href="#i-ecoute"/></svg>Le parent écoute, puis valide</p>
-      <div class="coran__recite">
-        <img src="img/avatars/maryam.webp" alt="" width="44" height="44">
-        <span><span class="coran__recite-qui">Maryam récite</span><span class="coran__recite-sourate">Al-Ikhlas</span></span>
-      </div>
-      <div class="coran__choix"><span class="coran__choix-bouton">À retravailler</span><span class="coran__choix-bouton coran__choix-bouton--plein">Je la connais</span></div>
-      <p class="coran__parent-note"><svg class="ic" aria-hidden="true"><use href="#i-famille"/></svg>L’application n’écoute rien. Avant 8 ans, la séance se fait avec un parent.</p>
-    </div>
-
-    <div class="coran__objectif entree">
-      <p class="etiquette-petite">Un objectif à sa mesure</p>
-      <ul class="objectifs">
-        <li class="objectif objectif--choisi" aria-current="true"><span class="objectif__rond" aria-hidden="true"></span><span><span class="objectif__nom">Hizb ’Amma</span><span class="objectif__nb">9 sourates</span></span></li>
-        <li class="objectif"><span class="objectif__rond" aria-hidden="true"></span><span><span class="objectif__nom">Hizb Sabbih</span><span class="objectif__nb">28 sourates</span></span></li>
-        <li class="objectif"><span class="objectif__rond" aria-hidden="true"></span><span><span class="objectif__nom">Juz ’Amma</span><span class="objectif__nb">37 sourates</span></span></li>
-      </ul>
-    </div>
-  </div>
-  <span class="borne borne--coran-etoile" data-chemin aria-hidden="true"></span>
-  <span class="borne borne--coran-sortie" data-chemin="passage" aria-hidden="true"></span>
-</section>
-
-<!-- ============ 8 · Le trésor et les récompenses ============
-     Deux téléphones : « Demander » côté enfant, « Accorder » côté parent. La bulle « Sortie au parc · 30 ★ » part de l'un
-     et arrive dans l'autre (js/sections-b.js). État fixe (sans JS, pause, mouvement réduit) : les deux écrans, sans bulle. -->
-<section class="section-a section-b tresor" id="tresor" aria-labelledby="tresor-titre">
-  <div class="conteneur">
-    <header class="entete-section entete-section--centre entree">
-      <p class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-cadeau"/></svg>Le trésor</p>
-      <h2 id="tresor-titre">Des récompenses <span class="accent">choisies ensemble</span></h2>
-      <p class="entete-section__texte">Quand Maryam a ses étoiles, elle demande « Sortie au parc ». Vous recevez la demande dans votre espace, et vous l’accordez.</p>
-    </header>
-
-    <div class="tresor__scene" data-tresor>
-      <figure class="tresor__tel entree">
-        <div class="telephone" role="img" aria-label="Côté enfant : l’écran « Mon trésor » de Maryam. 34 étoiles à dépenser, niveau Explorateur. Trois récompenses : « Sortie au parc » à 30 étoiles et « Une histoire en plus ce soir » à 15 étoiles, à demander, et « Choisir le dessert » à 5 étoiles, à prendre.">
-          <div class="telephone__ecran" aria-hidden="true">
-            <div class="ecran ecran--nuit" data-ecran="tresor-enfant">
-              <div class="tr-haut">Mon trésor</div>
-              <div class="tr-solde">
-                <svg class="ic tr-solde__etoile"><use href="#i-etoile"/></svg>
-                <span><span class="tr-solde__nombre">34</span><span class="tr-solde__texte">étoiles à dépenser</span></span>
-                <span class="tr-niveau">Explorateur</span>
-              </div>
-              <div class="tr-liste-titre">Mes récompenses</div>
-              <div class="tr-reco" data-reco-parc>
-                <span class="app-picto app-picto--56 app-picto--citron"><svg class="ic"><use href="#i-arbre"/></svg></span>
-                <span class="tr-reco__texte"><span class="tr-reco__nom">Sortie au parc</span><span class="tr-reco__prix"><svg class="ic"><use href="#i-etoile"/></svg>30</span></span>
-                <span class="tr-bouton" data-bouton-demander><span class="tr-bouton__demander">Demander</span><span class="tr-bouton__accordee"><svg class="ic"><use href="#i-coche"/></svg>Accordée !</span></span>
-              </div>
-              <div class="tr-reco">
-                <span class="app-picto app-picto--56 app-picto--ambre"><svg class="ic"><use href="#i-livre-ouvert"/></svg></span>
-                <span class="tr-reco__texte"><span class="tr-reco__nom">Une histoire en plus ce soir</span><span class="tr-reco__prix"><svg class="ic"><use href="#i-etoile"/></svg>15</span></span>
-                <span class="tr-bouton"><span class="tr-bouton__demander">Demander</span></span>
-              </div>
-              <div class="tr-reco">
-                <span class="app-picto app-picto--56 app-picto--citron"><svg class="ic"><use href="#i-glace"/></svg></span>
-                <span class="tr-reco__texte"><span class="tr-reco__nom">Choisir le dessert</span><span class="tr-reco__prix"><svg class="ic"><use href="#i-etoile"/></svg>5</span></span>
-                <span class="tr-bouton"><span class="tr-bouton__demander">Prendre</span></span>
-              </div>
-              <div class="tr-liste-titre tr-liste-titre--badges">Mes badges<span>4 sur 9</span></div>
-              <div class="app-onglets">
-                <span class="app-onglet"><span class="app-onglet__ico"><svg class="ic"><use href="#i-soleil"/></svg></span>Ma journée</span>
-                <span class="app-onglet"><span class="app-onglet__ico"><svg class="ic"><use href="#i-livre-ouvert"/></svg></span>Mon Coran</span>
-                <span class="app-onglet"><span class="app-onglet__ico"><svg class="ic"><use href="#i-fleur"/></svg></span>Mes prières</span>
-                <span class="app-onglet app-onglet--actif"><span class="app-onglet__ico"><svg class="ic"><use href="#i-cadeau"/></svg></span>Mon trésor</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <figcaption>Côté enfant : « Demander »</figcaption>
-      </figure>
-
-      <svg class="tresor__arc" aria-hidden="true" focusable="false"><path class="tresor__arc-trait" d=""/></svg>
-
-      <figure class="tresor__tel entree">
-        <div class="telephone" role="img" aria-label="Côté parent : l’écran « Ma famille ». Deux missions sur trois sont faites. Dans « À traiter » : Maryam demande « Sortie au parc », 30 étoiles, avec les boutons Refuser et Accorder. En dessous, Maryam, 7 ans, 2 sur 3, 34 étoiles, et Yusuf, 11 ans, 1 sur 4.">
-          <div class="telephone__ecran" aria-hidden="true">
-            <div class="ecran ecran--clair" data-ecran="tresor-parent">
-              <div class="pa-haut"><span class="pa-titre">Ma famille</span><span class="pa-mode"><svg class="ic"><use href="#i-visage"/></svg>Mode enfant</span><span class="pa-reglage"><svg class="ic"><use href="#i-reglages"/></svg></span></div>
-              <div class="pa-resume">
-                <span class="pa-anneau"><svg viewBox="0 0 64 64" fill="none"><circle class="pa-anneau__piste" cx="32" cy="32" r="27"/><circle class="pa-anneau__plein" cx="32" cy="32" r="27" transform="rotate(-90 32 32)" style="stroke-dashoffset:56.5"/></svg><span>2/3</span></span>
-                <span><span class="pa-date">jeudi 3 décembre</span><span class="pa-fait">2 missions sur 3 sont faites</span></span>
-              </div>
-              <div class="pa-h">À traiter<span class="pa-compte">1</span></div>
-              <div class="pa-carte pa-demande" data-demande>
-                <div class="pa-demande__haut">
-                  <img src="img/avatars/maryam.webp" alt="" width="44" height="44">
-                  <span class="pa-demande__texte"><span>Maryam demande</span><strong>« Sortie au parc »</strong></span>
-                  <span class="pl-etoiles"><svg class="ic"><use href="#i-etoile"/></svg>30</span>
-                </div>
-                <div class="pa-actions">
-                  <span class="pa-refuser">Refuser</span>
-                  <span class="pa-accorder" data-bouton-accorder><span class="pa-accorder__texte">Accorder</span><span class="pa-accorder__ok"><svg class="ic"><use href="#i-coche"/></svg>Accordée</span></span>
-                </div>
-              </div>
-              <div class="pa-carte pa-enfant">
-                <span class="pa-enfant__texte"><strong>Maryam, 7 ans</strong><span class="pa-enfant__progres"><span>2 / 3</span><span class="pa-barre"><span style="width:66%"></span></span></span></span>
-                <span class="pl-etoiles"><svg class="ic"><use href="#i-etoile"/></svg>34</span>
-              </div>
-              <div class="pa-carte pa-enfant">
-                <span class="pa-enfant__texte"><strong>Yusuf, 11 ans</strong><span class="pa-enfant__progres"><span>1 / 4</span><span class="pa-barre"><span style="width:25%"></span></span></span></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <figcaption>Côté parent : « Accorder »</figcaption>
-      </figure>
-    </div>
-
-    <ul class="idees idees--tresor">
-      <li class="idee entree"><span class="idee__icone picto--menthe"><svg class="ic" aria-hidden="true"><use href="#i-cadeau"/></svg></span><div><h3>Les récompenses, vous les choisissez ensemble</h3><p>Une sortie, un livre, une histoire de plus : avec leur prix en étoiles.</p></div></li>
-      <li class="idee entree"><span class="idee__icone picto--ambre"><svg class="ic" aria-hidden="true"><use href="#i-lune-etoile"/></svg></span><div><h3>Mon ciel</h3><p>Une étoile de plus dans son ciel à chaque journée complète.</p></div></li>
-      <li class="idee entree"><span class="idee__icone picto--olive"><svg class="ic" aria-hidden="true"><use href="#i-livre-ouvert"/></svg></span><div><h3>Les étoiles d’or du Coran</h3><p>Elles vont dans son Coran et ne se dépensent pas.</p></div></li>
-    </ul>
-  </div>
-  <span class="borne borne--tresor-etoile" data-chemin aria-hidden="true"></span>
-  <span class="borne borne--tresor-droite" data-chemin="passage" aria-hidden="true"></span>
-  <span class="borne borne--tresor-centre" data-chemin="passage" aria-hidden="true"></span>
-</section>
-
-<!-- ============ 9 · L'espace parent ============
+<!-- ============ 6 · L'espace parent ============
      « Ma famille » défile doucement dans le téléphone (ordinateur seulement), les bulles apparaissent une à une (js/sections-b.js). -->
 <section class="section-a section-b parent" id="espace-parent" aria-labelledby="parent-titre">
   <div class="conteneur parent__grille">
@@ -1157,102 +1134,17 @@
   <span class="borne borne--parent-sortie" data-chemin="passage" aria-hidden="true"></span>
 </section>
 
-<!-- ============ 10 · Toute la famille ============
-     Mosaïque de tuiles (css/sections-c.css) ; micro-animations posées par js/sections-c.js (survol, ou entrée à l'écran sur téléphone). -->
+<!-- ============ 7 · Toute la famille, une journée à la taille de chacun ============
+     Lot 3 (D14) : « Toute la famille » et « Une journée à sa taille » réunies. Sélecteur d'âge (js/age.js) : onglets accessibles,
+     la journée du téléphone et le texte changent ; hauteurs fixes. Puis deux tuiles, le proche qui suit à distance et le mode
+     tablette (micro-animations : js/sections-c.js). Les tuiles « 4 enfants » et « ado » sont retirées : le texte d'en-tête,
+     les avatars du téléphone et l'onglet « Ado » les disent déjà. -->
 <section class="section-a section-c famille" id="famille" aria-labelledby="famille-titre">
-  <div class="conteneur">
-    <header class="entete-section entree">
+  <div class="conteneur ages__grille" id="ages" data-ages>
+    <header class="ages__tete entete-section entree">
       <p class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-famille"/></svg>Toute la famille</p>
       <h2 id="famille-titre">Une application, <span class="accent">toute la famille</span></h2>
-      <p class="entete-section__texte">Jusqu’à quatre enfants, chacun sa journée. Et ceux qui vous aident peuvent suivre aussi.</p>
-    </header>
-
-    <div class="mosaique">
-      <div class="tuile tuile--large tuile--enfants entree" data-tuile="enfants">
-        <h3>Jusqu’à 4 enfants<template data-premium-only> avec Premium</template></h3>
-        <p>Chacun sa journée, ses étoiles et son plan, fait pour son âge.</p>
-        <ul class="fam-enfants">
-          <li class="fam-enfant" style="--k:0"><img src="img/avatars/maryam.webp" alt="" width="72" height="72"><span class="fam-enfant__nom">Maryam</span><span class="fam-enfant__age">7 ans</span><span class="fam-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>34<span class="sr-only"> étoiles gagnées</span></span></li>
-          <li class="fam-enfant" style="--k:1"><img src="img/avatars/yusuf.webp" alt="" width="72" height="72"><span class="fam-enfant__nom">Yusuf</span><span class="fam-enfant__age">11 ans</span><span class="fam-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>96<span class="sr-only"> étoiles gagnées</span></span></li>
-          <li class="fam-enfant" style="--k:2"><img src="img/avatars/ilyas.webp" alt="" width="72" height="72"><span class="fam-enfant__nom">Ilyas</span><span class="fam-enfant__age">4 ans</span><span class="fam-etoiles"><svg class="ic" aria-hidden="true"><use href="#i-etoile"/></svg>12<span class="sr-only"> étoiles gagnées</span></span></li>
-          <li class="fam-enfant fam-enfant--libre">
-            <span class="fam-enfant__plus" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span>
-            <span class="fam-enfant__nom"><span class="fam-enfant__nom-long">Un </span>4ᵉ enfant</span>
-            <span class="fam-enfant__age" data-premium-only>avec Premium</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="tuile tuile--proche entree" data-tuile="proche">
-        <h3>Un proche suit à distance</h3>
-        <p>Depuis son téléphone, Mamie voit les progrès de Maryam et peut lui ajouter un défi.</p>
-        <div class="fam-suivi">
-          <p class="fam-suivi__titre">Qui suit Maryam</p>
-          <div class="fam-suivi__ligne">
-            <span class="fam-suivi__rond" aria-hidden="true">M</span>
-            <span class="fam-suivi__texte"><strong>Mamie</strong><span>Voit sa progression · ajoute des défis</span></span>
-          </div>
-        </div>
-        <svg class="ic fam-coeur" aria-hidden="true"><use href="#i-coeur"/></svg>
-      </div>
-
-      <div class="tuile tuile--ado entree" data-tuile="ado">
-        <h3>Son téléphone dès 10 ans</h3>
-        <p>L’ado a sa journée sur son propre téléphone, avec son propre accès.</p>
-        <div class="mini-tel" role="img" aria-label="Le haut de l’écran de Yusuf sur son propre téléphone : « Salam, Yusuf », son niveau Étoile montante et ses défis.">
-          <div class="mini-tel__ecran" aria-hidden="true">
-            <div class="mini-tel__contenu">
-              <div class="ado-tete"><div><div class="ado-prenom">Salam, Yusuf</div><div class="ado-date">jeudi 3 décembre</div></div><img src="img/avatars/yusuf.webp" alt="" width="52" height="52"></div>
-              <div class="ado-niveau">
-                <svg viewBox="0 0 64 64" width="60" height="60" fill="none"><circle class="ado-anneau__piste" cx="32" cy="32" r="26"/><circle class="ado-anneau__plein" cx="32" cy="32" r="26" transform="rotate(-90 32 32)"/></svg>
-                <div class="ado-niveau__texte"><div class="ado-niveau__nom">Étoile montante</div><div class="ado-niveau__reste">96 ★ gagnées · encore 4 avant Champion</div></div>
-                <span class="ado-solde"><svg class="ic"><use href="#i-etoile"/></svg>52</span>
-              </div>
-              <div class="ado-titre">Mes défis</div>
-              <div class="ado-defis">
-                <div class="ado-defi"><span class="ado-defi__picto ado-defi__picto--ambre"><svg class="ic"><use href="#i-lit"/></svg></span><span class="ado-defi__nom">Faire son lit</span><span class="ado-defi__fait fam-ado-coche"><svg class="ic"><use href="#i-coche"/></svg></span></div>
-                <div class="ado-defi"><span class="ado-defi__picto ado-defi__picto--citron"><svg class="ic"><use href="#i-livre-ouvert"/></svg></span><span class="ado-defi__nom">Lire une page chaque soir</span><span class="ado-defi__vide"></span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tuile tuile--large tuile--tablette entree" data-tuile="tablette">
-        <div class="tuile__texte">
-          <h3>Le mode tablette</h3>
-          <p>Au salon, chaque enfant ouvre sa journée en posant sa carte sur la tablette. Vous entrez avec la vôtre.</p>
-        </div>
-        <div class="tab-zone">
-          <div class="tab-cadre">
-            <div class="tablette" role="img" aria-label="Une tablette posée au salon affiche « Scanne ta carte » ; la carte de Maryam s’en approche.">
-              <div class="tablette__ecran" aria-hidden="true">
-                <div class="scan"><span class="scan__cercle scan__cercle--ext"></span><span class="scan__cercle scan__cercle--int"></span><span class="scan__bouton"><svg class="ic"><use href="#i-contactless"/></svg></span></div>
-                <div class="scan__texte">
-                  <div class="scan__titre">Scanne ta carte</div>
-                  <div class="scan__aide">Pose ta carte sur la tablette pour ouvrir ta journée.</div>
-                  <div class="scan__famille"><svg class="ic"><use href="#i-maison"/></svg>La famille de Khadija</div>
-                </div>
-              </div>
-            </div>
-            <div class="scan-carte" aria-hidden="true"><img src="img/avatars/maryam.webp" alt="" width="40" height="40"><span>Maryam</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <span class="borne borne--famille-etoile" data-chemin aria-hidden="true"></span>
-  <span class="borne borne--famille-sortie" data-chemin="passage" aria-hidden="true"></span>
-</section>
-
-<!-- ============ 11 · Pour chaque âge ============
-     Sélecteur d'âge (js/age.js) : onglets accessibles, la journée du téléphone et le texte changent ; hauteurs fixes. -->
-<section class="section-a section-c ages" id="ages" aria-labelledby="ages-titre">
-  <div class="conteneur ages__grille" data-ages>
-    <header class="ages__tete entete-section entree">
-      <p class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-visage"/></svg>Pour chaque âge</p>
-      <h2 id="ages-titre">Une journée <span class="accent">à sa taille</span></h2>
-      <p class="entete-section__texte">Le plan s’adapte à l’âge : moins de texte pour les petits, plus d’autonomie pour les grands.</p>
+      <p class="entete-section__texte">Jusqu’à quatre enfants<template data-premium-only> avec Premium</template>, chacun sa journée, à sa taille : moins de texte pour les petits, plus d’autonomie pour les grands.</p>
     </header>
 
     <div class="ages__onglets">
@@ -1482,60 +1374,50 @@
       </div>
     </div>
   </div>
-  <span class="borne borne--ages-entree" data-chemin="passage" aria-hidden="true"></span>
-  <span class="borne borne--ages-etoile" data-chemin aria-hidden="true"></span>
-  <span class="borne borne--ages-sortie" data-chemin="passage" aria-hidden="true"></span>
-</section>
 
-<!-- ============ 12 · Confiance ============
-     Les icônes se dessinent au trait quand leur carte entre à l'écran ; le verset (Coran 31:18) apparaît d'un bloc, en fondu, après elles (js/sections-c.js). -->
-<section class="section-a section-c confiance" id="confiance" aria-labelledby="confiance-titre" data-confiance>
   <div class="conteneur">
-    <header class="entete-section entete-section--centre entree">
-      <p class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-bouclier"/></svg>Confiance</p>
-      <h2 id="confiance-titre">Nos engagements <span class="accent">envers votre famille</span></h2>
-      <p class="entete-section__texte">Quatre promesses simples, tenues dans l’application.</p>
-    </header>
+    <div class="mosaique mosaique--duo">
+      <div class="tuile tuile--proche entree" data-tuile="proche">
+        <h3>Un proche suit à distance</h3>
+        <p>Depuis son téléphone, Mamie voit les progrès de Maryam et peut lui ajouter un défi.</p>
+        <div class="fam-suivi">
+          <p class="fam-suivi__titre">Qui suit Maryam</p>
+          <div class="fam-suivi__ligne">
+            <span class="fam-suivi__rond" aria-hidden="true">M</span>
+            <span class="fam-suivi__texte"><strong>Mamie</strong><span>Voit sa progression · ajoute des défis</span></span>
+          </div>
+        </div>
+        <svg class="ic fam-coeur" aria-hidden="true"><use href="#i-coeur"/></svg>
+      </div>
 
-    <ul class="engagements">
-      <li class="engagement entree" data-engagement style="--k:0">
-        <svg class="engagement__icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="trait" pathLength="1" d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path class="trait" pathLength="1" d="M9 12l2 2 4-4"/></svg>
-        <h3>Sans publicité, sans traceur</h3>
-        <p>Aucune publicité, aucun outil de mesure, dans l’application comme sur ce site.</p>
-      </li>
-      <li class="engagement entree" data-engagement style="--k:1">
-        <svg class="engagement__icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle class="trait" pathLength="1" cx="12" cy="12" r="9"/><path class="trait" pathLength="1" d="M3 12h18"/><path class="trait" pathLength="1" d="M12 3a14 14 0 0 1 0 18"/><path class="trait" pathLength="1" d="M12 3a14 14 0 0 0 0 18"/></svg>
-        <h3>Vos données en Europe, effaçables en deux gestes</h3>
-        <p>Hébergées en Europe, effaçables depuis l’application.</p>
-      </li>
-      <li class="engagement entree" data-engagement style="--k:2">
-        <svg class="engagement__icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="trait" pathLength="1" d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle class="trait" pathLength="1" cx="7.5" cy="7.5" r="1.2"/><path class="trait" pathLength="1" d="M4 21L21 4"/></svg>
-        <h3>Jamais de prix ni d’offre côté enfant</h3>
-        <p>Tout ce qui touche à l’abonnement reste dans votre espace parent.</p>
-      </li>
-      <li class="engagement entree" data-engagement style="--k:3">
-        <svg class="engagement__icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="trait" pathLength="1" d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path class="trait" pathLength="1" d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>
-        <h3>Versets et hadiths affichés avec leur référence</h3>
-        <p>Chaque texte est lisible, traduit et sourcé.</p>
-      </li>
-    </ul>
-
-    <!-- Seul verset du site (D6) : fondu d'un bloc, aucune animation de mot ni de lettre. Lecture Hafs : « تُصَعِّرْ ». -->
-    <figure class="verset" data-verset>
-      <figcaption>Un rappel, tel qu’il s’affiche dans l’application quand la journée est complète</figcaption>
-      <blockquote>
-        <p class="verset__arabe" lang="ar" dir="rtl">وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ</p>
-        <p class="verset__traduction">« Et ne dédaigne pas les gens. »</p>
-      </blockquote>
-      <p class="verset__reference">Coran 31:18</p>
-    </figure>
+      <div class="tuile tuile--tablette entree" data-tuile="tablette">
+        <div class="tuile__texte">
+          <h3>Le mode tablette</h3>
+          <p>Au salon, chaque enfant ouvre sa journée en posant sa carte sur la tablette. Vous entrez avec la vôtre.</p>
+        </div>
+        <div class="tab-zone">
+          <div class="tab-cadre">
+            <div class="tablette" role="img" aria-label="Une tablette posée au salon affiche « Scanne ta carte » ; la carte de Maryam s’en approche.">
+              <div class="tablette__ecran" aria-hidden="true">
+                <div class="scan"><span class="scan__cercle scan__cercle--ext"></span><span class="scan__cercle scan__cercle--int"></span><span class="scan__bouton"><svg class="ic"><use href="#i-contactless"/></svg></span></div>
+                <div class="scan__texte">
+                  <div class="scan__titre">Scanne ta carte</div>
+                  <div class="scan__aide">Pose ta carte sur la tablette pour ouvrir ta journée.</div>
+                  <div class="scan__famille"><svg class="ic"><use href="#i-maison"/></svg>La famille de Khadija</div>
+                </div>
+              </div>
+            </div>
+            <div class="scan-carte" aria-hidden="true"><img src="img/avatars/maryam.webp" alt="" width="40" height="40"><span>Maryam</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <span class="borne borne--confiance-entree" data-chemin="passage" aria-hidden="true"></span>
-  <span class="borne borne--confiance-etoile" data-chemin aria-hidden="true"></span>
-  <span class="borne borne--confiance-sortie" data-chemin="passage" aria-hidden="true"></span>
+  <span class="borne borne--famille-etoile" data-chemin aria-hidden="true"></span>
+  <span class="borne borne--famille-sortie" data-chemin="passage" aria-hidden="true"></span>
 </section>
 
-<!-- ============ 13 · Tarifs (derrière l'interrupteur Premium, D8) ============
+<!-- ============ 8 · Tarifs (derrière l'interrupteur Premium, D8) ============
      Prix TTC du brief § 5, mot pour mot. Annuel sélectionné par défaut ; js/tarifs.js bascule les prix par un fondu croisé
      (les deux blocs de prix occupent la même cellule de grille : la hauteur des cartes ne change pas).
      Les deux boutons mènent au dernier appel (#telecharger : badge et QR du store) : l'achat se fait dans l'application. -->
@@ -1629,11 +1511,12 @@
     </aside>
     </template>
   </div>
+  <span class="borne borne--tarifs-entree" data-chemin="passage" aria-hidden="true"></span>
   <span class="borne borne--tarifs-etoile" data-chemin aria-hidden="true"></span>
   <span class="borne borne--tarifs-sortie" data-chemin="passage" aria-hidden="true"></span>
 </section>
 
-<!-- ============ 14 · Le mot du fondateur (MASQUÉ, D7) ============
+<!-- ============ 9 · Le mot du fondateur (MASQUÉ, D7) ============
      Le texte de Yassin n'est pas encore fourni (T9) : la section vit dans ce <template>, donc ni à l'écran, ni dans le
      texte rendu, ni dans les ancres. Pour l'allumer : 1) remplacer « [texte de Yassin à venir] » et le titre par le vrai texte,
      2) supprimer les balises <template data-fondateur> et </template> (garder la <section>), 3) ajouter « #fondateur »
@@ -1656,8 +1539,9 @@
 </section>
 </template>
 
-<!-- ============ 15 · Questions ============
-     Accordéon : <details name="faq"> (une seule ouverte à la fois, au clavier : Entrée ou Espace sur la question) ;
+<!-- ============ 10 · Questions ============
+     Cinq questions d'abord ; les autres (data-faq-plus) attendent derrière « Voir les autres questions » (lot 3, D14, js/questions.js ;
+     sans JS, toutes s'affichent). Accordéon : <details name="faq"> (une seule ouverte à la fois, au clavier : Entrée ou Espace sur la question) ;
      js/questions.js referme les autres pour les navigateurs qui ne connaissent pas l'attribut « name ».
      Réponse « versets et hadiths » : courte, la réponse détaillée viendra de Yassin (T9, D7).
      Les réponses qui parlent de Premium ou de l'essai suivent l'interrupteur (data-premium-only : la question entière disparaît). -->
@@ -1686,16 +1570,16 @@
         <summary><span>L’application écoute-t-elle la récitation de mon enfant ?</span><span class="q__chevron" aria-hidden="true"><svg class="ic"><use href="#i-chevron-bas"/></svg></span></summary>
         <p class="q__reponse">Non. C’est vous qui écoutez votre enfant réciter, puis vous validez.</p>
       </details>
-      <details class="q entree" name="faq">
+      <details class="q entree" name="faq" data-faq-plus>
         <summary><span>D’où viennent les versets et les hadiths ?</span><span class="q__chevron" aria-hidden="true"><svg class="ic"><use href="#i-chevron-bas"/></svg></span></summary>
         <!-- T9 : réponse détaillée à fournir par Yassin (D7) -->
         <p class="q__reponse">Chacun est affiché avec sa référence.</p>
       </details>
-      <details class="q entree" name="faq">
+      <details class="q entree" name="faq" data-faq-plus>
         <summary><span>Et si mon enfant manque une prière ?</span><span class="q__chevron" aria-hidden="true"><svg class="ic"><use href="#i-chevron-bas"/></svg></span></summary>
         <p class="q__reponse">Rien ne s’affiche en rouge : on ne compte que ce qui est fait.</p>
       </details>
-      <details class="q entree" name="faq">
+      <details class="q entree" name="faq" data-faq-plus>
         <summary><span>Ça marche sans Internet ?</span><span class="q__chevron" aria-hidden="true"><svg class="ic"><use href="#i-chevron-bas"/></svg></span></summary>
         <p class="q__reponse">Oui. Les coches sont gardées sur le téléphone et partent plus tard, dès que la connexion revient.</p>
       </details>
@@ -1703,7 +1587,7 @@
         <summary><span>Mes données ?</span><span class="q__chevron" aria-hidden="true"><svg class="ic"><use href="#i-chevron-bas"/></svg></span></summary>
         <p class="q__reponse">Elles sont hébergées en Europe, sans publicité ni traceur, et vous pouvez les effacer depuis l’application.</p>
       </details>
-      <details class="q entree" name="faq" data-premium-only>
+      <details class="q entree" name="faq" data-faq-plus data-premium-only>
         <summary><span>Comment annuler l’essai ?</span><span class="q__chevron" aria-hidden="true"><svg class="ic"><use href="#i-chevron-bas"/></svg></span></summary>
         <p class="q__reponse">Depuis le store, avant le 7ᵉ jour. Nous vous prévenons au 5ᵉ jour.</p>
       </details>
@@ -1714,7 +1598,7 @@
   <span class="borne borne--questions-sortie" data-chemin="passage" aria-hidden="true"></span>
 </section>
 
-<!-- ============ 16 · Dernier appel ============
+<!-- ============ 11 · Dernier appel ============
      Nuit verte : le sentier y entre (js/chemin.js repeint la bande et dessine le fond grâce à data-chemin-nuit) et finit à
      l'étoile d'arrivée. Les étoiles du ciel s'allument une à une quand la section entre à 30 % dans l'écran (js/dernier.js).
      « Bientôt sur iPhone » : texte seul, sans lien (D2), jusqu'à ce que MK.reglages.appStore reçoive l'adresse (badge App Store en premier). -->
@@ -1755,6 +1639,29 @@
       <p><strong>Sur ordinateur ?</strong><br>Scannez pour installer l’application sur votre téléphone Android.</p>
     </div>
     </template>
+    <!-- Nos engagements (lot 3, D14 : l'ancienne section Confiance, en une rangée près du dernier bouton). Les icônes se dessinent
+         au trait quand la rangée entre à l'écran (js/sections-c.js). -->
+    <div class="dernier__engagements" data-confiance>
+      <p class="dernier__engagements-titre" id="engagements-titre">Nos engagements envers votre famille</p>
+      <ul class="engagements engagements--nuit" aria-labelledby="engagements-titre">
+      <li class="engagement" data-engagement style="--k:0">
+        <svg class="engagement__icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="trait" pathLength="1" d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path class="trait" pathLength="1" d="M9 12l2 2 4-4"/></svg>
+        <span class="engagement__titre">Sans publicité, sans traceur</span>
+      </li>
+      <li class="engagement" data-engagement style="--k:1">
+        <svg class="engagement__icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle class="trait" pathLength="1" cx="12" cy="12" r="9"/><path class="trait" pathLength="1" d="M3 12h18"/><path class="trait" pathLength="1" d="M12 3a14 14 0 0 1 0 18"/><path class="trait" pathLength="1" d="M12 3a14 14 0 0 0 0 18"/></svg>
+        <span class="engagement__titre">Vos données en Europe, effaçables en deux gestes</span>
+      </li>
+      <li class="engagement" data-engagement style="--k:2">
+        <svg class="engagement__icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="trait" pathLength="1" d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle class="trait" pathLength="1" cx="7.5" cy="7.5" r="1.2"/><path class="trait" pathLength="1" d="M4 21L21 4"/></svg>
+        <span class="engagement__titre">Jamais de prix ni d’offre côté enfant</span>
+      </li>
+      <li class="engagement" data-engagement style="--k:3">
+        <svg class="engagement__icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="trait" pathLength="1" d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path class="trait" pathLength="1" d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>
+        <span class="engagement__titre">Versets et hadiths affichés avec leur référence</span>
+      </li>
+      </ul>
+    </div>
   </div>
   <span class="borne borne--dernier-entree" data-chemin="passage" aria-hidden="true"></span>
   <span class="borne borne--dernier-etoile" data-chemin aria-hidden="true"></span>

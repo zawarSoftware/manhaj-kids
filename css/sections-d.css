@@ -241,6 +241,15 @@
 /* Ouverture douce (hauteur, 250 ms) là où le navigateur sait animer le contenu d'un <details> ; ailleurs, elle est instantanée */
 .q::details-content { block-size: 0; overflow: clip; transition: block-size 250ms var(--courbe-sortie), content-visibility 250ms allow-discrete; }
 .q[open]::details-content { block-size: auto; }
+/* « Voir les N autres questions » (posé par js/questions.js) */
+.faq__plus {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin: var(--e5) auto 0; padding: 0 16px 0 22px;
+  border: 1.5px solid var(--vert-action); border-radius: var(--r-pastille); background: var(--creme); color: var(--vert-foret);
+  font: 600 1.0625rem/1 var(--police-titre); cursor: pointer;
+  transition: background-color var(--duree-micro) var(--courbe-sortie), color var(--duree-micro) var(--courbe-sortie);
+}
+.faq__plus .ic { display: block; width: 20px; height: 20px; }
+.faq__plus:hover { background: var(--vert-action); color: #fff; }
 @media (min-width: 800px) {
   .faq { gap: 12px; margin-top: 40px; }
   .q { border-radius: var(--r-carte); }
@@ -265,6 +274,29 @@ html.chemin-actif .dernier { background: transparent; }
 .dernier__qr img { width: 120px; height: 120px; flex: none; border-radius: 16px; }
 .dernier__qr p { max-width: 250px; font-size: 0.9375rem; line-height: 1.5; color: var(--gris-clair); }
 .dernier__qr strong { color: var(--creme); font-weight: 700; }
+/* Nos engagements (lot 3, D14) : l'ancienne section Confiance, en une rangée sous le dernier bouton, sur la nuit.
+   Les icônes se dessinent au trait quand la rangée entre à l'écran (js/sections-c.js) : stroke-dashoffset de 100 % à 0
+   (pathLength = 1), 400 ms sur téléphone, 600 ms et 120 ms d'écart entre icônes sur ordinateur. */
+.dernier__engagements { max-width: 980px; margin: var(--e7) auto 0; }
+.dernier__engagements-titre { font: 800 0.75rem/1.3 var(--police-texte); letter-spacing: .06em; text-transform: uppercase; color: var(--gris-clair); }
+.engagements { list-style: none; margin: var(--e4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.engagement {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 10px;
+  border: 1px solid rgba(252, 245, 237, .16); border-radius: var(--r-carte); background: rgba(252, 245, 237, .05);
+}
+.engagement__icone { width: 36px; height: 36px; flex: none; stroke: var(--ambre); stroke-width: 1.6; }
+.engagement__titre { font: 600 0.9375rem/1.3 var(--police-titre); color: var(--creme); text-wrap: balance; }
+.trait { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 400ms var(--courbe-sortie), opacity 60ms linear; }
+.dernier__engagements.est-prete .engagement:not(.est-dessinee) .trait { stroke-dashoffset: 1; opacity: 0; }
+@media (min-width: 900px) {
+  .engagements { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e4); }
+  .engagement { padding: 20px 16px; }
+  .engagement__icone { width: 44px; height: 44px; }
+  .engagement__titre { font-size: 1.0625rem; }
+  .trait { transition: stroke-dashoffset 600ms var(--courbe-sortie) calc(var(--k, 0) * 120ms), opacity 60ms linear calc(var(--k, 0) * 120ms); }
+}
+html:is(.mouvement-reduit, .anim-pause) .trait { stroke-dashoffset: 0 !important; opacity: 1 !important; transition: none; }
+
 @media (min-width: 900px) {
   .dernier__texte { margin-top: 18px; font-size: var(--t-grand); }
   .dernier__stores { margin-top: 36px; }
@@ -338,10 +370,11 @@ html:is(.mouvement-reduit, .anim-pause) .dernier .ciel__e--croissant { opacity: 
    il entre dans la nuit à droite et finit à l'étoile d'arrivée, un peu à l'intérieur (comme la planche Page-1440-4).
    ========================================================================== */
 .borne--tarifs-etoile, .borne--questions-etoile, .borne--fondateur-etoile { left: 50%; bottom: 32px; }
-.borne--tarifs-sortie, .borne--questions-entree, .borne--questions-sortie, .borne--dernier-entree, .borne--fondateur-gauche { display: none; }
+.borne--tarifs-entree, .borne--tarifs-sortie, .borne--questions-entree, .borne--questions-sortie, .borne--dernier-entree, .borne--fondateur-gauche { display: none; }
 .borne--dernier-etoile { left: 50%; top: 84px; }
 
 @media (min-width: 1300px) {
+  .borne--tarifs-entree { display: block; left: 48px; top: 150px; }   /* lot 3 : la famille sort au centre, le sentier rejoint la marge gauche (comme l'ancienne section Confiance) */
   .borne--tarifs-etoile { left: 48px; bottom: auto; top: 60%; }
   .borne--tarifs-sortie { display: block; left: 50%; bottom: 0; }
 

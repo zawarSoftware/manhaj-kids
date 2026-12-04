@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Sections 6 à 9 : les prières, le Coran, le trésor, l'espace parent.
+   Les prières, le Coran et le trésor (panneaux de la scène des fonctionnalités, section 5 ; leur mise en page dans le panneau :
+   css/fonctions.css, lot 3, D14) et la section 6, l'espace parent.
    D'après les planches Page-{1440,390}-2 (sections 6 à 8) et -3 (section 9) et B-Prieres-{1440,390}
    (docs/design/site-vitrine/), reprises avec les jetons du site (D5, D11).
    S'appuie sur sections-a.css (.section-a, .entete-section, .pastille-titre, pictos, .pl-etoiles, .ecran--clair, .ecran--nuit)
@@ -11,15 +12,14 @@
 
 /* Sur téléphone (et jusqu'à 1299 px), le sentier passe au centre, derrière les blocs de texte : ils ont le fond de la page */
 @media (max-width: 1299px) {
-  .prieres .entete-section, .idees, .parent__puces, .coran__tete, .coran__seance, .coran__objectif, .tresor .entete-section,
-  .parent__tete, .tresor__tel figcaption, .priere__texte { background: var(--creme); }
+  .idees, .parent__puces, .coran__seance, .coran__objectif, .parent__tete, .tresor__tel figcaption, .priere__texte { background: var(--creme); }
 }
 
 .section-b .entete-section--centre { text-align: center; }
 .section-b .idee__icone { width: 44px; height: 44px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 26px; }
 .section-b .idee__icone .ic { font-size: 26px; }
 
-/* Petites listes « trois idées » (prières, trésor) et puces de l'espace parent */
+/* Petite liste « trois idées » (trésor) et puces de l'espace parent */
 .idees { list-style: none; margin: var(--e6) 0 0; padding: 0; display: grid; gap: var(--e4); }
 .idee, .puce { display: flex; align-items: flex-start; gap: var(--e3); min-width: 0; }
 .idee h3, .puce h3 { font: 600 1.0625rem/1.25 var(--police-titre); color: var(--encre); }
@@ -28,7 +28,7 @@
   .idees--tresor { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e5); }
 }
 
-/* Cartes sombres (Mes fleurs, Mon jardin) */
+/* Carte sombre (Mon jardin) */
 .carte-nuit { box-sizing: border-box; min-width: 0; padding: var(--e4); border-radius: var(--r-grand); background: var(--vert-profond); color: var(--creme); box-shadow: var(--ombre-carte); }
 .carte-nuit__entete { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e2); }
 .carte-nuit__entete h3 { font: 600 1.125rem/1.2 var(--police-titre); color: var(--creme); }
@@ -36,41 +36,35 @@
 .carte-nuit__note { margin-top: 10px; font-size: 0.875rem; line-height: 1.4; color: var(--gris-clair); }
 
 /* ==========================================================================
-   6 · Les prières
+   Panneau « Prières » (section 5)
    ========================================================================== */
-.prieres { padding-top: var(--e7); }
-
-/* Téléphone : sentier en lacets, une fleur à gauche puis à droite, son nom de l'autre côté */
-.arc-prieres { list-style: none; margin: var(--e6) 0 0; padding: 0; display: flex; flex-direction: column; }
-.priere { position: relative; display: flex; align-items: flex-start; gap: var(--e3); min-height: 128px; padding-left: calc(25% - 36px); }
-.priere:nth-child(even) { flex-direction: row-reverse; padding-left: 0; padding-right: calc(25% - 36px); text-align: right; }
-.priere:last-child { min-height: 108px; }
+/* L'arc des cinq prières : une rangée de fleurs en arc (la 3e plus haute), le nom sous chaque fleur.
+   Avant le lot 3, sur téléphone, le sentier passait par chaque fleur, en lacets ; dans le panneau, il n'y a plus de borne. */
+.arc-prieres { list-style: none; margin: var(--e6) 0 0; padding: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+.priere { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; margin-top: 52px; }
+.priere:nth-child(2), .priere:nth-child(4) { margin-top: 22px; }
+.priere:nth-child(3) { margin-top: 0; }
 .priere__fleur {
-  position: relative; width: 72px; height: 72px; flex: none; border-radius: 50%;
-  display: grid; place-items: center; background: var(--papier); box-shadow: var(--ombre-carte); font-size: 48px;
+  position: relative; width: 60px; height: 60px; flex: none; border-radius: 50%;
+  display: grid; place-items: center; background: var(--papier); box-shadow: var(--ombre-carte); font-size: 40px;
 }
 .priere__fleur .ic { transition: transform 450ms var(--courbe-ressort), opacity 200ms linear; }
-.priere__texte { display: flex; flex-direction: column; justify-content: center; align-self: flex-start; min-height: 72px; padding: 0 var(--e1); border-radius: var(--r-petit); }
-.priere__nom { font: 600 1.25rem/1.15 var(--police-titre); color: var(--encre); }
-.priere__moment { font: 700 0.8125rem/1.3 var(--police-texte); color: var(--encre-douce); }
-.borne--priere { left: 25%; top: 36px; }
-.priere:nth-child(even) .borne--priere { left: 75%; }
-.borne--pri-etoile-centre { left: 50%; top: calc(100% - 4px); }
+.priere__texte { display: flex; flex-direction: column; align-items: center; padding: 0 2px; border-radius: var(--r-petit); }
+.priere__nom { font: 600 1.0625rem/1.15 var(--police-titre); color: var(--encre); }
+.priere__moment { font: 700 0.75rem/1.25 var(--police-texte); color: var(--encre-douce); }
+@media (min-width: 560px) {
+  .priere { margin-top: 72px; gap: var(--e3); }
+  .priere:nth-child(2), .priere:nth-child(4) { margin-top: 30px; }
+  .priere__fleur { width: 72px; height: 72px; font-size: 48px; }
+  .priere__nom { font-size: 1.25rem; }
+  .priere__moment { font-size: 0.8125rem; }
+}
 
 /* Fleurs qui éclosent : échelle .2 → 1, rotation −40° → 0, 450 ms, ressort doux (JS actif seulement) */
 .arc-prieres.est-prete .priere:not(.est-eclose) .priere__fleur .ic { transform: scale(.2) rotate(-40deg); opacity: 0; }
 
+/* Sous l'arc : « Mon jardin » et le verset (css/fonctions.css), côte à côte dès 900 px */
 .prieres__bas { display: grid; gap: var(--e5); margin-top: var(--e6); }
-.prieres__bas .idees { margin-top: 0; }
-
-/* Mes fleurs : 15 derniers jours, 5 par ligne ; pétales pleins = prières faites, pointillés = pas encore */
-.fleurs-jours { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 4px; text-align: center; }
-.fleurs-jours li { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.fleurs-jours .ic { font-size: 44px; }
-.fleurs-jours__jour { font: 700 0.75rem/1.2 var(--police-texte); color: var(--gris-clair); font-variant-numeric: tabular-nums; }
-.fleurs-jours .est-aujourdhui .fleurs-jours__jour { color: var(--creme); }
-.serie { display: flex; align-items: center; gap: var(--e2); margin-top: 14px; padding: 10px 12px; border-radius: 16px; background: var(--vert-foret); font: 700 0.9375rem/1.3 var(--police-texte); }
-.serie .ic { font-size: 24px; color: var(--ambre); }
 
 /* Mon jardin : 12 fleurs, la 13e pousse quand la journée est complète (480 ms, ressort doux) */
 .jardin__compte { display: grid; justify-items: end; }
@@ -90,37 +84,22 @@
 .carte-jardin.est-prete:not(.est-pousse) .jc13 { opacity: 0; }
 
 @media (min-width: 900px) {
-  .prieres { padding-top: var(--e7); }
-  .arc-prieres { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: var(--e3); margin-top: var(--e7); }
-  .priere, .priere:nth-child(even) {
-    flex: 1; min-width: 0; min-height: 0; flex-direction: column; align-items: center; gap: var(--e3);
-    padding: 0; text-align: center; margin-top: 84px;
-  }
+  .arc-prieres { gap: var(--e3); margin-top: var(--e7); }
+  .priere { margin-top: 84px; }
   .priere:nth-child(2), .priere:nth-child(4) { margin-top: 36px; }
-  .priere:nth-child(3) { margin-top: 0; }
-  .priere:last-child { min-height: 0; }
   .priere__fleur { width: 80px; height: 80px; font-size: 54px; }
-  .priere__texte { align-self: center; align-items: center; min-height: 0; }
   .priere__nom { font-size: 1.375rem; }
   .priere__moment { font-size: 0.875rem; }
-  .borne--priere, .priere:nth-child(even) .borne--priere { left: 50%; top: 40px; }
-  .borne--pri-etoile-centre { left: 50%; top: calc(100% + 8px); }
-
-  .prieres__bas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e5); margin-top: var(--e7); }
-  .prieres__bas .idees { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e5); }
+  .prieres__bas { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; margin-top: var(--e7); }
   .carte-nuit { padding: var(--e5); }
-}
-@media (min-width: 1100px) {
-  .prieres__bas { grid-template-columns: minmax(0, 1fr) 340px 340px; align-items: start; }
-  .prieres__bas .idees { grid-column: auto; grid-template-columns: none; gap: var(--e5); }
 }
 
 /* ==========================================================================
-   7 · Le Coran
+   Panneau « Coran » (section 5)
    ========================================================================== */
-.coran__grille { display: grid; gap: var(--e5); grid-template-columns: minmax(0, 1fr); }
-.coran__tete { max-width: none; }
-.coran__etiquettes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+/* Sous la tête du panneau : le puzzle, la séance, le parent qui valide, l'objectif (ce dernier dès 900 px seulement) */
+.coran__corps { display: grid; gap: var(--e5); grid-template-columns: minmax(0, 1fr); margin-top: var(--e6); }
+@media (max-width: 899px) { .coran__objectif { display: none; } }
 .pastille-premium {
   display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 8px;
   border-radius: var(--r-pastille); background: var(--vert-nuit); color: var(--creme); font: 700 0.8125rem/1 var(--police-texte);
@@ -171,7 +150,7 @@
 .objectif__nom { display: block; font: 600 0.9375rem/1.15 var(--police-titre); color: var(--encre); }
 .objectif__nb { display: block; font: 700 0.75rem/1.3 var(--police-texte); color: var(--encre-douce); }
 
-/* Puzzle : un disque de neuf pièces, une par sourate du Hizb ’Amma ; trois sont gagnées */
+/* Puzzle : un disque de neuf pièces, une par sourate de l'objectif « les 9 premières sourates » ; trois sont gagnées */
 .puzzle-panneau {
   box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: var(--e4);
   padding: 20px 24px 22px; border-radius: 32px; background: var(--vert-profond); color: var(--creme);
@@ -241,17 +220,15 @@
   .objectif__nom { font-size: 1.0625rem; }
 }
 @media (min-width: 1000px) {
-  .coran__grille { grid-template-columns: minmax(0, 1fr) minmax(0, 580px); column-gap: var(--e7); row-gap: var(--e5); grid-template-areas: "tete puzzle" "seance puzzle" "parent puzzle" "objectif puzzle"; grid-template-rows: auto auto auto 1fr; }
-  .coran__tete { grid-area: tete; }
+  .coran__corps {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 540px); column-gap: var(--e7); row-gap: var(--e5); align-items: start;
+    grid-template-areas: "seance puzzle" "parent puzzle" "objectif puzzle"; grid-template-rows: auto auto 1fr; margin-top: var(--e7);
+  }
   .puzzle-panneau { grid-area: puzzle; align-self: start; justify-content: flex-start; padding-bottom: 30px; }
   .coran__seance { grid-area: seance; }
   .coran__parent { grid-area: parent; }
   .coran__objectif { grid-area: objectif; }
   .puzzle { margin-top: var(--e3); }
-}
-@media (max-width: 999px) {
-  .coran__grille { grid-template-areas: none; }
-  .coran__tete { order: 1; } .puzzle-panneau { order: 2; } .coran__seance { order: 3; } .coran__parent { order: 4; } .coran__objectif { order: 5; }
 }
 @media (max-width: 379px) {
   .objectif { padding: 8px; gap: 6px; }
@@ -259,7 +236,7 @@
 }
 
 /* ==========================================================================
-   8 · Le trésor : deux téléphones, une demande qui voyage
+   Panneau « Trésor » (section 5) : deux téléphones, une demande qui voyage
    ========================================================================== */
 .tresor__scene { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--e6); margin-top: var(--e6); }
 .tresor__tel { position: relative; z-index: 1; margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--e3); }
@@ -410,28 +387,15 @@ html:is(.mouvement-reduit, .anim-pause) .bulle { opacity: 1 !important; transfor
 html:is(.mouvement-reduit, .anim-pause) .pa-defil { transform: none !important; }
 
 /* ==========================================================================
-   Bornes du chemin (voir css/chemin.css et sections-a.css).
-   Jusqu'à 1299 px : le sentier passe au centre, derrière les blocs (fond de page) ; il traverse les fleurs des prières.
-   Dès 1300 px : il passe dans la marge, comme dans les planches (x = 50 et x = 1392 sur 1440), sauf sur l'arc des prières.
-   Les bornes sont dans des éléments qui ne bougent pas (jamais dans un bloc .entree ni dans une pièce animée).
+   Bornes du chemin (voir css/chemin.css et sections-a.css) : l'espace parent seulement. Les panneaux de la scène des
+   fonctionnalités n'en ont aucune (elles changeraient avec l'onglet) : ses bornes sont celles de la section (sections-a.css).
+   Jusqu'à 1299 px : le sentier passe au centre, derrière les blocs (fond de page).
+   Dès 1300 px : il passe dans la marge gauche, comme dans les planches (x = 48 sur 1440).
    ========================================================================== */
-.borne--pri-descente, .borne--pri-sortie, .borne--pri-etoile, .borne--coran-sortie, .borne--tresor-droite, .borne--tresor-centre, .borne--parent-gauche, .borne--parent-sortie { display: none; }
-.borne--coran-etoile, .borne--tresor-etoile, .borne--parent-etoile { left: 50%; bottom: 32px; }
+.borne--parent-gauche, .borne--parent-sortie { display: none; }
+.borne--parent-etoile { left: 50%; bottom: 32px; }
 
 @media (min-width: 1300px) {
-  .borne--pri-etoile-centre { display: none; }
-
-  .borne--pri-descente { display: block; left: 48px; top: 450px; }
-  .borne--pri-etoile { display: block; left: calc(100% - 48px); top: 540px; }
-  .borne--pri-sortie { display: block; left: calc(100% - 48px); bottom: 0; }
-
-  .borne--coran-etoile { left: calc(100% - 48px); bottom: auto; top: 24%; }
-  .borne--coran-sortie { display: block; left: calc(100% - 48px); bottom: 0; }
-
-  .borne--tresor-etoile { left: calc(100% - 48px); bottom: auto; top: 46%; }
-  .borne--tresor-droite { display: block; left: calc(100% - 48px); bottom: 140px; }
-  .borne--tresor-centre { display: block; left: 50%; bottom: 0; }
-
   .borne--parent-gauche { display: block; left: 48px; top: 150px; }
   .borne--parent-etoile { left: 48px; bottom: auto; top: 58%; }
   .borne--parent-sortie { display: block; left: 48px; bottom: 0; }
