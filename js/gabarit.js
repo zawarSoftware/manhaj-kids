@@ -11,6 +11,20 @@
     });
   }
 
+  /* ----- Sortie (D12) : avant la sortie, le HTML montre les éléments data-avant-sortie (boutons vers la page
+     Rejoindre) ; badges, QR codes et boutons du store attendent dans <template data-apres-sortie>. Le jour où
+     MK.reglages.sortie passe à true, les gabarits sont posés et l'état « avant » retiré. En tête de fichier :
+     js/tarifs.js (defer, après celui-ci) et les badges App Store de js/reglages.js (DOMContentLoaded) trouvent
+     ainsi les éléments définitifs. ----- */
+  if (window.MK && MK.reglages && MK.reglages.sortie) {
+    Array.prototype.forEach.call(document.querySelectorAll('template[data-apres-sortie]'), function (t) {
+      t.parentNode.replaceChild(t.content.cloneNode(true), t);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-avant-sortie]'), function (el) {
+      el.parentNode.removeChild(el);
+    });
+  }
+
   /* ----- Barre : plus fine et opaque dès qu'on défile ----- */
   var barre = document.querySelector('[data-barre]');
   if (barre) {

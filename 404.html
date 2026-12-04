@@ -7,11 +7,12 @@
 <meta name="description" content="Cette page s’est perdue en chemin. Revenez à l’accueil de Manhaj Kids.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FCF5ED">
-<!-- GitHub Pages sert cette page à n'importe quelle profondeur (/manhaj-kids/x/y/z) : les liens relatifs
+<!-- GitHub Pages sert cette page à n'importe quelle profondeur (/x/y/z) : les liens relatifs
      partiraient de ce dossier-là. Toutes les adresses de la page sont donc écrites depuis la racine du site
-     et résolues par <base>. En production, la racine est /manhaj-kids/ (valeur ci-dessous, valable sans JavaScript).
-     En local (aperçu à la racine du serveur), le petit script ci-dessous la ramène à « / ». -->
-<base href="/manhaj-kids/">
+     et résolues par <base>. En production (domaine manhajkids.com) comme en aperçu local, la racine est « / »
+     (valeur ci-dessous, valable sans JavaScript). Le petit script garde la page juste si elle est encore servie
+     sous l'ancienne adresse GitHub Pages, dans le dossier /manhaj-kids/. -->
+<base href="/">
 <script>
 (function () {
   var racine = /^\/manhaj-kids(\/|$)/.test(location.pathname) ? '/manhaj-kids/' : '/';
@@ -46,10 +47,12 @@
       <a href="./#questions">Questions</a>
     </nav>
     <div class="barre__actions">
-      <a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">
+      <!-- Sortie (D12) : avant la sortie, le bouton mène à la page Rejoindre ; « Télécharger » attend dans le gabarit. -->
+      <a class="bouton" href="rejoindre/" data-avant-sortie>Je m’inscris</a>
+      <template data-apres-sortie><a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
         Télécharger
-      </a>
+      </a></template>
       <button class="burger" type="button" data-menu-bouton aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
         <svg class="ico-ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="ico-fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -63,7 +66,8 @@
   <a href="./#comment-ca-marche">Comment ça marche</a>
   <a href="./#tarifs" data-premium-only>Tarifs</a>
   <a href="./#questions">Questions</a>
-  <a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">Télécharger</a>
+  <a class="bouton" href="rejoindre/" data-avant-sortie>Je m’inscris</a>
+  <template data-apres-sortie><a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">Télécharger</a></template>
 </div>
 
 <main id="contenu" tabindex="-1">

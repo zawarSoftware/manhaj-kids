@@ -49,7 +49,9 @@
   choisir('annuel', false, false);
 
   // Boutons des cartes (note de Page-1440-3) : Google Play sur téléphone (lien du HTML, aussi sans JS) ;
-  // sur ordinateur, là où le QR code est affiché (900 px et plus), ancre vers le dernier appel
+  // sur ordinateur, là où le QR code est affiché (900 px et plus), ancre vers le dernier appel.
+  // Avant la sortie (D12), ces boutons sont encore dans leurs gabarits et la liste est vide : ceux du HTML mènent
+  // à la page Rejoindre et ne bougent pas.
   var STORE = 'https://play.google.com/store/apps/details?id=com.manhajkids.app';
   var boutons = Array.prototype.slice.call(racine.querySelectorAll('[data-vers-store]'));
   if (boutons.length && window.matchMedia) {

@@ -8,21 +8,21 @@
 <meta name="theme-color" content="#FCF5ED">
 <link rel="icon" type="image/png" href="icone.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="canonical" href="https://zawarsoftware.github.io/manhaj-kids/">
+<link rel="canonical" href="https://manhajkids.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Manhaj Kids">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Manhaj Kids, les bonnes habitudes en famille">
 <meta property="og:description" content="Manhaj Kids : missions, prières et Coran, votre enfant suit sa journée et gagne des étoiles.">
-<meta property="og:url" content="https://zawarsoftware.github.io/manhaj-kids/">
-<meta property="og:image" content="https://zawarsoftware.github.io/manhaj-kids/img/partage.png">
+<meta property="og:url" content="https://manhajkids.com/">
+<meta property="og:image" content="https://manhajkids.com/img/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Manhaj Kids : les bonnes habitudes, en famille">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Manhaj Kids, les bonnes habitudes en famille">
 <meta name="twitter:description" content="Manhaj Kids : missions, prières et Coran, votre enfant suit sa journée et gagne des étoiles.">
-<meta name="twitter:image" content="https://zawarsoftware.github.io/manhaj-kids/img/partage.png">
+<meta name="twitter:image" content="https://manhajkids.com/img/partage.png">
 <link rel="preload" href="fonts/Fredoka-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/NunitoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/jetons.css">
@@ -165,10 +165,12 @@
         <span class="compteur-chemin__nombre" data-compteur-nombre aria-hidden="true">0</span>
         <span class="sr-only" data-compteur-texte>0 étoile ramassée le long du chemin</span>
       </p>
-      <a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">
+      <!-- Sortie (D12) : avant la sortie, le bouton mène à la page Rejoindre ; « Télécharger » attend dans le gabarit. -->
+      <a class="bouton" href="rejoindre/" data-avant-sortie>Je m’inscris</a>
+      <template data-apres-sortie><a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">
         <svg class="barre__ico-telecharger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
         Télécharger
-      </a>
+      </a></template>
       <button class="burger" type="button" data-menu-bouton aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
         <svg class="ico-ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="ico-fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -182,7 +184,8 @@
   <a href="#comment-ca-marche">Comment ça marche</a>
   <a href="#tarifs" data-premium-only>Tarifs</a>
   <a href="#questions">Questions</a>
-  <a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">Télécharger</a>
+  <a class="bouton" href="rejoindre/" data-avant-sortie>Je m’inscris</a>
+  <template data-apres-sortie><a class="bouton" href="https://play.google.com/store/apps/details?id=com.manhajkids.app">Télécharger</a></template>
 </div>
 
 <main id="contenu">
@@ -209,6 +212,13 @@
       <h1 id="accueil-titre">Les bonnes habitudes, <span class="accueil__accent">en famille</span></h1>
       <p class="accueil__accroche">Missions, prières, Coran : votre enfant suit sa journée et gagne des étoiles. Vous préparez tout en deux minutes.</p>
 
+      <!-- Avant la sortie (D12) : un bouton vers la page Rejoindre à la place des badges ; les badges et le QR code
+           attendent dans les gabarits data-apres-sortie (js/gabarit.js les pose quand MK.reglages.sortie passe à true). -->
+      <div class="accueil__stores" data-avant-sortie>
+        <a class="bouton bouton--grand" href="rejoindre/">Rejoindre la communauté</a>
+        <p class="accueil__iphone">Bientôt sur Android et iPhone</p>
+      </div>
+      <template data-apres-sortie>
       <div class="accueil__stores">
         <!-- Badges officiels (T3), fichiers d'origine non retouchés, même hauteur (48 px, 40 minimum) ; css/accueil.css donne
              l'espace libre d'un quart de leur hauteur. App Store en premier, masqué tant que MK.reglages.appStore est vide
@@ -218,17 +228,20 @@
         <!-- D2 : texte seul, sans lien ni formulaire -->
         <p class="accueil__iphone" data-bientot-iphone>Bientôt sur iPhone</p>
       </div>
+      </template>
 
       <p class="accueil__confiance">
         <svg class="ic" aria-hidden="true"><use href="#i-bouclier"/></svg>
         <span>Sans publicité · sans traceur<template data-premium-only> · 7 jours de Premium offerts</template></span>
       </p>
 
-      <!-- QR code : ordinateur seulement (900 px et plus). Généré par tool/site/qr.mjs. -->
+      <!-- QR code : ordinateur seulement (900 px et plus). Généré par tool/site/qr.mjs. Après la sortie seulement (D12). -->
+      <template data-apres-sortie>
       <div class="accueil__qr">
         <img src="img/qr-play.svg" alt="QR code vers Manhaj Kids sur Google Play" width="112" height="112">
         <p><strong>Sur ordinateur ?</strong><br>Scannez pour installer l’application sur votre téléphone Android.</p>
       </div>
+      </template>
 
       <!-- Départ du chemin : sous le texte (ordinateur), à droite sous le bandeau (téléphone) -->
       <span class="borne borne--accueil-depart" data-chemin="depart" aria-hidden="true"></span>
@@ -1516,7 +1529,8 @@
           <li class="ligne ligne--non"><svg class="ic" aria-hidden="true"><use href="#i-moins"/></svg><span>Suivi par un proche, accès ado, mode tablette<span class="sr-only"> : non inclus</span></span></li>
           <li class="ligne ligne--non"><svg class="ic" aria-hidden="true"><use href="#i-moins"/></svg><span>Historique et statistiques<span class="sr-only"> : non inclus</span></span></li>
         </ul>
-        <a class="offre__bouton offre__bouton--trait" href="https://play.google.com/store/apps/details?id=com.manhajkids.app" data-vers-store><svg class="ic" aria-hidden="true"><use href="#i-telecharger"/></svg>Télécharger gratuitement</a>
+        <a class="offre__bouton offre__bouton--trait" href="rejoindre/" data-avant-sortie><svg class="ic" aria-hidden="true"><use href="#i-cloche"/></svg>Être prévenu de la sortie</a>
+        <template data-apres-sortie><a class="offre__bouton offre__bouton--trait" href="https://play.google.com/store/apps/details?id=com.manhajkids.app" data-vers-store><svg class="ic" aria-hidden="true"><use href="#i-telecharger"/></svg>Télécharger gratuitement</a></template>
       </article>
 
       <article class="offre offre--premium">
@@ -1543,7 +1557,8 @@
           <li class="ligne"><svg class="ic" aria-hidden="true"><use href="#i-ok-cercle"/></svg><span>Suivi par un proche, accès ado, mode tablette<span class="sr-only"> : oui</span></span></li>
           <li class="ligne"><svg class="ic" aria-hidden="true"><use href="#i-ok-cercle"/></svg><span>Historique et statistiques<span class="sr-only"> : oui</span></span></li>
         </ul>
-        <a class="offre__bouton offre__bouton--ambre" href="https://play.google.com/store/apps/details?id=com.manhajkids.app" data-vers-store><svg class="ic" aria-hidden="true"><use href="#i-telecharger"/></svg>Essayer Premium 7 jours</a>
+        <a class="offre__bouton offre__bouton--ambre" href="rejoindre/#inscription" data-avant-sortie><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg>Devenir famille pionnière</a>
+        <template data-apres-sortie><a class="offre__bouton offre__bouton--ambre" href="https://play.google.com/store/apps/details?id=com.manhajkids.app" data-vers-store><svg class="ic" aria-hidden="true"><use href="#i-telecharger"/></svg>Essayer Premium 7 jours</a></template>
       </article>
     </div>
 
@@ -1552,6 +1567,16 @@
       <p><svg class="ic" aria-hidden="true"><use href="#i-cadenas-ouvert"/></svg><span>Après l’essai, l’application ne se bloque jamais : elle passe en version gratuite.</span></p>
     </div>
 
+    <!-- D12 : avant la sortie, l'encart présente les 50 familles pionnières (décision de Yassin du 2026-12-04).
+         L'ancien encart « Familles fondatrices » (Premium à vie) attend dans le gabarit : à revoir avant la sortie. -->
+    <aside class="fondatrices entree" aria-labelledby="fondatrices-titre" data-avant-sortie>
+      <span class="fondatrices__rond"><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg></span>
+      <div>
+        <h3 id="fondatrices-titre">Familles pionnières : 50 places</h3>
+        <p>L’application avant sa sortie et 3 mois de Premium offerts, puis 3 de plus quand vous avez répondu à nos 3 questionnaires. <a href="rejoindre/">Rejoindre</a></p>
+      </div>
+    </aside>
+    <template data-apres-sortie>
     <aside class="fondatrices entree" aria-labelledby="fondatrices-titre">
       <span class="fondatrices__rond"><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg></span>
       <div>
@@ -1559,6 +1584,7 @@
         <p>Les familles inscrites avant la version payante gardent Premium à vie.</p>
       </div>
     </aside>
+    </template>
   </div>
   <span class="borne borne--tarifs-etoile" data-chemin aria-hidden="true"></span>
   <span class="borne borne--tarifs-sortie" data-chemin="passage" aria-hidden="true"></span>
@@ -1666,6 +1692,12 @@
   </div>
   <div class="conteneur dernier__contenu">
     <h2 id="dernier-titre" class="entree">Bismillah, <span class="accent">on commence</span></h2>
+    <p class="dernier__texte entree" data-avant-sortie>Inscrivez-vous : vous serez prévenus le jour de la sortie.</p>
+    <div class="dernier__stores entree" data-avant-sortie>
+      <a class="bouton bouton--grand bouton--ambre" href="rejoindre/">Rejoindre la communauté</a>
+      <p class="dernier__iphone">Bientôt sur Android et iPhone</p>
+    </div>
+    <template data-apres-sortie>
     <p class="dernier__texte entree">Installez Manhaj Kids et préparez la journée de votre enfant en deux minutes.</p>
     <div class="dernier__stores entree">
       <!-- Badges officiels (T3) : comme dans l'accueil (voir le commentaire de la section 1). -->
@@ -1679,6 +1711,7 @@
       <img src="img/qr-play.svg" alt="QR code vers Manhaj Kids sur Google Play" width="120" height="120">
       <p><strong>Sur ordinateur ?</strong><br>Scannez pour installer l’application sur votre téléphone Android.</p>
     </div>
+    </template>
   </div>
   <span class="borne borne--dernier-entree" data-chemin="passage" aria-hidden="true"></span>
   <span class="borne borne--dernier-etoile" data-chemin aria-hidden="true"></span>

@@ -1,0 +1,186 @@
+/* Page « Rejoindre » (D12) : la communauté et les familles pionnières, puis le formulaire d'inscription.
+   Jetons de css/jetons.css, gabarit (barre, pied, boutons) de css/gabarit.css. Même langage que les cartes de tarifs :
+   carte claire bordée pour ce qui est ouvert à tous, carte vert nuit et ambre pour l'offre réservée. */
+
+.ic { display: inline-block; width: 1em; height: 1em; flex: none; }
+
+/* ---------- Haut de page ---------- */
+.rj-haut { position: relative; padding: var(--e6) 0 var(--e7); overflow: hidden; }
+@media (min-width: 900px) { .rj-haut { padding: var(--e8) 0 var(--e8); } }
+
+.rj-deco { position: absolute; pointer-events: none; }
+.rj-deco--croissant { width: 44px; height: 44px; top: 28px; right: 7%; color: var(--ambre); animation: rjFlotte 7s ease-in-out infinite; }
+.rj-deco--etoile-1 { width: 18px; height: 18px; top: 96px; right: 16%; color: var(--ambre); animation: rjScintille 3.4s ease-in-out infinite; }
+.rj-deco--etoile-2 { width: 12px; height: 12px; top: 40px; left: 6%; color: var(--citron); animation: rjScintille 3.4s ease-in-out -1.6s infinite; }
+@media (max-width: 599px) {
+  .rj-deco--croissant { width: 30px; height: 30px; top: 12px; right: 4%; }
+  .rj-deco--etoile-1 { top: 58px; right: 12%; }
+}
+@keyframes rjFlotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes rjScintille { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+.rj-entete { max-width: 760px; margin: 0 auto; text-align: center; }
+.rj-pastille {
+  display: inline-flex; align-items: center; gap: var(--e2);
+  min-height: 36px; padding: var(--e1) var(--e4) var(--e1) var(--e3);
+  border-radius: var(--r-pastille); background: var(--sable); color: var(--encre);
+  font: 700 var(--t-petit)/1.3 var(--police-texte);
+}
+.rj-pastille .ic { font-size: 18px; color: var(--vert-action); }
+.rj-entete h1 { margin-top: var(--e4); font-size: clamp(2.125rem, 1.4rem + 3vw, 3.5rem); line-height: 1.08; }
+.rj-accent { color: var(--vert-action); }
+.rj-chapo { max-width: 36em; margin: var(--e4) auto 0; font-size: 1.125rem; line-height: 1.55; color: var(--encre-douce); text-wrap: pretty; }
+.rj-date { max-width: 36em; margin: var(--e3) auto 0; font-size: 0.9375rem; line-height: 1.5; color: var(--encre-douce); }
+@media (min-width: 900px) {
+  .rj-chapo { margin-top: var(--e5); font-size: var(--t-grand); }
+}
+
+/* ---------- Les deux cartes ---------- */
+.rj-cartes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 980px; margin: var(--e6) auto 0; }
+@media (min-width: 820px) { .rj-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: var(--e7); } }
+
+.rj-carte { display: flex; flex-direction: column; min-width: 0; padding: 22px 20px; border-radius: 24px; }
+@media (min-width: 900px) { .rj-carte { padding: 28px 28px; } }
+.rj-carte--communaute { background: var(--papier); border: 1.5px solid var(--filet); }
+.rj-carte--pionnieres {
+  background: var(--vert-nuit); color: var(--creme);
+  box-shadow: 0 0 0 4px rgba(252, 185, 1, .35), 0 24px 48px -24px rgba(0, 44, 35, .6);
+}
+.rj-carte__tete { display: flex; align-items: center; gap: 14px; }
+.rj-carte__rond { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--vert-menthe); color: var(--vert-action); }
+.rj-carte__rond .ic { font-size: 28px; }
+.rj-carte--pionnieres .rj-carte__rond { background: var(--ambre); color: var(--vert-nuit); }
+.rj-carte h2 { font-size: 1.5rem; line-height: 1.15; }
+.rj-carte--pionnieres h2 { color: var(--creme); }
+.rj-carte__sous { margin-top: 4px; font: 700 0.9375rem/1.35 var(--police-texte); color: var(--encre-douce); }
+.rj-places, .rj-complet {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px;
+  border-radius: var(--r-pastille); background: var(--ambre); color: var(--vert-nuit);
+  font: 600 0.9375rem/1 var(--police-titre);
+}
+.rj-complet { background: var(--creme); }
+
+.rj-liste { flex: 1; list-style: none; margin: 18px 0 0; padding: 0; }
+.rj-liste li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid var(--filet); font-size: 1rem; line-height: 1.45; }
+.rj-liste li:first-child { border-top: 0; }
+.rj-liste .ic { font-size: 22px; margin-top: 1px; color: var(--vert-action); }
+.rj-liste b { font-weight: 700; }
+.rj-carte--pionnieres .rj-liste li { border-color: var(--vert-foret); }
+.rj-carte--pionnieres .rj-liste .ic { color: var(--ambre); }
+.rj-carte--pionnieres .rj-liste b { color: #fff; }
+
+.rj-echange { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--vert-profond); border: 1px solid var(--vert-foret); }
+.rj-echange__titre { font: 600 1.0625rem/1.2 var(--police-titre); color: var(--ambre); }
+.rj-echange p + p { margin-top: 6px; font-size: 0.9375rem; line-height: 1.5; color: var(--creme); }
+
+.rj-carte__note { display: flex; gap: 10px; margin-top: 16px; font-size: 0.9375rem; line-height: 1.5; color: var(--encre-douce); }
+.rj-carte__note .ic { font-size: 20px; margin-top: 1px; color: var(--vert-action); }
+.rj-carte--pionnieres .rj-carte__note { color: var(--gris-clair); }
+.rj-carte--pionnieres .rj-carte__note .ic { color: var(--ambre); }
+
+/* ---------- Formulaire ---------- */
+.rj-inscription { padding: 0 0 var(--e8); scroll-margin-top: var(--barre-fine); }
+.rj-boite {
+  max-width: 640px; margin: 0 auto; padding: 24px 18px 26px;
+  border: 1.5px solid var(--filet); border-radius: 24px; background: var(--papier); box-shadow: var(--ombre-carte);
+  /* Après l'envoi, la page remonte jusqu'ici : la barre du haut ne cache pas le message */
+  scroll-margin-top: calc(var(--barre-fine) + var(--e5));
+}
+@media (min-width: 600px) { .rj-boite { padding: 32px 36px 34px; } }
+
+/* « e-mail » ne se coupe pas en fin de ligne */
+.rj-insecable { white-space: nowrap; }
+
+.rj-form h2 { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem); }
+.rj-form__intro { margin-top: 6px; color: var(--encre-douce); }
+.rj-sans-js, .rj-bientot {
+  margin-top: var(--e4); padding: 12px 16px; border-radius: 14px; background: var(--ambre-pale);
+  border: 1px solid var(--ambre); font-weight: 600;
+}
+html.js .rj-sans-js { display: none; }
+
+.rj-champ { margin: 18px 0 0; padding: 0; border: 0; min-width: 0; }
+.rj-champ label, .rj-champ legend { display: block; padding: 0; font: 700 1rem/1.35 var(--police-texte); color: var(--encre); }
+.rj-facultatif { font-weight: 400; color: var(--encre-douce); }
+.rj-aide { margin-top: 4px; font-size: 0.9375rem; line-height: 1.45; color: var(--encre-douce); }
+.rj-champ input[type="text"], .rj-champ input[type="email"], .rj-champ select {
+  display: block; width: 100%; min-height: 52px; margin-top: 8px; padding: 0 16px;
+  border: 1.5px solid var(--gris-clair); border-radius: 14px; background: #fff; color: var(--encre);
+  font: 400 1.0625rem/1.3 var(--police-texte);
+  transition: border-color var(--duree-micro) var(--courbe-sortie), box-shadow var(--duree-micro) var(--courbe-sortie);
+}
+.rj-champ select {
+  appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23017746' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
+  background-size: 22px; background-position: right 14px center; background-repeat: no-repeat;
+}
+.rj-champ input:hover, .rj-champ select:hover { border-color: var(--gris-vert); }
+.rj-champ input:focus-visible, .rj-champ select:focus-visible, .rj-option input:focus-visible + span, .rj-case input:focus-visible {
+  outline: 3px solid var(--ambre); outline-offset: 2px; border-color: var(--vert-nuit); box-shadow: var(--halo-focus);
+}
+.rj-champ [aria-invalid="true"] { border-color: var(--ambre-texte); background: var(--ambre-pale); }
+
+/* Android / iPhone : deux grandes pastilles */
+.rj-choix__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.rj-option { position: relative; display: block; cursor: pointer; }
+.rj-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rj-option span {
+  display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 12px;
+  border: 1.5px solid var(--gris-clair); border-radius: 14px; background: #fff;
+  font: 600 1.0625rem/1 var(--police-titre); color: var(--encre);
+  transition: background var(--duree-micro) var(--courbe-sortie), border-color var(--duree-micro) var(--courbe-sortie);
+}
+.rj-option:hover span { border-color: var(--gris-vert); }
+.rj-option input:checked + span { border-color: var(--vert-action); background: var(--vert-menthe); color: var(--vert-nuit); box-shadow: inset 0 0 0 1px var(--vert-action); }
+.rj-choix[aria-invalid="true"] .rj-option span { border-color: var(--ambre-texte); }
+
+/* Cases à cocher */
+.rj-case { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; cursor: pointer; font-size: 0.9375rem; line-height: 1.5; }
+.rj-case input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--vert-action); cursor: pointer; }
+.rj-case__texte { min-width: 0; }
+.rj-case--grande {
+  margin-top: 22px; padding: 16px; border: 1.5px solid var(--ambre); border-radius: 18px; background: var(--ambre-pale);
+  font-size: 1rem;
+}
+.rj-case--grande .rj-case__texte b { display: block; font: 600 1.125rem/1.25 var(--police-titre); color: var(--vert-nuit); }
+.rj-case--grande .rj-case__texte span { display: block; margin-top: 4px; color: var(--encre); }
+.rj-case[data-invalide] input { outline: 2px solid var(--ambre-texte); outline-offset: 2px; }
+
+.rj-pionniere__details { margin-top: 6px; padding: 0 0 4px 16px; border-left: 3px dotted var(--ambre); }
+html.js .rj-pionniere__details.est-ouvert { animation: rjOuvre var(--duree-entree) var(--courbe-sortie); }
+@keyframes rjOuvre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+html.mouvement-reduit .rj-pionniere__details.est-ouvert { animation: none; }
+.rj-note-iphone { margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: var(--sable); font-size: 0.9375rem; line-height: 1.5; }
+
+.rj-erreur { margin-top: 6px; font: 700 0.9375rem/1.4 var(--police-texte); color: var(--ambre-texte); }
+.rj-alerte {
+  margin-top: 20px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--ambre-texte);
+  background: var(--ambre-pale); font-weight: 600; color: var(--encre);
+}
+
+.rj-piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.rj-envoyer { width: 100%; min-height: 60px; margin-top: 24px; font-size: 1.25rem; }
+.rj-envoyer[aria-disabled="true"] { opacity: .7; cursor: progress; }
+.rj-envoyer:disabled { opacity: .55; cursor: not-allowed; }
+
+.rj-confidentialite { display: flex; gap: 10px; margin-top: 18px; font-size: 0.8125rem; line-height: 1.55; color: var(--encre-douce); }
+.rj-confidentialite .ic { font-size: 18px; margin-top: 1px; color: var(--vert-action); }
+.rj-confidentialite a { color: var(--vert-foret); }
+
+/* ---------- Après l'envoi ---------- */
+.rj-merci { text-align: center; padding: 8px 0; }
+.rj-merci__rond { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--ambre); color: var(--vert-nuit); }
+.rj-merci__rond .ic { font-size: 36px; }
+.rj-merci h2 { margin-top: var(--e4); font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); outline: none; }
+.rj-merci p { max-width: 30em; margin: 10px auto 0; line-height: 1.55; }
+.rj-merci__etape { margin-top: var(--e5); padding-top: var(--e5); border-top: 1px dashed var(--filet); }
+.rj-merci__titre-etape { font: 600 1.1875rem/1.3 var(--police-titre); color: var(--vert-nuit); }
+.rj-whatsapp { min-height: 60px; margin-top: 14px; padding: 0 28px; font-size: 1.1875rem; }
+.rj-whatsapp .ic { font-size: 24px; }
+/* Petits téléphones : « Rejoindre sur WhatsApp » tient sur une ligne */
+@media (max-width: 400px) { .rj-whatsapp { width: 100%; padding: 0 16px; font-size: 1.0625rem; } }
+html.js .rj-merci.est-ouvert { animation: rjOuvre var(--duree-entree) var(--courbe-sortie); }
+html.mouvement-reduit .rj-merci.est-ouvert { animation: none; }
+
+[hidden] { display: none !important; }

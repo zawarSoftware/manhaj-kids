@@ -21,6 +21,11 @@
 }
 .bouton:hover { background: var(--vert-foret); color: #fff; }
 .bouton:active { transform: scale(.97); }
+/* Grand bouton d'appel (avant la sortie, D12 : il remplace les badges du store) */
+.bouton--grand { min-height: 56px; padding: 0 28px; font-size: 1.1875rem; }
+/* Sur fond vert nuit : ambre, texte sombre (jamais de texte blanc sur l'ambre) */
+.bouton--ambre { background: var(--ambre); color: var(--vert-nuit); }
+.bouton--ambre:hover { background: var(--orange); color: var(--vert-nuit); }
 
 /* ---------- Barre du haut ---------- */
 .barre {

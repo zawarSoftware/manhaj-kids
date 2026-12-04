@@ -5,9 +5,11 @@ Ce dossier contient le site vitrine et les pages web exigées par Google Play et
 ## Pages
 
 - `index.html` : accueil.
+- `rejoindre/` : avant la sortie de l'app (D12), inscription à la communauté WhatsApp et aux 50 familles pionnières. Le formulaire (`js/rejoindre.js`) appelle la fonction `inscrire_sur_le_site` du projet Supabase de l'app ; sans adresse ni clé dans `js/reglages.js`, il dit que les inscriptions ouvrent bientôt. Le jour de la sortie, passer `sortie` à `true` dans `js/reglages.js`.
 - `confidentialite/` et `supprimer-mon-compte/` : déclarées aux stores, adresse et texte inchangés (gabarit de texte : `css/texte.css`, `js/texte.js`).
 - `mentions-legales/` : publiée avec ses champs `[à fournir : …]` visibles, sur décision de Yassin (2026-12-01) ; à remplir dès que possible (forme juridique, adresse, SIREN, directeur de la publication, date : tâche T9). Page en `noindex`.
-- `404.html` : « Cette page s'est perdue en chemin ». GitHub Pages la sert à toute profondeur : elle pose `<base href="/manhaj-kids/">` (valeur de production, valable sans JavaScript) et un petit script la ramène à `/` en aperçu local. Si le site passe un jour à la racine d'un domaine, changer cette valeur et l'expression du script.
+- `404.html` : « Cette page s'est perdue en chemin ». GitHub Pages la sert à toute profondeur : elle pose `<base href="/">` (racine du domaine, valable sans JavaScript) ; un petit script la ramène à `/manhaj-kids/` si elle est encore servie sous l'ancienne adresse GitHub Pages.
+- `CNAME` : le domaine du site pour GitHub Pages (`manhajkids.com`). Il doit rester dans le dépôt public : sans lui, GitHub Pages oublie le domaine.
 - `style.css` : plus utilisé par aucune page (reste de l'ancien gabarit), à supprimer quand Yassin le décide.
 
 ## Publier
