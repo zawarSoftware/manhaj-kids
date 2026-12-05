@@ -18,7 +18,15 @@
                       Vides, le formulaire dit que les inscriptions ouvrent bientôt ;
        whatsapp     : lien d'invitation de la Communauté WhatsApp, donné après l'envoi ;
        pionnieres   : true tant qu'il reste des places de familles pionnières ; false
-                      affiche « Complet » et retire la case du formulaire. */
+                      affiche « Complet » et retire la case du formulaire ;
+   - preuve sociale (lot 4, D15, js/preuve.js) : de vrais chiffres, jamais inventés, lus par Yassin
+     dans le tableau de bord Supabase (requête dans site/LISEZMOI.md). null : rien ne s'affiche.
+       familles        : nombre total d'inscriptions. Le site dit « Plus de N familles déjà
+                         inscrites » (N arrondi en dessous), seulement à partir de 51 ;
+       placesRestantes : 50 moins les familles pionnières retenues. Le site remplace « 50 places »
+                         par « Moins de N places » (N : le multiple de 5 juste au-dessus).
+     Ces deux formules restent vraies si on oublie de les mettre à jour : les inscriptions
+     ne font que monter, les places que baisser. */
 (function () {
   'use strict';
   var MK = window.MK = window.MK || {};
@@ -28,7 +36,8 @@
     sortie: false,
     inscriptions: { adresse: 'https://lkdbrhejqbbeokouorkn.supabase.co', cle: 'sb_publishable_7yvTnsQVIlokGGpEksX2AA_UHRiVOje' },
     whatsapp: 'https://chat.whatsapp.com/ESvI5b8vR2NKOS6HiB1bmp',
-    pionnieres: true
+    pionnieres: true,
+    preuve: { familles: null, placesRestantes: null }
   };
   var html = document.documentElement;
   html.classList.add('js');

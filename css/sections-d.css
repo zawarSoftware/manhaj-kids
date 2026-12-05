@@ -270,6 +270,10 @@ html.chemin-actif .dernier { background: transparent; }
 .dernier__texte { max-width: 600px; margin: 14px auto 0; font-size: var(--t-base); line-height: 1.5; color: var(--gris-clair); text-wrap: pretty; }
 .dernier__stores { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e3) var(--e5); margin-top: 28px; }
 .dernier__iphone { display: inline-flex; align-items: center; min-height: var(--cible); font: 600 1rem/1.2 var(--police-titre); color: var(--creme); }
+/* Preuve sociale (lot 4) : sous le bouton, sur la nuit */
+.dernier__preuve { justify-content: center; margin-top: var(--e4); color: var(--gris-clair); }
+.dernier__preuve .ic { color: var(--ambre); }
+.dernier__preuve b { color: var(--creme); }
 .dernier__qr { display: none; align-items: center; gap: 18px; margin-top: 32px; text-align: left; }
 .dernier__qr img { width: 120px; height: 120px; flex: none; border-radius: 16px; }
 .dernier__qr p { max-width: 250px; font-size: 0.9375rem; line-height: 1.5; color: var(--gris-clair); }

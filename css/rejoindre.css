@@ -47,6 +47,9 @@
 .rj-entete h1 { margin-top: var(--e4); font-size: clamp(2.125rem, 1.4rem + 3vw, 3.25rem); line-height: 1.08; }
 .rj-accent { color: var(--vert-action); }
 .rj-chapo { max-width: 36em; margin: var(--e3) auto 0; font-size: 1.0625rem; line-height: 1.5; color: var(--encre-douce); text-wrap: pretty; }
+/* Preuve sociale (lot 4) : sous le chapô, centrée comme l'en-tête (à gauche dès 980 px) */
+.rj-preuve { justify-content: center; margin-top: var(--e4); }
+@media (min-width: 980px) { .rj-grille > .rj-entete .rj-preuve { justify-content: flex-start; } }
 @media (min-width: 900px) {
   .rj-chapo { margin-top: var(--e5); font-size: var(--t-grand); line-height: 1.55; }
 }

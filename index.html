@@ -40,6 +40,7 @@
 <script src="js/reglages.js"></script>
 <script src="js/mouvement.js" defer></script>
 <script src="js/gabarit.js" defer></script>
+<script src="js/preuve.js" defer></script>
 <script src="js/telephone.js" defer></script>
 <script src="js/cartes.js" defer></script>
 <script src="js/etapes.js" defer></script>
@@ -222,11 +223,13 @@
         <a class="bouton bouton--grand" href="rejoindre/">Rejoindre la communauté</a>
         <p class="accueil__iphone">Bientôt sur Android et iPhone</p>
       </div>
+      <!-- Preuve sociale (lot 4, D15) : vrai chiffre de js/reglages.js, posé par js/preuve.js ; caché tant qu'il manque -->
+      <p class="preuve accueil__preuve" data-preuve-familles data-avant-sortie hidden><svg class="ic" aria-hidden="true"><use href="#i-famille"/></svg><span>Plus de <b data-preuve-nombre></b> familles déjà inscrites</span></p>
       <!-- Avant la sortie (lot 1) : l'offre pionnière dès le premier écran ; ?pionniere coche la case du formulaire. -->
       <a class="accueil__pionniere" href="rejoindre/?pionniere" data-avant-sortie>
         <span class="accueil__pionniere-rond" aria-hidden="true"><svg class="ic"><use href="#i-medaille"/></svg></span>
         <span class="accueil__pionniere-texte">
-          <span class="accueil__pionniere-titre">Familles pionnières <span class="accueil__pionniere-places">50 places</span></span>
+          <span class="accueil__pionniere-titre">Familles pionnières <span class="accueil__pionniere-places" data-places-texte>50 places</span></span>
           <span class="accueil__pionniere-detail">L’application avant sa sortie et <b>3 mois de Premium offerts</b></span>
         </span>
         <svg class="ic accueil__pionniere-fleche" aria-hidden="true"><use href="#i-chevron-droite"/></svg>
@@ -714,7 +717,7 @@
     <aside class="rappel entree" aria-labelledby="rappel-essai-titre">
       <span class="rappel__rond" aria-hidden="true"><svg class="ic"><use href="#i-medaille"/></svg></span>
       <div class="rappel__texte">
-        <p class="rappel__sur">Avant la sortie · 50 places</p>
+        <p class="rappel__sur">Avant la sortie · <span data-places-texte>50 places</span></p>
         <p class="rappel__titre" id="rappel-essai-titre">Maryam fait ça chaque jour. Et vos enfants&nbsp;?</p>
         <p class="rappel__phrase">Les familles pionnières ont l’application avant tout le monde, avec <b>3 mois de Premium offerts</b>.</p>
       </div>
@@ -1119,7 +1122,7 @@
     <aside class="rappel entree" aria-labelledby="rappel-parent-titre">
       <span class="rappel__rond" aria-hidden="true"><svg class="ic"><use href="#i-medaille"/></svg></span>
       <div class="rappel__texte">
-        <p class="rappel__sur">Avant la sortie · 50 places</p>
+        <p class="rappel__sur">Avant la sortie · <span data-places-texte>50 places</span></p>
         <p class="rappel__titre" id="rappel-parent-titre">Tout cela, chez vous avant la sortie</p>
         <p class="rappel__phrase">Testez Manhaj Kids en <span class="insecable">avant-première</span> avec vos enfants : vos retours décident des prochaines améliorations.</p>
       </div>
@@ -1485,7 +1488,7 @@
           <span class="offre__pionniere-rond"><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg></span>
           <div>
             <p class="offre__pionniere-sur">Avant la sortie</p>
-            <p class="offre__pionniere-titre">Familles pionnières <span class="offre__pionniere-places">50 places</span></p>
+            <p class="offre__pionniere-titre">Familles pionnières <span class="offre__pionniere-places" data-places-texte>50 places</span></p>
             <p class="offre__pionniere-texte">L’application en avant-première et <b>3 mois de Premium offerts</b>, contre vos retours.</p>
           </div>
         </div>
@@ -1624,6 +1627,7 @@
       <a class="bouton bouton--grand bouton--ambre" href="rejoindre/">Rejoindre la communauté</a>
       <p class="dernier__iphone">Bientôt sur Android et iPhone</p>
     </div>
+    <p class="preuve dernier__preuve" data-preuve-familles data-avant-sortie hidden><svg class="ic" aria-hidden="true"><use href="#i-famille"/></svg><span>Plus de <b data-preuve-nombre></b> familles déjà inscrites</span></p>
     <template data-apres-sortie>
     <p class="dernier__texte entree">Installez Manhaj Kids et préparez la journée de votre enfant en deux minutes.</p>
     <div class="dernier__stores entree">
@@ -1699,7 +1703,7 @@
     <span class="pause-anim__texte">Pause des animations</span>
   </button>
   <div class="appel__offre" data-appel-offre data-avant-sortie>
-    <p class="appel__texte"><span class="appel__titre">Familles pionnières</span><span class="appel__detail">50 places<span class="appel__plus"> · 3 mois offerts</span></span></p>
+    <p class="appel__texte"><span class="appel__titre">Familles pionnières</span><span class="appel__detail"><span data-places-texte>50 places</span><span class="appel__plus"> · 3 mois offerts</span></span></p>
     <a class="bouton bouton--ambre appel__bouton" href="rejoindre/">Rejoindre</a>
   </div>
   <template data-apres-sortie>

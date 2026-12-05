@@ -45,6 +45,8 @@
 
 /* Avant la sortie : l'offre pionnière sous le bouton, même langage que l'encadré de la carte Premium
    (fond ambre pâle, rond ambre, pastille « 50 places » vert nuit). Toute la carte est le lien. */
+/* Preuve sociale (lot 4) : sous le bouton, avant l'offre pionnière */
+.accueil__preuve { margin-top: var(--e3); }
 .accueil__pionniere {
   display: flex; align-items: center; gap: 12px;
   max-width: 470px; margin-top: var(--e4); padding: 12px 14px 12px 12px;

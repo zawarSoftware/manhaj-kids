@@ -32,6 +32,7 @@
 <script src="../js/reglages.js"></script>
 <script src="../js/mouvement.js" defer></script>
 <script src="../js/gabarit.js" defer></script>
+<script src="../js/preuve.js" defer></script>
 <script src="../js/rejoindre.js" defer></script>
 </head>
 <body>
@@ -101,6 +102,8 @@
       <p class="rj-pastille"><svg class="ic" aria-hidden="true"><use href="#i-calendrier"/></svg>Avant la sortie de l’application</p>
       <h1 id="rj-titre">Rejoignez la communauté <span class="rj-accent">Manhaj Kids</span></h1>
       <p class="rj-chapo">L’application arrive bientôt. Inscrivez-vous pour être prévenus le jour de sa sortie, et recevez d’ici là de quoi accompagner vos enfants au quotidien.</p>
+      <!-- Preuve sociale (lot 4, D15) : vrai chiffre de js/reglages.js, posé par js/preuve.js ; caché tant qu'il manque -->
+      <p class="preuve rj-preuve" data-preuve-familles hidden><svg class="ic" aria-hidden="true"><use href="#i-famille"/></svg><span>Plus de <b data-preuve-nombre></b> familles déjà inscrites</span></p>
     </div>
 
     <!-- Formulaire (js/rejoindre.js ; base : supabase/migrations/20261204180000_inscriptions_site.sql de l'app) -->
@@ -137,7 +140,7 @@
           <label class="rj-case rj-case--grande">
             <input type="checkbox" name="pionniere" data-case-pionniere>
             <span class="rj-case__texte">
-              <b>Je veux être famille pionnière <span class="rj-case__places">50 places</span></b>
+              <b>Je veux être famille pionnière <span class="rj-case__places" data-places-texte>50 places</span></b>
               <span>L’application avant sa sortie et <strong>3 mois de Premium offerts</strong>. En échange : la tester avec vos enfants et répondre à 3 courts questionnaires.</span>
             </span>
           </label>
@@ -245,7 +248,7 @@
           <span class="rj-carte__rond"><svg class="ic" aria-hidden="true"><use href="#i-medaille"/></svg></span>
           <div>
             <h2 id="rj-pionnieres-titre">Familles pionnières</h2>
-            <p class="rj-carte__sous"><span class="rj-places" data-places>50 places</span><span class="rj-complet" data-complet hidden>Complet</span></p>
+            <p class="rj-carte__sous"><span class="rj-places" data-places data-places-texte>50 places</span><span class="rj-complet" data-complet hidden>Complet</span></p>
           </div>
         </div>
         <ul class="rj-liste">

@@ -171,3 +171,12 @@ html.mouvement-reduit.js .entree.est-visible { transition: opacity var(--duree-e
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 body > main { flex: 1 0 auto; }
 body > .menu, body > .pause-anim, body > .lien-evitement { flex: 0 0 auto; }
+
+/* Preuve sociale (lot 4, D15, js/preuve.js) : « Plus de N familles déjà inscrites », de vrais chiffres seulement.
+   Caché (attribut hidden) tant que le chiffre manque ou reste sous le seuil. */
+.preuve { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 0.9375rem/1.35 var(--police-texte); color: var(--encre-douce); }
+.preuve[hidden] { display: none; }
+.preuve .ic { display: block; width: 22px; height: 22px; flex: none; color: var(--vert-action); }
+.preuve b { font-weight: 800; color: var(--vert-nuit); }
+/* « 50 places » ou « Moins de 25 places » : jamais coupé en deux */
+[data-places-texte] { white-space: nowrap; }
